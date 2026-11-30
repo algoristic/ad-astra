@@ -1,0 +1,11 @@
+[skill]
+bmod = "bmod-gds"
+source = "github:algoristic/ad-astra/.claude/skills"
+recommended_skills = [{ skill = "bmad-advanced-elicitation", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" }, { skill = "bmad-party-mode", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" }, { skill = "bmad-agent-architect", source = "github:bmad-code-org/BMAD-METHOD/skills/method" }, { skill = "bmad-agent-po", source = "github:bmad-code-org/BMAD-METHOD/skills/method" }, { skill = "bmad-agent-pm", source = "github:bmad-code-org/BMAD-METHOD/skills/method" }, { skill = "bmad-build", source = "github:bmad-code-org/BMAD-METHOD/skills/method" }]
+
+[skill.help]
+phase = "plan"
+when = "Create, update or validate the Game Design Document"
+not_when = "Engine or system architecture (Winston); formal PRD (John)"
+writes = "{output_folder}/{active_initiative}/gdd-<slug>/gdd-<slug>.md, epics.md, decision-log.md"
+after = ["gds-create-narrative", "bmad-agent-architect", "bmad-agent-po"]

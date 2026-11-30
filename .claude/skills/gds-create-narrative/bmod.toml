@@ -1,0 +1,12 @@
+[skill]
+bmod = "bmod-gds"
+source = "github:algoristic/ad-astra/.claude/skills"
+required_skills = [{ skill = "bmad-advanced-elicitation", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" }, { skill = "bmad-party-mode", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" }]
+recommended_skills = [{ skill = "bmad-agent-architect", source = "github:bmad-code-org/BMAD-METHOD/skills/method" }]
+
+[skill.help]
+phase = "plan"
+when = "Story, characters, world and dialogue for a story-driven game"
+not_when = "Games without story focus; voice-driven prose or lore books (Clio)"
+writes = "{output_folder}/{active_initiative}/narrative-<slug>/narrative-<slug>.md"
+after = ["bmad-agent-architect"]

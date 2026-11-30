@@ -1,0 +1,12 @@
+[skill]
+bmod = "bmod-gds"
+source = "github:algoristic/ad-astra/.claude/skills"
+required_skills = [{ skill = "bmad-review", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" }]
+recommended_skills = [{ skill = "bmad-deep-recon", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" }, { skill = "bmad-advanced-elicitation", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" }, { skill = "bmad-party-mode", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" }]
+
+[skill.help]
+phase = "analyze"
+when = "Create, update or validate a game brief: core fantasy, pillars, loop, audience, MVP"
+not_when = "Detailed design (gds-gdd)"
+writes = "{output_folder}/{active_initiative}/game-brief-<slug>/game-brief-<slug>.md"
+after = ["gds-gdd"]

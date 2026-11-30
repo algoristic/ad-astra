@@ -1,0 +1,12 @@
+[skill]
+bmod = "bmod-gds"
+source = "github:algoristic/ad-astra/.claude/skills"
+required_skills = [{ skill = "bmad-brainstorming", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" }, { skill = "bmad-advanced-elicitation", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" }, { skill = "bmad-party-mode", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" }]
+recommended_skills = [{ skill = "bmad-deep-recon", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" }]
+
+[skill.help]
+phase = "analyze"
+when = "Game ideas, mechanics and themes before a concept is chosen"
+not_when = "Non-game brainstorming (bmad-brainstorming)"
+writes = "{output_folder}/{active_initiative}/game-brainstorm-<slug>/game-brainstorm-<slug>.md"
+after = ["gds-create-game-brief"]

@@ -1,0 +1,54 @@
+[module]
+role = "Game concept and design: brainstorming, game brief, Game Design Document (GDD) and narrative design, led by Samus Shepard."
+not_for = "Game architecture (Winston, method), epics and stories (Sofia, method), PRDs (John), UX/HUD (Sally), building (bmad-build), engine-specific help."
+docs_url = "https://game-dev-studio-docs.bmad-method.org/"
+rules = [
+  "Design documents write to {output_folder}/{active_initiative}/ (or {output_folder}/ if unset), one <type>-<slug>/ folder each.",
+  "The GDD is the source of truth for design intent; a PRD is only for gaps the GDD leaves (John).",
+  "After the GDD: game architecture with Winston (bmad-agent-architect), then Sofia (bmad-agent-po) slices the GDD and its epics.md into the ticket tree. Each in a fresh chat.",
+  "Narrative design follows the GDD, and only for story-driven games.",
+]
+
+[[routes]]
+kind = "entry"
+when = "Raw game idea, no concept yet"
+recommend = "gds-brainstorm-game"
+alt = ["bmad-forge-idea", "gds-agent-game-designer"]
+why = "Game-specific techniques widen the space before committing to a concept."
+
+[[routes]]
+kind = "entry"
+when = "A concept to pin down (core fantasy, pillars, audience, MVP)"
+recommend = "gds-create-game-brief"
+why = "The brief is the GDD's foundational input."
+
+[[routes]]
+kind = "entry"
+when = "Brief exists or concept is clear; detailed design needed"
+recommend = "gds-gdd"
+why = "Primary design artifact; feeds architecture and epics."
+
+[[routes]]
+kind = "entry"
+when = "Story-driven game with a GDD"
+recommend = "gds-create-narrative"
+why = "Story, characters, world and dialogue as their own document."
+
+[[routes]]
+kind = "intent"
+when = "GDD done, game heading into build"
+recommend = "bmad-agent-architect"
+alt = ["bmad-agent-po"]
+why = "GDS architecture and epics are not ported; Winston designs the architecture, then Sofia builds the ticket tree from the GDD and epics.md."
+
+[[slots]]
+module = "method"
+when = "GDD is settled and the game needs architecture or a backlog"
+recommend = "bmad-agent-architect"
+why = "Architecture first, then bmad-agent-po for epics and stories."
+
+[[slots]]
+module = "creative"
+when = "Worldbuilding, lore or character work in the user's own voice beyond the narrative design document"
+recommend = "bmad-creative-agent-director"
+why = "Clio's world almanac and character sheets complement the narrative design."

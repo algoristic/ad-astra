@@ -1,0 +1,27 @@
+# Everything true of the whole gds module. Unknown keys and tables are ignored.
+# A v7 port of the concept skills of BMad Game Dev Studio
+# (github:bmad-code-org/bmad-module-game-dev-studio, module 0.7.0, commit ff88709).
+# Maintained in this repo; upstream changes are not pulled automatically.
+
+[bmod]
+code = "gds"
+version = "0.7.0-ad-astra.1"
+update_source = "github:algoristic/ad-astra/.claude/skills"
+skills = ["gds-agent-game-designer", "gds-brainstorm-game", "gds-create-game-brief", "gds-gdd", "gds-create-narrative"]
+required_skills = [{ skill = "bmad", version = "7.1.0", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" }]
+recommended_skills = [
+  { skill = "bmad-agent-architect", source = "github:bmad-code-org/BMAD-METHOD/skills/method" },
+  { skill = "bmad-agent-po", source = "github:bmad-code-org/BMAD-METHOD/skills/method" },
+]
+pre_install_message = ""
+post_install_message = """Game Dev Studio (concept) is installed.
+Ask for Samus Shepard, the Game Designer, to brainstorm a game, write the game brief, the GDD and the narrative design.
+When the GDD is done, Winston takes the game architecture and Sofia turns the GDD into epics and stories."""
+tour_highlights = [
+  { skills = ["gds-agent-game-designer", "gds-brainstorm-game"], text = "**Game Brainstorming** — game-specific ideation techniques that push past the obvious ideas toward a core fantasy" },
+  { skills = ["gds-create-game-brief", "gds-gdd"], text = "**Game Brief & GDD** — from core fantasy, pillars and core loop to a full Game Design Document with genre-specific sections and a validation report" },
+  { skills = ["gds-create-narrative"], text = "**Narrative Design** — story structure, characters, world, dialogue and environmental storytelling, tied back to gameplay" },
+]
+
+[bmod.config_defaults]
+game_dev_experience = "intermediate"

@@ -25,3 +25,6 @@ record_folder = "{project-root}/creative"
 
 [modules.method]
 repo_topology = "monorepo"
+
+[modules.gds]
+game_dev_experience = "beginner"
