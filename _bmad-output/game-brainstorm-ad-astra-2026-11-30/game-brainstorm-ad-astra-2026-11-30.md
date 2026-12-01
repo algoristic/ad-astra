@@ -188,6 +188,164 @@ _Core Loop_: Die reinen Pfade bleiben vorerst Referenz und Planungsgrundlage. Mi
 _Core Loop_: Der Spieler trifft immer wieder auf Lebewesen, die schon viel weiter sind. Beispiel: Raumfahrer landen in der Kreaturenphase auf dem Planeten und rauben Lebewesen.
 _Novelty_: Zeigt früh, was im Universum möglich ist. (Im Hinterkopf behalten.)
 
+**[Welt #33]**: Mystische Randerscheinung
+_Core Loop_: Weiter entwickelte Spezies stehen nicht im Fokus. Sie sind eine Randerscheinung, die vor allem beim ersten Durchlauf mystisch und beeindruckend wirken soll.
+_Novelty_: Staunen statt Exposition.
+
+**[Welt #34]**: Entwickelte Nachbarn auf dem eigenen Planeten
+_Core Loop_: Auf dem Heimatplaneten können bereits eine oder mehrere entwickelte Zivilisationen leben, neben denen sich die eigene Spezies entwickelt.
+_Novelty_: Höher entwickeltes Leben kommt nicht nur aus dem All, sondern lebt gleich nebenan.
+
+**[Moment #35]**: Boote auf dem Meer
+_Core Loop_: Als Kreatur sieht man Boote einer fremden Zivilisation auf dem Meer fahren.
+_Novelty_: Erzählen durch die Umgebung: ein Blick in die eigene mögliche Zukunft.
+
+**[Moment #36]**: Gejagt werden
+_Core Loop_: Ereignisse, bei denen eine entwickelte Zivilisation Jagd auf die eigene Spezies macht.
+_Novelty_: Die eigene Spezies ist hier Beute, nicht Jäger. Spannend gerade für den späteren „Ich bin der Hunger“-Schwarm.
+
+**[Moment #37]**: Vor gewaltigen Stadtmauern
+_Core Loop_: Die eigenen Kreaturen stehen vor den gewaltigen Mauern einer fremden Stadt.
+_Novelty_: Ein ikonisches Bild für den Größenunterschied und ein Ziel für später.
+
+**[System #38]**: Begegnungen sind Zufall
+_Core Loop_: Ob es Nachbarzivilisationen oder Besuch aus dem All gibt, entscheidet der Zufall. Manche Durchläufe spielen auf einem Planeten ganz ohne andere Zivilisation und ohne Besuch.
+_Novelty_: Jeder Durchlauf hat eine andere „Nachbarschaft“, was den Wiederspielwert erhöht.
+
+### Entwicklungsmodus und Ausrichtung
+
+**[System #39]**: Zwei Achsen: Entwicklungsmodus und Ausrichtung
+_Core Loop_: Der *Entwicklungsmodus* sagt, *wie* eine Spezies Fortschritt macht (Evolution, Technologiebaum, Transformation …). Die *zivilisatorische Ausrichtung* sagt, *was* sie will (Dominanz, Glaube, Wirtschaft …). Beide werden kombiniert.
+_Novelty_: Trennt „wie“ von „wozu“ und schafft damit die Grundlage für spätere Mischformen.
+
+**[System #40]**: Pfadabhängige Mechaniken
+_Core Loop_: Je nach Entscheidung des Spielers greifen in einer Phase andere Spielmechaniken. Der Pfad bestimmt nicht nur Werte, sondern die Art zu spielen.
+
+**[Entwicklung #41]**: Modus „Schwarm“
+_Core Loop_: Das ganze Spiel über Evolution und die Entwicklung immer neuer Spezialformen für verschiedene Zwecke.
+
+**[Entwicklung #42]**: Modus „Maschinelle Lebensform“
+_Core Loop_: Erst biologische Entwicklung, dann ein klassischer Technologiebaum, dann die Transformation in eine Spezies, die ihren Geist in eine künstliche Hülle steckt. Danach folgt eine ganz andere Mechanik.
+_Novelty_: Ein Bruch im Entwicklungsmodus mitten im Spiel.
+
+**[Entwicklung #43]**: Modus „Typische Humanoide“
+_Core Loop_: Erst biologische Entwicklung, dann ein klassischer Technologiebaum.
+_Novelty_: Der „Standardpfad“ und eine gute Referenz für den Vergleich mit anderen Pfaden.
+
+**[Design-Prinzip #44]**: Ernährung bestimmt nicht die Ausrichtung
+_Core Loop_: Eine fleischfressende Spezies muss nicht zwingend militärisch werden. Biologische Merkmale bedingen die Ausrichtung nicht automatisch.
+_Novelty_: Fortsetzung von #29. Offen bleibt, was die Ausrichtung dann auslöst.
+
+**[Grundfrage #45]**: Bauteile und Fähigkeiten: trennen oder koppeln?
+_Core Loop_: Zwischen Bauteilen und Fähigkeiten eines Organismus besteht ein kausaler Zusammenhang. Wie weit trennt man sie trotzdem (vgl. #14)?
+_Novelty_: Grundlegende offene Frage für den Baukasten.
+
+### Baukasten: Form & Funktion
+
+**[Baukasten #46]**: Bauteil-Typen schalten Fähigkeiten frei
+_Core Loop_: Bauteil-Typen wie bei Spore, frei kombinierbar. Beispiel: Arme lassen sich frei mit Händen kombinieren, und beide schalten jeweils eigene Eigenschaften frei.
+_Novelty_: Eine Position zwischen „Form ist Funktion“ und „Typ bestimmt Funktion, Aussehen frei“.
+
+**[Baukasten #47]**: Modulare Münder
+_Core Loop_: Analog zu Arm und Hand werden am Kopf verschiedene Münder mit verschiedenen Zähnen ausgestattet, um unterschiedliche Effekte zu erzeugen.
+_Novelty_: Mehr Freiheit als bei Spores festen Kiefer-Teilen.
+
+**[Baukasten #48]**: Achsen- und Gelenk-Editor
+_Core Loop_: Das Aussehen wird maßgeblich bestimmt, indem man an Achsen zieht und Gelenke positioniert, vergrößert oder verkleinert, wie im Spore-Editor.
+
+**[Design-Prinzip #49]**: Spielspaß vor Realismus beim Bauen
+_Core Loop_: Form und Funktion gehen bis zu einem gewissen Grad Hand in Hand, der Spielspaß hat aber Vorrang. Der Spieler bekommt ein System, mit dem er seiner Fantasie freien Lauf lassen kann.
+
+### Evolution: Die Währung
+
+**[Evolution #50]**: Erbmaterial als Grundwährung
+_Core Loop_: Weiterentwicklung wird über gesammeltes Erbmaterial bezahlt.
+_Novelty_: Einfach und verständlich. Für den Schwarm ist es gleichzeitig das Thema (#24, #27).
+
+**[Evolution #51]**: Gezielte Umweltbedingungen
+_Core Loop_: Um bestimmte Merkmale auszubilden, setzt der Spieler seine Kreaturen gezielt bestimmten Bedingungen aus.
+_Novelty_: Mehr Realismus, aber noch zu klären, wie es verständlich bleibt.
+
+**[Evolution #52]**: Der Nachwuchs als Editor-Moment
+_Core Loop_: Das Zeugen von Nachwuchs öffnet den Editor. Mit Erbmaterial und neuen Teilen kann der Spieler den Nachwuchs bis zu einem gewissen Grad umbauen. Für weitere Umbauten muss erneut Nachwuchs gezeugt werden.
+_Novelty_: Jede Generation fühlt sich wie ein Level-Up an. Ohne zufällige Mutationen bleibt die Kontrolle beim Spieler, und der Umbau ist trotzdem schrittweise, über Generationen.
+
+**[Evolution #53]**: Die Umwelt schlägt vor, der Spieler entscheidet
+_Core Loop_: Erbmaterial ist die Bezahlung, der Umweltdruck bestimmt das Angebot. Wer lange in kaltem Wasser lebt, bekommt Isolierung angeboten, wer ständig flieht, schnellere Fortbewegung.
+_Novelty_: Realismus, ohne dass der Spieler die Kontrolle verliert.
+
+**[UI #54]**: Anzeige für den Selektionsdruck
+_Core Loop_: Eine einfache Anzeige zeigt, was gerade auf die Spezies „drückt“, etwa Kälte, Gift, Räuber oder Nahrungsmangel. Der Spieler kann gezielt Bedingungen aufsuchen, um bestimmte Merkmale angeboten zu bekommen (vgl. #51).
+
+**[Design-Prinzip #55]**: Selektionsdruck als roter Faden
+_Core Loop_: Das Zusammenspiel von Druck und Anpassung (#53 + #54) zieht sich thematisch durch das ganze Spiel, vom Einzeller bis zur adaptiven Resistenz des Schwarms auf galaktischer Ebene (#26).
+_Novelty_: Ein durchgehendes Thema über alle Maßstäbe hinweg.
+
+**[Evolution #56]**: Erbmaterial als Budget
+_Core Loop_: Je mehr Erbmaterial der Spieler hat, desto mehr Merkmale kann er ausprägen, aber es gibt Grenzen. Erbmaterial ist gleichzeitig Währung und Kapazität.
+_Novelty_: Ersetzt ein separates Unterhalts- oder Stoffwechselsystem und verhindert trotzdem, dass man einfach alles maximiert.
+
+_Verworfen:_ „Wer etwas oft nutzt, wird darin besser“ (R2) und „Ungenutzte Merkmale verkümmern“ (R6). Beide passen nicht zur Vision.
+
+### Phase 3: Die Zivilisationsphase
+
+**[Phase 3 #57]**: Tiefe auf jeder Ebene
+_Core Loop_: Anders als bei Spore gibt es umfangreiches Bauen, viele verschiedene Einheiten und mehrere Ressourcen.
+_Novelty_: Die Phase ist ein echtes Strategiespiel statt eines vereinfachten Zwischenspiels.
+
+**[Phase 3 #58]**: Mehrere Wege zum Abschluss
+_Core Loop_: Statt genau eines Pfads pro Ausrichtung gibt es mehrere Wege, die Phase abzuschließen.
+
+**[Phase 3 #59]**: Vorbild Age of Empires
+_Core Loop_: Echtzeitstrategie nach dem Vorbild von Age of Empires und Empire Earth. Der Spieler durchläuft diverse Zivilisationsstufen und wird zur globalen Macht.
+_Novelty_: Man muss nicht mit großen Strategiespielen mithalten, aber sie dienen als Maßstab.
+
+**[Phase 3 #60]**: Selbst gestaltete Gebäude, Fahrzeuge und Einheiten
+_Core Loop_: Der Spieler gestaltet Gebäude, Fahrzeuge und Einheiten selbst, aus demselben Baukasten-Prinzip.
+_Novelty_: Das ist der Vorteil gegenüber klassischen Echtzeitstrategiespielen und der USP dieser Phase.
+
+### Phasenübergänge
+
+**[Struktur #61]**: Harte Übergänge mit klaren Auslösern
+_Core Loop_: Phase 1 → 2: Landgang. Phase 2 → 3: Entdeckung von Feuer, Ackerbau o. Ä. Phase 3 → 4a: Raumfahrt. Phase 4a → 4b: Überlichtreisen.
+_Novelty_: Jeder Übergang ist ein klar erkennbarer Meilenstein der Spezies.
+
+**[Struktur #62]**: Phase 4 zweigeteilt
+_Core Loop_: In 4a nimmt der Spieler sein Sonnensystem und vielleicht ein paar benachbarte Systeme in Besitz. In 4b erobert er die Galaxis.
+_Novelty_: Verfeinert #5 und #6.
+
+**[Struktur #63]**: Übergang als Minispiel (optional)
+_Core Loop_: Ein Phasenübergang könnte als kleines Minispiel inszeniert werden.
+
+**[Design-Prinzip #64]**: Nicht zu viel auf einmal
+_Core Loop_: Das Spiel soll nicht zu viel auf einmal sein wollen. Mit den unterschiedlichen Phasen gibt es bereits genug zu tun. Zusätzliche Systeme müssen sich das Recht erarbeiten, ins Spiel zu kommen.
+
+### Der Schwarm in Phase 3
+
+**[Pfad #65]**: Der Schwarm baut nicht
+_Core Loop_: Es gibt keine Gebäude, alles sind Kreaturen.
+_Novelty_: Ein radikaler Gegenentwurf zum klassischen Basisbau in der Echtzeitstrategie.
+
+**[Pfad #66]**: Stufen durch neue Rollen im Schwarm
+_Core Loop_: Statt Zeitaltern werden die Rollen im Schwarm immer vielfältiger: erst nur Nah- und Fernkämpfer, dann große Belagerungseinheiten, später Synapsenkreaturen, die die Kontrolle über den Schwarm ausüben.
+
+**[Pfad #67]**: Synapsenkreaturen als Kontrollkapazität
+_Core Loop_: Die Anzahl der Synapsenkreaturen ist kein klassischer Rohstoff, aber eine wichtige Kennzahl für den Schwarm, etwa wie viel er kontrollieren kann.
+_Novelty_: Ähnlich einem Bevölkerungslimit, aber thematisch begründet und als Einheit angreifbar.
+
+**[Pfad #68]**: Anorganische Stoffe als Ressource
+_Core Loop_: Der Schwarm braucht verschiedene anorganische Stoffe, etwa für die Ausbildung von Panzerungen.
+
+### Konzepte trennen
+
+**[System #69]**: Die Schwarmintelligenz entsteht in Phase 2
+_Core Loop_: Der Schwarm entsteht dadurch, dass sich die Kooperation in Phase 2 als Schwarmintelligenz ausbildet.
+_Novelty_: Der Schwarm ist eine Kooperationsform, kein Körperbau.
+
+**[Design-Prinzip #70]**: Körperbau und Kooperationsform sind unabhängig
+_Core Loop_: Ein Schwarm muss nicht insektoid sein (auch andere Kreaturen können eine Schwarmintelligenz ausbilden), und es kann insektoide Spezies geben, die aus Individuen bestehen.
+_Novelty_: Hält die noch unscharfen Konzepte auseinander. Der Schwarm ist nur ein Beispielpfad, an dem man sich entlanghangelt.
+
 ---
 
 ## Parkplatz: Technische Rahmenbedingungen & offene Fragen
@@ -197,3 +355,6 @@ _Novelty_: Zeigt früh, was im Universum möglich ist. (Im Hinterkopf behalten.)
 - Offen: Was genau heißt „ohne Engine“, und ist das Spiel 2D oder 3D? (Später klären, das wirkt sich stark auf den Umfang aus.)
 - Offen: Eigener Editor bzw. eigene Asset-Pipeline für den gemeinsamen Baukasten nötig?
 - Offen: Eigene Identität des Schwarm-Pfads gegenüber der Warhammer-Vorlage (für ein eigenständiges Spiel).
+- **Später (bewusst geparkt):** Mischformen (#30) ausarbeiten. Das setzt voraus, dass die Grundmechaniken von Evolution und Fortschritt geklärt sind (#39, #45).
+- Offen: Was löst die zivilisatorische Ausrichtung aus (#44)?
+- Umfang im Blick behalten: Phase 3 als Echtzeitstrategiespiel ist für sich schon ein großes Projekt (#64).
