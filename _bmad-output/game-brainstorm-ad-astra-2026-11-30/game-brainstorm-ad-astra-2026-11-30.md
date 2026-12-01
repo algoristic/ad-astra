@@ -2,8 +2,8 @@
 title: 'Game Brainstorming Session'
 date: '2026-11-30'
 version: '1.0'
-stepsCompleted: [1, 2]
-status: 'in-progress'
+stepsCompleted: [1, 2, 3, 4]
+status: 'complete'
 ---
 
 # Game Brainstorming Session
@@ -15,7 +15,6 @@ status: 'in-progress'
 
 ---
 
-_Ideen werden im Verlauf der Session festgehalten._
 
 ## Brainstorming-Ansatz
 
@@ -39,7 +38,7 @@ _Ideen werden im Verlauf der Session festgehalten._
 
 ---
 
-## Ideensammlung (laufend)
+## Generierte Ideen
 
 ### Leitvision
 
@@ -346,6 +345,212 @@ _Novelty_: Der Schwarm ist eine Kooperationsform, kein Körperbau.
 _Core Loop_: Ein Schwarm muss nicht insektoid sein (auch andere Kreaturen können eine Schwarmintelligenz ausbilden), und es kann insektoide Spezies geben, die aus Individuen bestehen.
 _Novelty_: Hält die noch unscharfen Konzepte auseinander. Der Schwarm ist nur ein Beispielpfad, an dem man sich entlanghangelt.
 
+**[Pfad #71]**: Stufen durch neue Lebensräume
+_Core Loop_: Jede Stufe erschließt dem Schwarm eine neue Dimension der Bewegung, etwa Land, Wasser, Untergrund oder Luft. Die Karte „wächst“ für ihn, obwohl sie gleich groß bleibt.
+
+**[Pfad #72]**: Stufen durch die Reichweite des Bewusstseins (Favorit)
+_Core Loop_: Jede Stufe vergrößert, wie weit der Schwarmgeist reicht, von einem Rudel über eine Region bis zum Kontinent. „Globale Macht“ heißt hier: Das Bewusstsein umspannt den Planeten.
+_Novelty_: Verbindet die Synapsenkreaturen (#66, #67) mit dem wachsenden Maßstab.
+
+**[Pfad #73]**: Größe als Nebeneffekt
+_Core Loop_: Größere Formen kommen automatisch mit dem schrittweisen Aufstieg, sind aber keine Bedingung für eine Stufe.
+
+**[Pfad #74]**: Der Schwarm formt seine Umwelt
+_Core Loop_: Je weiter sich der Schwarm entwickelt, desto mehr verwandelt er das Land in seinen eigenen Lebensraum. Die Stufe ist auf der Karte sichtbar.
+_Novelty_: Thematisch stark. Die Umsetzung ist offen und hängt am Baukastensystem (#75).
+
+**[Technik #75]**: Das Baukastensystem als zentrale Säule
+_Core Loop_: Ein gutes Baukastensystem ist entscheidend. Es muss nicht nur Kreaturen ermöglichen, sondern auch Dinge wie sich verändernde Landschaften, Gebäude und Fahrzeuge.
+_Novelty_: Verbindet #13, #16 und #60. Wahrscheinlich die wichtigste technische Grundlage des ganzen Spiels.
+
+_Verworfen (für Zeitalter):_ Aufsteigen durch Verschlingen einer höher entwickelten Zivilisation (S4).
+
+### Ressourcen & Balancing
+
+**[Ressource #76]**: Biomasse als Hauptrohstoff
+_Core Loop_: Biomasse ist der Hauptrohstoff, aus dem neue Einheiten entstehen. Erbmaterial ermöglicht den biologischen Fortschritt und die Vielfalt der Spezies. Weitere Rohstoffe (z. B. anorganische Stoffe, #68) sind optional und eine Frage des Balancings.
+_Novelty_: Wenige Ressourcen, dafür andere Bereiche entsprechend schwächer.
+
+**[Design-Prinzip #77]**: Bewusstes Ungleichgewicht
+_Core Loop_: Perfektes Balancing ist bei den geplanten Freiheitsgraden kaum zu schaffen, also wird in Kauf genommen, dass manche Spielweisen einfacher und effektiver sind. Stärken und Schwächen verteilen sich über die Phasen: Der Schwarm hat es bei Rohstoffen leichter, bei der Raumfahrt dafür deutlich schwerer als technologisch geprägte Zivilisationen.
+_Novelty_: Ausgeglichen ist das Spiel über den ganzen Durchlauf hinweg, nicht innerhalb jeder einzelnen Phase.
+
+**[Design-Prinzip #78]**: Erkunden, was geht
+_Core Loop_: Der Spieler erkundet selbst, was in welcher Kombination wo funktioniert. Die starken Kombinationen zu entdecken, ist Teil des Reizes.
+
+### Der Schwarm im Weltraum (Phase 4)
+
+**[Pfad #79]**: Der leergefressene Planet
+_Core Loop_: Hat der Schwarm die Biosphäre seines Planeten nahezu verschlungen, gibt es keine Ausweichmöglichkeit mehr. Dieser Selektionsdruck treibt ihn ins All.
+_Novelty_: Der Übergang zur Raumfahrt entsteht aus dem roten Faden (#55), nicht durch Forschung.
+
+**[Pfad #80]**: Raumfahrende Königinnen
+_Core Loop_: Weil der Schwarm in den Zeitaltern gelernt hat, mehr oder weniger gezielt Mutationen hervorzubringen, bringt er eine neue Form von Königinnen hervor. Sie fliegen ins All und tragen die Brut des Schwarms zu anderen Welten.
+_Novelty_: Ein „biologisches Raumfahrtprogramm“.
+
+**[Pfad #81]**: Überlichtreisen für den Schwarm (offen)
+_Core Loop_: Wie der Schwarm Überlichtreisen erreicht, ist noch offen.
+_Novelty_: Referenzen zum Recherchieren: Tyraniden (Warhammer 40k), Zerg (StarCraft), Bugs (Starship Troopers). Dabei auf eine eigene Lösung achten.
+
+**[Pfad #82]**: Stark am Ziel, verwundbar unterwegs
+_Core Loop_: Der Schwarm ist beim Angriff auf eine fremde Welt unfassbar stark, auf dem Weg dorthin aber sehr langsam und verwundbar.
+_Novelty_: Das ist die konkrete Schwäche aus #77.
+
+**[Pfad #83]**: Kein Raumkampf
+_Core Loop_: Ein rein biologischer Schwarm kann praktisch keinen Raumkampf führen und konzentriert sich immer auf die Welten selbst.
+_Novelty_: Asymmetrisches Gameplay. Phase 4 spielt sich für den Schwarm grundlegend anders als für Tech-Zivilisationen.
+
+**[Pfad #84]**: Viele Schwarm-Arme, ein Bewusstsein
+_Core Loop_: In Phase 4b muss der Schwarm mehrere Arme im galaktischen Maßstab koordinieren, ohne dass sein Bewusstsein zerfällt.
+_Novelty_: Setzt die Reichweite des Bewusstseins (#72) auf galaktischer Ebene fort.
+
+### Welt-Generierung im All
+
+**[Welt #85]**: Garantierte Antagonisten
+_Core Loop_: Der Seed stellt sicher, dass im Start-Sonnensystem und direkt darum herum mindestens eine weitere starke Zivilisation existiert, für alle Spielweisen. Das kann zum Beispiel ein zufälliges Volk sein, das die solare Nachbarschaft beherrscht.
+_Novelty_: Der Zufall von #38 hat eine Untergrenze. Ab Phase 4 hat jeder Spieler einen Gegenspieler.
+
+**[Welt #86]**: Leere erst im größten Maßstab
+_Core Loop_: Größere Räume ohne Zivilisation treten erst auf der letzten, ganz großen Ebene auf.
+_Novelty_: Die Dichte der Welt ist an den Maßstab angepasst, sodass keine Phase leer wirkt.
+
+### Scheitern
+
+**[Scheitern #87]**: Niederlage ist eine verlorene Partie
+_Core Loop_: Verliert die Spezies, geht es zurück zum letzten Speicherstand oder wahlweise zum Beginn des Zeitalters bzw. der Phase. (Noch nicht festgelegt.)
+
+**[Scheitern #88]**: Hard Mode: Aussterben
+_Core Loop_: Als optionaler Modus ist das Aussterben der Spezies endgültig.
+
+**[Scheitern #89]**: Weiterleben im Nachwuchs (Phase 1 & 2)
+_Core Loop_: Stirbt die Kreatur, spielt man als ein gerade geborener Nachkomme weiter, so wie nach dem Zeugen von Nachwuchs (#52).
+_Novelty_: Der Tod ist hier kein Bruch, sondern Teil des Generationenwechsels. Anders als bei der aktiven Fortpflanzung öffnet sich aber kein Editor: Es gibt keinen Fortschritt, man macht einfach so weiter wie vorher. Die Einsätze sind in den frühen Phasen bewusst niedrig.
+
+**[Design-Prinzip #90]**: Niederlage gehört zum Spielfluss
+_Core Loop_: Im Mittelpunkt stehen Spielspaß, Strategie und Taktik. Niederlagen sind einfach Teil des Spielflusses und sollen sich nicht besonders schwer oder dramatisch anfühlen. Interessanter wird es erst beim Aussterben einer ganzen Spezies in späteren Phasen.
+
+### Perspektive & Kamera
+
+**[Kamera #91]**: Phase 1 in 2D
+_Core Loop_: Phase 1 spielt in einer 2D-Draufsicht. Auch die Kreaturen werden nur in 2D bearbeitet.
+_Novelty_: Die räumliche Tiefe kommt erst mit dem Landgang. Schon der Wechsel der Dimension markiert den Maßstabssprung.
+
+**[Kamera #92]**: Phase 2: Über die Schulter
+_Core Loop_: Der Fokus liegt noch auf der einzelnen Kreatur. Man folgt ihr in einer Schulterperspektive, die sich auch nach oben schwenken lässt.
+
+**[Kamera #93]**: Phase 3: Isometrisch, aber nah heranzoombar
+_Core Loop_: Eine isometrische Perspektive nach dem Vorbild von Age of Empires, aber weniger statisch. Wie bei Empire Earth kann man näher an das Geschehen heran.
+_Novelty_: Die Nähe zum Geschehen zeigt die selbst gebauten Einheiten und Gebäude (#60).
+
+**[Welt #94]**: Die Karte ist der ganze Planet
+_Core Loop_: Die Karte in Phase 3 ist kein Quadrat, sondern der gesamte Planet in entsprechend verkleinertem Maßstab.
+_Novelty_: „Globale Macht“ heißt wörtlich, den Globus einzunehmen.
+
+**[Kamera #95]**: Phase 4a: Der große Sprung
+_Core Loop_: Man sieht nur noch die einzelnen Planeten und die Flotten, die man von A nach B schiebt.
+
+**[Kamera #96]**: Invasion aus der Satellitenperspektive (Phase 4a)
+_Core Loop_: Den Angriff auf eine neue Welt koordiniert der Spieler noch manuell. Er sieht einen einzelnen Planeten aus einer Art Satellitenperspektive von nahem und setzt Truppenlandeplätze.
+_Novelty_: Passt perfekt zum Schwarm, der „unfassbar stark im Angriff auf eine Welt“ ist (#82).
+
+**[Kamera #97]**: Phase 4b: Die Sternenkarte
+_Core Loop_: Man sieht ausschließlich die Sternenkarte, ähnlich der Galaxiekarte in Elite Dangerous. Sie zeigt das gesamte Einflussgebiet in der Galaxis, lässt sich sehr tief zoomen, und einzelne Sternensysteme lassen sich auswählen und als Übersichtskarte „öffnen“.
+
+**[Design-Prinzip #98]**: Die Kamera entfernt sich mit jeder Phase
+_Core Loop_: Von 2D-Draufsicht über Schulterkamera, isometrische Ansicht und Planeten-/Flottenansicht bis zur Sternenkarte entfernt sich die Perspektive mit jeder Phase.
+_Novelty_: Der wachsende Maßstab (#1) wird durch die Kamera unmittelbar sichtbar.
+
+### Steuerungsgefühl
+
+**[Game Feel #99]**: Träge und schwimmend
+_Core Loop_: Die Steuerung in Phase 1 ist etwas träge und schwimmend, nicht ganz exakt.
+
+**[Game Feel #100]**: Die Steuerung wächst mit dem Körper
+_Core Loop_: Die Steuerung passt sich den Gliedmaßen an. Solange die Kreatur keine oder nur schwache Flossen bzw. rudimentäre Beine hat, ist sie träge und hakelig, und sie wird besser, je „besser“ die Kreatur ist.
+_Novelty_: Evolution wird nicht nur in Werten, sondern direkt in den Händen des Spielers spürbar.
+
+### Look & Art Direction
+
+**[Look #101]**: Low-Poly aus dem Baukasten
+_Core Loop_: Weil alles aus Grundbausteinen besteht, ist ein Look mit wenigen Polygonen naheliegend.
+_Novelty_: Die Technik prägt den Stil, und der Stil verträgt die Technik.
+
+**[Look #102]**: Weniger verspielt als Spore
+_Core Loop_: Der Look muss nicht so verspielt wirken wie bei Spore.
+
+**[Look #103]**: Cel-Shading im Stil von Borderlands
+_Core Loop_: Ein geschickt gesetzter Cel-Shading-Look (flächige Schattierung mit Konturlinien) wie in Borderlands gibt dem Spiel eine eigene Note.
+_Novelty_: Konturen und flächige Schattierung lassen einfache Geometrie bewusst gestaltet statt billig wirken. Das ist ideal für Low-Poly und prozedurale Assets.
+
+**[Look #104]**: Farben in der Mitte
+_Core Loop_: Weniger Sättigung und Kontrast als Borderlands, aber auch nicht gedeckt und düster. Eine mittlere Palette, die zu allen spielbaren Spezies passt und nicht nur zum Schwarm.
+
+**[Look #105]**: Der Stil passt sich subtil an die Distanz an
+_Core Loop_: Weil die Kamera mit jeder Phase weiter weggeht (#98), wird der Stil über die Zeitalter subtil angepasst. Der Grundstil bleibt dabei gleich.
+
+**[Look #106]**: Die Sternenkarte als echte Karte der Galaxis
+_Core Loop_: Phase 4b wirkt nicht wie eine abstrakte, kühle Karte, sondern wie eine echte Karte der Galaxis, nach dem Vorbild der Galaxiekarte von Elite Dangerous (vgl. #97).
+
+_Verworfen:_ Die Farbpalette eines Planeten ändert sich je nach Herrscher. Der Stil bleibt immer gleich.
+
+### Einordnung durch den Entwickler
+
+- Phase 1 und 2 sind gedanklich am weitesten gediehen. Hier ist Spore das stärkste Vorbild.
+- Wirklich neu und anspruchsvoll sind die späteren Phasen (3, 4a, 4b).
+
+---
+
+## Themen und Muster
+
+1. **Ein Prinzip, viele Maßstäbe:** Fressen, Druck und Anpassung wiederholen sich auf jeder Ebene, vom Erbmaterial des Einzellers (#27) bis zur adaptiven Resistenz in der Galaxis (#26, #55).
+2. **Der wachsende Maßstab als Versprechen:** Struktur (#1), Kamera (#98), Bewusstseinsreichweite (#72) und Weltdichte (#86) wachsen gemeinsam. Es gibt nie einen Rückschritt.
+3. **Freiheit innerhalb von Grenzen:** Der Trichter verengt, fühlt sich aber wie Entfaltung an (#18). Die Beschränkung ist der Motor für Wiederspielwert (#21).
+4. **Asymmetrie statt Gleichheit:** Pfade spielen sich grundlegend anders (#40, #83). Ausgeglichen ist das Spiel über den ganzen Durchlauf, nicht in jeder einzelnen Phase (#77).
+5. **Spielspaß vor Realismus:** Beim Bauen (#49), bei der Evolution (#52, #53) und beim Scheitern (#90) wird Realismus nur genutzt, wo er verständlich bleibt und Spaß macht.
+6. **Konzepte sauber trennen:** Körperbau, Kooperationsform, Entwicklungsmodus und Ausrichtung sind unabhängige Achsen (#39, #44, #70).
+7. **Fokus und Umfang:** Nicht zu viel auf einmal (#64). Zentrale Entscheidungen werden mit Wegwerf-Prototypen geprüft.
+
+## Vielversprechende Kombinationen
+
+- **Verschlingen ist Forschung:** #12 + #16 + #23 → #24. Weil alles aus denselben Bausteinen besteht, kann der Schwarm wörtlich die Bauteile seiner Beute übernehmen, begrenzt durch #25.
+- **Selektionsdruck als Motor des Fortschritts:** #53 + #54 + #79. Die Umwelt bestimmt das Angebot, und am Ende treibt der leergefressene Planet den Schwarm ins All.
+- **Der Nachwuchs als Editor-Moment und Neustart:** #52 + #89. Fortpflanzung bringt Fortschritt, der Tod einen Neustart ohne Fortschritt. Beides ist Teil des Generationenwechsels.
+- **Das Bewusstsein als Zeitalter und Grenze:** #67 + #72 + #84. Synapsenkreaturen bestimmen die Reichweite des Schwarms auf dem Planeten und werden in der Galaxis zur zentralen Herausforderung.
+- **Selbst gebaute Einheiten aus der Nähe:** #60 + #93. Ein Echtzeitstrategiespiel, in das man hineinzoomen kann, um die eigenen Kreationen zu sehen.
+- **Begegnungen als Blick in die mögliche Zukunft:** #19 + #32 + #33–#37. Weiter entwickelte Spezies sind mystische, zufällige Randerscheinungen und zeigen, was im Universum möglich ist.
+- **Die Steuerung wächst mit dem Körper:** #14 + #46 + #100. Bauteile verändern nicht nur Werte, sondern direkt das Steuerungsgefühl.
+- **Low-Poly und Cel-Shading:** #75 + #101 + #103. Der Stil verträgt die technischen Grenzen des Baukastens und macht sie zum Merkmal.
+
+---
+
+## Zusammenfassung der Session
+
+### Vielversprechendste Konzepte
+
+**Top-Konzept: Der wachsende Maßstab mit unsichtbarem Trichter**
+Ein Evolutionsspiel vom Einzeller bis zur Galaxis, in dem der Maßstab nie zurückfällt (#1, #98). Jede Entscheidung schärft die Identität der Spezies (#7), fühlt sich aber wie neue Möglichkeiten an (#18, #19). Das ist die Kernvision und gleichzeitig die klarste Abgrenzung zum Vorbild: Hier liegen die beiden größten Schwächen von Spore, der Rückschritt im Maßstab und die flachen Pfade.
+
+**Zweites Konzept: Der Bio-Schwarm als erster durchgehender Pfad**
+Ein Pfad, der in sich durchgehend schlüssig ist: Erbmaterial aus der Beute (#27), Verschlingen als Forschung (#24), Stufen über die Reichweite des Bewusstseins (#72), Ausbruch ins All durch Selektionsdruck (#79, #80) und asymmetrisches Spiel im Weltraum (#82, #83). Er eignet sich als erster Maßstab, an dem sich alle Systeme beweisen müssen. Wichtig: Der Schwarm ist eine Kooperationsform, kein Körperbau (#70).
+
+**Bemerkenswert: Das Baukastensystem als Fundament**
+Derselbe Baukasten für Kreaturen, Einheiten, Gebäude, Fahrzeuge und Welt (#13, #16, #60, #75), mit freier Gestaltung (#14, #46–#49), Low-Poly und Cel-Shading (#101, #103). Er ist zugleich der größte technische Hebel und das größte Risiko, deshalb ist er ein früher Kandidat für Prototypen.
+
+### Wichtigste Erkenntnisse
+
+- **Selektionsdruck ist der rote Faden** (#55). Er verbindet Evolution, Fortschritt und die Phasenübergänge mit einem verständlichen Prinzip: Die Umwelt schlägt vor, der Spieler entscheidet (#53).
+- **Unabhängige Achsen statt Schubladen:** Körperbau, Kooperationsform, Entwicklungsmodus und Ausrichtung (#39, #70) bilden das Fundament für spätere Mischformen (#30). Die Mischformen selbst sind bewusst auf später verschoben.
+- **Ausgeglichen über das ganze Spiel, nicht in jeder Phase** (#77). Stärken und Schwächen der Pfade verteilen sich über die Phasen, und das ist ein Grund, verschiedene Pfade zu spielen.
+- **Das Narrativ entsteht beim Spielen:** Statt einer aufgezwungenen Story entstehen Geschichten aus Pfad, Beschränkung und zufälligen Begegnungen (#21, #33–#38).
+- **Das eigentlich Neue liegt in den späteren Phasen** (3, 4a, 4b). Phase 1 und 2 sind gedanklich weit und stark an Spore angelehnt.
+- **Fokus und Umfang:** „Nicht zu viel auf einmal“ (#64) und Wegwerf-Prototypen für zentrale Entscheidungen.
+
+### Empfohlene nächste Schritte
+
+1. **Game Brief erstellen** (`gds-create-game-brief`): Vision, Säulen (aus den Designprinzipien) und Umfang festhalten, offene Fragen vom Parkplatz übernehmen.
+2. **Technische Grundsatzfrage klären:** Was „ohne Engine“ konkret bedeutet, besonders ab Phase 2 (3D), und wie das Baukastensystem technisch aussehen kann. Das kann mit Recherche (`bmad-deep-recon`) oder mit dem Architekten geschehen.
+3. **Ersten Wegwerf-Prototyp planen:** zum Beispiel den 2D-Kreatur-Editor aus Phase 1 mit träger Steuerung, die mit dem Körper wächst (#91, #99, #100). Dabei die Prototypen so isolieren, dass sie nicht als Vorlage für die eigentliche Umsetzung dienen.
+
 ---
 
 ## Parkplatz: Technische Rahmenbedingungen & offene Fragen
@@ -358,3 +563,27 @@ _Novelty_: Hält die noch unscharfen Konzepte auseinander. Der Schwarm ist nur e
 - **Später (bewusst geparkt):** Mischformen (#30) ausarbeiten. Das setzt voraus, dass die Grundmechaniken von Evolution und Fortschritt geklärt sind (#39, #45).
 - Offen: Was löst die zivilisatorische Ausrichtung aus (#44)?
 - Umfang im Blick behalten: Phase 3 als Echtzeitstrategiespiel ist für sich schon ein großes Projekt (#64).
+- **Vorgehen: Wegwerf-Prototypen.** Zentrale Entscheidungen sollen im Laufe der Entwicklung mit schnell gebauten Prototypen auf Spielspaß getestet werden. Die Prototypen werden danach wieder entfernt und dürfen den Kontext nicht „vermüllen“. Ein Agent soll sie also nicht aus der Git-Historie rekonstruieren und als Vorbild für die eigentliche Umsetzung nehmen. (Umsetzung später klären, z. B. Prototypen außerhalb des Haupt-Repositorys.)
+- Offen: Kann ein Rückschlag (z. B. eine Beinahe-Ausrottung) ein Ausbruch aus dem Trichter (#20) sein? Idee reizvoll, Mechanik noch unklar.
+- Teilweise geklärt: Phase 1 ist 2D, ab Phase 2 ist das Spiel räumlich (3D). Offen ist, was das für „ohne Engine“ und die fehlende 3D-Erfahrung bedeutet.
+- Teilweise geklärt: Art Direction: Low-Poly mit Cel-Shading (#101–#103).
+
+---
+
+## Session abgeschlossen
+
+**Datum:** 2026-11-30 bis 2026-12-01
+**Format:** Brainstorming-Session (freier Modus)
+
+### Ergebnis
+
+Diese Session hat ergeben:
+
+- 106 Ideen (davon 4 bewusst verworfen)
+- 3 priorisierte Konzepte
+- 7 Themen und 8 vielversprechende Kombinationen
+
+### Status
+
+Status: Abgeschlossen
+Abgeschlossene Schritte: [1, 2, 3, 4]
