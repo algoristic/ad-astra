@@ -1,31 +1,161 @@
 # Addendum: Game Brief Ad Astra
 
-Vertiefungen, die in nachgelagerte Dokumente (GDD, Architektur) gehören oder im Brief keinen Platz haben.
+## Orientierung
+
+Dieses Addendum sammelt die Tiefe, die im Brief keinen Platz hat. Ein Teil stammt aus dem Gespräch zum Brief, ein Teil wurde beim Kürzen aus dem Brief hierher verschoben. Die Abschnitte und ihr Zieldokument:
+
+| Abschnitt | Zieldokument |
+|---|---|
+| Design-Vertiefung | GDD |
+| Referenzen & Markt | GDD, Kontext |
+| Technische Rahmenbedingungen | Architektur |
+| Geparkt & verworfen | GDD |
+| Anhang: Originaltext Core Loops | GDD, Quellmaterial |
+
+**Verweise:**
+
+- `#nn`, `Gnn`, `Rnn` sind Ideen aus den Brainstorming-Sessions `game-brainstorm-ad-astra-2026-11-30` und `-2026-12-01`.
+- `Dnn` sind Einträge im `.decision-log.md`.
+
+**Begriffe:** Der Originaltext im Anhang verwendet ältere Namen für die drei Achsen. Es gilt:
+
+| Originaltext | Brief |
+|---|---|
+| Typus | Körperbau |
+| Kooperationsform | Kommunikation |
+| Ausrichtung | Werte |
+
+## Design-Vertiefung
+
+### Systemische statt handgebauter Vielfalt (D18)
+
+- **A, handgebaut:** Jede Kombination der Achsen bekommt eigene Mechaniken und Siegbedingungen. Das Ergebnis ist kontrolliert und poliert, aber der Aufwand wächst mit jeder Kombination. Nach dem damaligen Achsenmodell aus G33 wären das schon 4 × 2 × 4 = 32 Kombinationen gewesen, und das über mehrere Phasen. Beim Entwickeln gäbe es dann nichts mehr zu entdecken.
+- **B, systemisch:** Wenige Regeln beeinflussen sich gegenseitig. Jede Achse bringt eigene Verben und Modifikatoren mit, und die Situation entsteht erst aus dem Zusammenspiel. Der Aufwand wächst mit der Zahl der Regeln, nicht mit der Zahl der Kombinationen. Dafür ist es schwerer zu balancieren, und manche Kombinationen fühlen sich schwächer an.
+- **Entscheidung: B.** Auch Mechaniken und Siegbedingungen sollen sich aus den Systemregeln ergeben. Wenige handgebaute Kernstücke sind zulässig, etwa Verb-Sets für einzelne Spezies-Ausprägungen.
+
+### Skizze: mechanisch verschiedene Pfade in Phase 4 (zu Säule 1)
+
+| Spezies | Vorgehen |
+|---|---|
+| Schwarm | Hat keine festen Strukturen. Zieht von System zu System und nimmt alle Biomasse auf. |
+| Maschinenvolk | Errichtet Stützpunkte in anderen Systemen und unterwirft die Bewohner. |
+| Händlervolk | Sichert sich Ressourcen und drängt andere Systeme in die Abhängigkeit, notfalls mit Handelsblockaden. |
+| Glaubensvolk | Schickt Abgesandte statt Truppen und baut zentral gesteuerte Schulen. So übernimmt es nach und nach das Gedankengut eines Planeten. Das dauert länger als beim Maschinenvolk, die Kontrolle ist dafür dauerhafter. |
+
+Diese vier Verb-Sets sind die zulässigen handgebauten Kernstücke aus D18. Die eigentliche Probe sind Kreuzungen wie ein religiöser Schwarm oder ein Händler-Maschinenvolk, die sich aus dem System ergeben müssen, ohne eigens gebaut zu werden.
+
+### Zwei Punktesysteme (D33)
+
+- **Werte:** verpflichtend und entscheidend für den Sieg. Sie werden in Phase 3 bei jedem Aufstieg verteilt und beim Übergang zu Phase 4 festgeschrieben.
+- **Aufstiegspfade:** optional, sie laufen über alle Phasen und haben viele Wege.
+- Weil Werte verpflichtend und Aufstiegspfade optional sind, wurde der Vorschlag verworfen, beide Systeme zusammenzulegen.
+
+Die Upgrade-Mechanik beider Systeme beschreibt der Originaltext im Anhang. Gemeint ist: konzentriert verteilen für Stärke, breit verteilen für Vielfalt, früh Bioformen, spät das Maschinenvolk.
+
+### Phasenübergänge
+
+Der Brief fasst den Aufbruch als „Kontrolle über den aktuellen Maßstab“ zusammen. Das gilt wörtlich ab Phase 3, also für die Kontrolle über den Planeten und über den Nachbarn. Für die frühen Phasen gelten eigene Bedingungen:
+
+- **Phase 1 zu 2:** Der Körper erreicht eine bestimmte Größe bzw. Komplexität.
+- **Phase 2 zu 3:** Die Gruppe erreicht eine bestimmte Größe, und die Spezies hat die nötigen Organe, etwa einen Mund für Kommunikation oder eine Drüse für Telepathie.
+
+Für alle Übergänge gilt dasselbe: Der Zeitpunkt liegt beim Spieler, Verweilen verbessert den Start, und die Welt wartet nicht (D22, D23).
+
+## Referenzen & Markt
+
+### Vorbilder im Detail
+
+- **Spore (2008)**
+  - *Übernommen:* der Weg von der Zelle ins All, das Editor-Prinzip „Nachwuchs gestalten“ (#48), die Begeisterung der ersten Phasen.
+  - *Nicht übernommen:*
+    - der Rückschritt im Maßstab
+    - drei grobe Pfade, die sich nur in Optik und Animation unterscheiden: Militär erobert, Glaube bekehrt, Wirtschaft kauft auf, gespielt wird alles gleich
+    - die Kopplung von Bauteil und Fähigkeit (#14)
+    - die flache Zivilisations- und Weltraumphase
+    - Phasenübergänge, an denen das Spiel stagniert
+    - der verspielte Look (#102)
+- **Age of Empires und Empire Earth**
+  - *Übernommen:* das Gefühl von Phase 3 mit Basis, Armeen und Stadtmauern sowie der Zoom aus Empire Earth (#93).
+  - *Nicht übernommen:* Mechanik-Tiefe und Mikromanagement. Man muss nicht mithalten.
+- **Stellaris**
+  - *Übernommen:* als Vorbild für Phase 4b die Aufstiegspfade sowie Gouverneure und Sektoren.
+  - *Nicht übernommen:* die Komplexität einer Grand Strategy.
+- **Elite Dangerous**
+  - *Übernommen:* die Galaxiekarte (#97, #106).
+- **Borderlands**
+  - *Übernommen:* Cel-Shading mit Konturen und gezeichnetem Look (#103, #104).
+  - *Nicht übernommen:* die hohe Sättigung.
+- **Tyraniden (Warhammer 40k), Zerg, die Bugs aus Starship Troopers**
+  - *Übernommen:* nur als Recherche für den Schwarm, ohne deren Identität. Ad Astra sucht eine eigene Lösung.
+
+### Markt & Wettbewerb (Stand Dez. 2026)
+
+Die Reviewzahlen sind Schätzungen von SteamSpy.
+
+| Titel | Charakter | Entwicklung | Resonanz |
+|---|---|---|---|
+| Thrive | Open Source (Godot), Freiwilligenteam, wissenschaftlicher Realismus, neun Stufen | 2009 bis v1.0 im Dez. 2025, damit ist erst Stufe 1 von 9 (Mikrobe) fertig | ca. 1,3k Reviews |
+| Elysian Eclipse | Spore-Nachfolger mit sieben geplanten Phasen | seit ca. 2022 nur die Zellphase | – |
+| The Universim | Gottsimulation von der Steinzeit bis zur Raumfahrt, ohne Evolution | 2014 bis 2024, rund 10 Jahre | ca. 8,5k Reviews, Kritik am Spätspiel |
+| Species: ALRE | wissenschaftliche Evolutionssimulation ohne Spielerkreatur | 3 Jahre Early Access waren angekündigt, inzwischen über 8 | ca. 1k Reviews |
+| Ecosystem | Evolution in einer einzigen Phase, ohne Zivilisation | Entwicklung von 2021 bis 2024 | ca. 0,5k Reviews |
+| Cell to Singularity | Idle-Spiel, auch auf Mobile | – | 1 bis 2 Mio. Besitzer, größter Titel der Nische |
+
+**Spore selbst** hat rund 62k positive Reviews und etwa 1.000 gleichzeitige Spieler, 18 Jahre nach der Veröffentlichung. EA plant keinen Nachfolger.
+
+**Kritik an Spore:**
+
+- Die späten Phasen gelten als „extended tutorials“.
+- Die Weltraumphase gilt als „shallow and repetitive“.
+- Soren Johnson spricht von „five games at once“.
+
+**Fazit:** Bis heute deckt kein Spiel alle Phasen ab. Projekte, die überleben, liefern eine Phase vollständig aus und erweitern dann.
+
+**Plattform:** Praktisch immer PC und Steam.
+
+**Gesamtspielzeit** (SteamSpy, unsicher): Spore im Schnitt ca. 16 h (Median 5,5 h), Universim ca. 28 h.
 
 ## Technische Rahmenbedingungen (für die Architektur)
 
-- Ziel ist ein Browser-Client. Assets werden bei Bedarf in den Client geladen, Spielstände werden clientseitig gespeichert. Ein Server-Backend ist bisher nicht vorgesehen.
-- Ein nativer Build bleibt eine Option, falls die Performance es erfordert.
-- Aus dem Brainstorming: Entwickelt wird „ohne Game Engine“. Was das bei 3D ab Phase 2 konkret heißt, ist offen.
-- Wegwerf-Prototypen entstehen außerhalb des Haupt-Repositorys.
+- **Browser-Client:** Assets werden bei Bedarf in den Client geladen, Spielstände werden clientseitig gespeichert. Ein Server-Backend ist bisher nicht vorgesehen.
+- **Nativer Build:** nur, wenn ein Prototyp den Bedarf nachweist (D5).
+- **„Ohne Game Engine“** stammt aus dem Brainstorming. Was das für 3D ab Phase 2 konkret heißt, ist offen.
+- **Wegwerf-Prototypen** entstehen außerhalb des Haupt-Repositorys.
+- **Technisches Prinzip (D42):**
+  - Der *Regelkern* ist solide gebaut: Simulation, Achsen, Aufstiegspfade und Verb-Sets, mit Tests und sauberen Schnittstellen.
+  - Die *Darstellung* bleibt bewusst dünn und darf beim Wechsel von 2D über isometrisch zu 3D ersetzt werden.
+  - Zeigt sich, dass nur der Kern tragfähig ist, wird der Rest neu gebaut.
+- **Editor per MCP:** Der Editor, mit dem auch die meisten Assets entstehen, wird per MCP steuerbar. Dann können Agents Entwürfe und kuratierte Vorlagen mitgestalten.
 
-## Marktrecherche (Stand Dez. 2026, Kurzfassung)
+## Geparkt & verworfen
 
-- **Thrive:** Open Source, Godot, Freiwilligenteam. Von 2009 bis v1.0 im Dez. 2025 vergingen 16 Jahre, und v1.0 schließt erst Stufe 1 von 9 ab (Mikrobe). Ca. 1,3k Steam-Reviews.
-- **The Universim:** Gottsimulation von der Steinzeit bis zur Raumfahrt. Von 2014 bis 2024 rund 10 Jahre. Ca. 8,5k Reviews, Kritik am Spätspiel.
-- **Elysian Eclipse:** als Spore-Nachfolger positioniert, mit 7 Stufen. Seit ca. 2022 gibt es nur die Zellstufe.
-- **Species: ALRE:** 3 Jahre waren angekündigt, inzwischen sind es über 8 Jahre Early Access.
-- **Ecosystem:** Evolution mit nur einer Stufe. Von 2021 bis 2024.
-- **Cell to Singularity:** Idle-Game, größter Titel der Nische mit 1–2 Mio. Besitzern.
-- **Spore:** Rund 62k positive Reviews und ca. 1.000 gleichzeitige Spieler, 18 Jahre nach Release. EA plant kein Sequel.
-- **Spore-Kritik:** Die späten Stufen gelten als „extended tutorials“, Space als „shallow and repetitive“. Soren Johnson spricht von „five games at once“.
-- **Fazit:** Bis 2026 ist kein Spiel erschienen, das alle Stufen abdeckt. Projekte, die überleben, liefern eine Stufe vollständig aus und erweitern dann.
-- **Plattform:** praktisch immer PC/Steam.
-- **Gesamtspielzeit (SteamSpy-Schätzung):** Spore ca. 16 h im Durchschnitt (Median 5,5 h), Universim ca. 28 h.
+### Offen oder geparkt
 
-## Core Loops je Phase und Mechaniken (Nutzer, 2026-12-03)
+- Zu welcher Achse gehört die Bewusstseinsreichweite (#72)?
+- Ein Baukasten für die Züchtung (G36)
+- Überlichtreisen des Schwarms (#81)
+- Mischformen (#30, #31), bewusst geparkt. Gemeint ist etwas anderes als die zentralen *Kreuzungen* von Achsen. Was genau, steht im Brainstorming.
+- Der Phasenübergang als Minispiel (#63)
+- Eine Anzeige für den Selektionsdruck (#54), inzwischen nur noch ein Prüfkandidat (G3)
+- Ein angreifbares Herz je Spezies (#67, G27, G39), Kandidat für eine Mechanik
+- Wirtschaftskrieg (Embargos, Preisdumping) und gegenseitige Abhängigkeit, wegen der Komplexität geparkt
 
-Im Original übernommen. Das ist Quellmaterial für den GDD.
+### Verworfen
+
+- R2 „Wer etwas oft nutzt, wird darin besser“ und R6 „Ungenutzte Merkmale verkümmern“. Beide passen nicht zur Vision.
+
+### Kandidaten für Prototypen
+
+- Das Spielgefühl in Phase 1, „träge und schwimmend“ (#99). Das ist der erste Kandidat für einen Wegwerf-Prototyp.
+- Ob Punkte erspielt oder gewählt werden (D32)
+
+---
+
+## Anhang: Originaltext Core Loops (2026-12-03)
+
+Der Text wurde unverändert übernommen. Überschriften und Begriffe sind die des Originals.
+
+<!-- Beginn Originaltext -->
 
 # Core Loop
 
@@ -114,3 +244,5 @@ Für mich war relativ früh gedanklich klar, dass Kooperationsform, Typus und Au
 Die Lösung habe ich in einem Konzept gefunden, das an die Aufstiegspfade von Stellaris angelehnt ist, deshalb nenne ich das Konzept erstmal so. Über alle Phasen verteilt erhält der Spieler Punkte, die er auf diesen Pfaden verteilen kann, die im übrigen auch Verzweigungen und Abhängigkeiten zueinander haben können. Dort gibt es Basis-Kategorien wie bspw. Biologie, Erfindergeist, Wissenschaft oder Psionik und solche, die in späteren Zeitaltern darauf aufbauen, wie Genetik (baut auf Biologie und Technologie auf). Bestimmte Punktverteilungen schalten mächtige Upgrades im Technologiebaum frei - wie bspw. ein starker Fokus auf Biologie die Möglichkeit, dass alles als Bioformen gebaut wird. Gekoppelt mit anderen Entscheidungen, wie bspw. der Kommunikation via Telepathie wird daraus "der Schwarm" aus meinen Beispielen.
 
 Merke: diese mächtigen Upgrades erscheinen abhängig von der aktuellen Phase. Ein starkes Leveling in Biologie schafft bereits in Phase 2 oder beim Übergang nach Phase 3 die Bioformen frei, der Aufstieg zum Maschinenvolk erfolgt dafür vermutlich viel später, bspw. erst in Phase 4 oder beim Übergang zwischen Phase 3 und 4a. Hierbei gilt natürlich das Balancing: frühe Upgrades bringen möglicherweise einen entsprechend frühen Boost, spätere Upgrades sind zwar schwerer zu erhalten und der Verzicht auf frühe Upgrades macht die frühen Phasen schwerer, dafür haben dann die späteren Upgrades klare Vorteile gegenüber den frühen.
+
+<!-- Ende Originaltext -->
