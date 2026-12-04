@@ -1,7 +1,7 @@
 ---
 title: "Ad Astra – Development Epics (MVP: vertikaler Schnitt Phase 1–4a)"
 gdd: gdd-ad-astra.md
-status: review
+status: final
 created: 2026-12-04
 updated: 2026-12-04
 ---
@@ -24,7 +24,7 @@ Kein Audio (B-D44).
 - Abkürzungen ohne technische Schulden, die sich nicht beseitigen lassen (B-D39).
 - Jedes Epic endet spielbar, als Link im Browser.
 - Bei Zielkonflikten im Backlog gewinnt die höhere Säule (B-D27).
-- Wegwerf-Prototypen (PT) entstehen außerhalb des Haupt-Repos und werden nach der Auswertung verworfen (B-D40).
+- Wegwerf-Prototypen (PT) entstehen im Repository `ad-astra-prototypes`, nicht im Haupt-Repo. Nach der Auswertung werden sie dort archiviert. Ihr Code fließt nicht ins Hauptspiel und dient Agents nicht als Vorlage (B-D40, GDD-D32).
 - KI-Verhalten hängt an Simulationszuständen, nie an festen Minuten (B-D24, B-D28).
 
 Verweise auf Mechaniken (M1–M9) und Abschnitte beziehen sich auf `gdd-ad-astra.md`. Alle Zahlen sind *Startwerte* laut GDD.

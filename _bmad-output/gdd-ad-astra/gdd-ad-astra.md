@@ -3,7 +3,7 @@ title: "Ad Astra – Game Design Document"
 game_type: "strategy"
 game_type_note: "Strategie-Hybrid: Evolution (Phase 1–2) → RTS-light (Phase 3) → 4X-light (Phase 4a/4b), plus Systemabschnitt (simulation) und Bewegungs-Feel-Tabelle"
 platforms: ["Browser (Desktop, Maus + Tastatur)"]
-status: review
+status: final
 created: 2026-12-03
 updated: 2026-12-04
 sources:
@@ -107,7 +107,7 @@ Ad Astra hat keinen technischen Vorsprung, den andere nicht kopieren könnten. D
 
 1. **Nicht scheitern** (B-D2). Das Projekt läuft nebenberuflich, ohne Zeitplan. Jeder Schritt endet in etwas Spielbarem.
 2. **MVP-Hypothese beweisen.** Zwei Durchläufe mit unterschiedlichen Entscheidungen fühlen sich in Phase 4a mechanisch verschieden an. Der Spieler kann den Unterschied auf seine frühen Entscheidungen zurückführen.
-3. **Vertikale Schnitte.** Der MVP ist der erste bleibende Schnitt durch Phase 1–4a. Weitere Schnitte folgen in kleinen Inkrementen. Wegwerf-Prototypen beantworten einzelne Fragen und werden danach verworfen (B-D40).
+3. **Vertikale Schnitte.** Der MVP ist der erste bleibende Schnitt durch Phase 1–4a. Weitere Schnitte folgen in kleinen Inkrementen. Wegwerf-Prototypen beantworten einzelne Fragen. Ihr Code fließt nicht ins Hauptspiel, sondern wird im Repository `ad-astra-prototypes` archiviert (B-D40, GDD-D32).
 4. **Nichts auf Vorrat.** Kein System entsteht für „vielleicht irgendwann“. Abkürzungen sind erlaubt, solange sie keine technischen Schulden erzeugen, die sich nicht beseitigen lassen (B-D3, B-D39).
 5. **Regelkern solide, Darstellung austauschbar** (B-D42). Die Darstellung darf von 2D über isometrisch zu 3D ersetzt werden, ohne die Regeln anzufassen.
 
@@ -945,11 +945,14 @@ Die MVP-Prüfung führen der Entwickler und 2–3 externe Spieler durch (B-D43).
 - Ein Entwickler mit viel Erfahrung in Webentwicklung, ohne Erfahrung mit Spielen, 3D oder Engines.
 - Nebenberuflich, ohne Zeitplan. Agents übernehmen das Heavy Lifting (B-D2, B-D3).
 - Browser-Grafik reicht für 2D und isometrische Darstellung im MVP.
-- Wegwerf-Prototypen entstehen außerhalb des Haupt-Repositorys, werden nach der Auswertung verworfen und dienen Agents nicht als Vorlage (B-D40).
+- Wegwerf-Prototypen entstehen im eigenen Repository `ad-astra-prototypes` neben `ad-astra`, ein Ordner je Prototyp (B-D40, GDD-D32):
+  - Nach der Auswertung werden sie dort archiviert und nicht weiterentwickelt.
+  - Ihr Code fließt nicht ins Hauptspiel und dient Agents nicht als Vorlage.
+  - Die Erkenntnisse hält je ein Bericht in `_bmad-output/prototypes/` fest. Nur dieser Bericht ist Quelle für GDD und Epics.
 - Tests mit 2–3 externen Spielern.
 
 **Wegwerf-Prototypen** (GDD-D29):
-- **PT1 Schwimmgefühl:** erledigt (= `prototypes/p1-schwimmgefuehl.md`). Werte stehen in der Feel-Tabelle.
+- **PT1 Schwimmgefühl:** erledigt. Code: `ad-astra-prototypes/p1-schwimmgefuehl/`, Bericht: `_bmad-output/prototypes/p1-schwimmgefuehl.md`. Werte stehen in der Feel-Tabelle.
 - **PT3 Verb-Set-Kontrast:** parallel zu E1, Auswertung vor E4. Frage: Spielen sich Schwarm und Händlervolk als 4a-Graybox mit festen Spezies-Profilen verschieden? Bewertet wird auch, ob die Machtfantasie trägt („Ich bin der Hunger“ gegenüber „Alle sind abhängig von mir“).
 - **PT2 Punkte-Hybrid:** vor E4. Frage: Fühlen sich Neigungspunkte erspielt an, und versteht der Spieler, woher sie kommen? (GDD-D7)
 

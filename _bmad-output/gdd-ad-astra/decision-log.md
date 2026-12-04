@@ -74,3 +74,7 @@ Fünf Prüfungen sind gelaufen: Brief, Addendum, Decision Log des Briefs, Brains
 - **GDD-D31 (Leitplanke Darstellung prüfbar):** Die Leitplanke „Darstellung austauschbar“ (B-D42) in `epics.md` bekommt zwei prüfbare Kriterien: Der Regelkern läuft und wird getestet ganz ohne Darstellung. Die Darstellung liest nur den Zustand und schickt nur Befehle, sie enthält keine Spielregeln.
   - **Warum:** Der Sprung vom MVP (2D/isometrisch, Platzhalter) zum Zielstil (Low-Poly-3D, Cel-Shading) soll ohne Neuentwicklung der Regeln gelingen. Ohne Kriterium ist „austauschbar“ in Tickets und Reviews nicht prüfbar.
   - **Abgrenzung:** Die technische Umsetzung der Trennung entscheidet die Architektur (Winston).
+- **GDD-D32 (Prototypen-Repository, präzisiert B-D40 und GDD-D23):** Wegwerf-Prototypen entstehen im eigenen Repository `ad-astra-prototypes` neben `ad-astra`, ein Ordner je Prototyp. Nach der Auswertung werden sie dort archiviert statt gelöscht.
+  - **Warum:** Der Nutzer will die Prototypen als Archiv behalten, ohne dass sie den Code des Hauptspiels beeinflussen.
+  - **Was bleibt:** Ihr Code fließt nicht ins Hauptspiel, wird nicht weiterentwickelt und dient Agents nicht als Vorlage (B-D40). Quelle für GDD und Epics ist nur der Erkenntnisbericht in `_bmad-output/prototypes/`.
+- **GDD-D33 (Freigabe):** Der Nutzer hat den GDD gelesen und freigegeben. `gdd-ad-astra.md` und `epics.md` stehen auf `status: final`. Die Startwerte bleiben als Tuning-Vorschläge markiert (GDD-D20, GDD-D28).
