@@ -3,10 +3,14 @@ type: epic
 title: "Regelkern und Durchstich"
 parent: initiative-ad-astra-mvp
 covers: [R1]
-sources: []
-companions: []
+sources:
+  - _bmad-output/initiative-ad-astra-mvp/initiative-ad-astra-mvp.md
+  - _bmad-output/gdd-ad-astra/epics.md
+  - _bmad-output/gdd-ad-astra/gdd-ad-astra.md
+companions:
+  - _bmad-output/initiative-ad-astra-mvp/arch-spine-ad-astra/arch-spine-ad-astra.md
 after: []
-refined: false
+refined: true
 risk: high
 ---
 
@@ -19,6 +23,24 @@ Der Durchstich zuerst (GDD-D21): Alle vier Phasen sind als graue Minimal-Loops a
 ## Outcome
 
 Der Entwickler spielt im Browser einen grauen Durchlauf von der Zelle bis zur Nachbar-Kontrolle und sieht, dass Achsen und Übertrag über alle Phasen ankommen.
+
+## Requirements
+
+- R1 (epics.md E1 Story 1; Spine AD-9): Ein neuer Durchlauf erhält einen frischen Seed, aus dem ein Weltmodell mit Karten, Rivalen und einem garantierten Antagonisten im Nachbarsystem entsteht (#85), und beginnt als Zelle in Phase 1; gleicher Seed ergibt in jeder Phase dieselbe Startwelt.
+- R2 (epics.md E1 Story 2; gdd-ad-astra.md Phasenübergänge): Ist eine Phasenbedingung erfüllt, zeigt das Spiel einen Hinweis; aufgebrochen wird nur, wenn der Spieler es auslöst.
+- R3 (epics.md E1 Story 3; GDD-D26, #18, #19): Beim Aufbruch zieht die Kamera ca. 3 s zurück; der Aufbruch-Dialog zeigt, was neu möglich wird, nicht genommene Abzweigungen ausgegraut mit Fragezeichen, und sammelt die Aufbruch-Entscheidungen (Grundpunkte bei 1→2 und 2→3, Wahl bei Werte-Gleichstand 3→4a).
+- R4 (epics.md E1 Story 4; Spine AD-8): Jeder Aufbruch schreibt die Achse fest (Körperbau 1→2, Kommunikation 2→3, Werte 3→4a), und der Übertrag kommt über `exit`/`enter` in der nächsten Phase an; die Berechnung nach der GDD-Tabelle liefern E2–E4.
+- R5 (epics.md E1 Graue Minimal-Loops): Phase 1 grau: Die Zelle schwimmt mit PT1-Werten, frisst und erzeugt Nachwuchs; im Editor-Stub wählt der Spieler den Körperbauplan und fügt ein Bauteil hinzu.
+- R6 (epics.md E1 Graue Minimal-Loops): Phase 2 grau: Eine Gruppe folgt dem Spieler, und er wählt ein Kommunikationsorgan.
+- R7 (epics.md E1 Graue Minimal-Loops; gdd-ad-astra.md Win/Loss Conditions): Phase 3 grau: ein Rivale, ein Zeitalter-Aufstieg mit Verteilung der Werte-Punkte und Eroberung seiner Siedlung; Verlust der Heimatsiedlung verliert die Phase.
+- R8 (epics.md E1 Graue Minimal-Loops; gdd-ad-astra.md M9): Phase 4a grau: eine Welt und der Antagonist, Basis-Verben Flotte und Invasion mit Auto-Kampf, Verb-Set-Zuordnung als Platzhalter; Kontrolle über die Heimatwelt des Antagonisten ist der Sieg, Verlust der eigenen Heimatwelt die Niederlage.
+- R9 (epics.md E1 Speziesmodell; Spine AD-10, AD-12): Ein Speziesmodell überdauert alle Phasen mit Körper (Bauteile mit Typ und Stufe, Erscheinung getrennt), drei Achsen mit Festschreib-Status, den Punktesystemen Werte und Aufstiegspfad mit Grund- und Neigungspunkten sowie Modifikatoren mit Quelle; Tests belegen die Rechenregel aus AD-10.
+- R10 (epics.md E1 Stories 5–6; GDD-D8, GDD-D10, Spine AD-6): „Speichern & Beenden“ setzt genau dort fort, eine Niederlage in Phase 3 oder 4a startet ab dem Phasenbeginn-Stand neu, und unpassende Spielstände werden mit Hinweis verworfen.
+- R11 (epics.md E1 Story 7; Spine INV-3): Der Wiederholungstest zeigt, dass gleicher Seed und gleiche Befehle denselben Endzustand und dasselbe Ergebnis des Auto-Kampfs ergeben.
+- R12 (epics.md E1 Story 8; Spine Contract index): Der Regelkern legt Chronik-Einträge aller Kategorien aus gdd-ad-astra.md *Win/Loss Conditions* an, und am Ende listet eine Roh-Chronik als Text alle Festschreibungen und Punkte.
+- R13 (gdd-ad-astra.md Controls and Input): Jede Phase hat eine Pause, auch ein offenes Menü oder der offene Editor pausiert, und die Tasten sind frei belegbar.
+- R14 (Spine Structural seed and operations, Durchsetzung der Konventionen): Das Repo ist ein pnpm-Workspace mit allen Paketen; die CI prüft Typen, Formatierung und Lint mit allen Regeln, führt Vitest, Build und Playwright-Rauchtest aus und deployt auf Pages, wobei ein roter Schritt das Deployment verhindert.
+- R15 (Spine Design paradigm and boundaries, Messpunkte): Das Referenzgerät ist festgelegt, das FPS-Overlay ist im Entwicklungsmodus an und im Produktions-Build per URL-Schalter zuschaltbar, und das Messprotokoll-Gerüst (Seed, Spielzeit je Phase, Ladezeit, Phasenwechsel, Fortsetzen) liegt in IndexedDB.
 
 ## Done when
 
@@ -38,9 +60,12 @@ Der Entwickler spielt im Browser einen grauen Durchlauf von der Zelle bis zur Na
 
 - parent — _bmad-output/initiative-ad-astra-mvp/initiative-ad-astra-mvp.md, Requirements R1
 - source — _bmad-output/gdd-ad-astra/epics.md, E1: Regelkern und Durchstich
+- source — _bmad-output/gdd-ad-astra/gdd-ad-astra.md, Phasenübergänge, Win/Loss Conditions, Controls and Input
 - architecture — _bmad-output/initiative-ad-astra-mvp/arch-spine-ad-astra/arch-spine-ad-astra.md, Capability map (E1), AD-1–AD-3, AD-5–AD-13, Consistency conventions, Contract index, Structural seed and operations
 
 ## Notes
 
-- Open question: Bindet die Angular-CLI `core` und `render` direkt aus dem Quellcode ein, auch mit Einstiegspunkten je Phase? Eine kurze Probe zu Beginn von E1 klärt das (Spine Open questions).
-- Unknown: konkrete Felder der Verträge, Obergrenze N Ticks je Frame, Referenzgerät, Lint- und Formatter-Werkzeug; E1 entscheidet sie (Spine Explicitly deferred decisions).
+- Assumption: Die Angular-CLI bindet `core` und `render` direkt aus dem Quellcode ein, auch mit Einstiegspunkten je Phase; die erste Story prüft das mit einer kurzen Probe, sonst werden die Pakete vorher gebaut (Spine Open questions).
+- Assumption: Konkrete Felder der Verträge, Obergrenze N Ticks je Frame, Lint- und Formatter-Werkzeug und Referenzgerät legt die E1-Story fest, die sie zuerst braucht (Spine Explicitly deferred decisions).
+- Assumption: Die grauen Phasen nutzen vereinfachte Aufbruch-Bedingungen als Inhaltswerte, damit ein Durchlauf ≤ 10 min bleibt; die Bedingungen aus dem GDD bringen E2–E5.
+- Decision: 2026-12-05 — Kein `prd-epic` für E1: epics.md und GDD klären die Spielerseite, der Spine die Technik. Bei Hobby-Stakes keine eigenen UX- oder Architektur-Companions für E1.
