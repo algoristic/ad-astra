@@ -1,0 +1,67 @@
+# Stories von E1 „Regelkern und Durchstich“. Tabellenreihenfolge = Bau-Reihenfolge.
+# Alle Stories berühren core, render und app: eine geordnete Spur, keine parallele Arbeit.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Ein Durchlauf startet als graue Zelle in Phase 1"
+description = "Über den Pages-Link aus `main` startet der Spieler einen Durchlauf mit frischem Seed und schwimmt, frisst und vermehrt sich als graue Zelle; im Editor-Stub wählt er Körperbauplan und ein Bauteil. Workspace, CI mit Deployment, Regelkern, Spielschleife und Messpunkte entstehen hier für alle folgenden Stories, und der Entwickler legt Referenzgerät, Repo und Pages fest."
+verify = "Über den Pages-Link startet ein Durchlauf in Phase 1: Die Zelle schwimmt, frisst und erzeugt Nachwuchs, Pause hält die Spielzeit an, eine umbelegte Taste wirkt, und im Produktions-Build zeigt der URL-Schalter das FPS-Overlay. Ein absichtlich roter Lint-Schritt verhindert das Deployment, das Referenzgerät ist notiert, und das Messprotokoll enthält Seed, Spielzeit in Phase 1 und Ladezeit bis Hauptmenü."
+covers = ["R1", "R5", "R9", "R13", "R14", "R15"]
+after = []
+hitl = true
+risk = "high"
+plan_checkpoint = true
+references = [
+  "architecture — _bmad-output/initiative-ad-astra-mvp/arch-spine-ad-astra/arch-spine-ad-astra.md, Structural seed and operations, Consistency conventions, Contract index, Design paradigm and boundaries (Messpunkte), AD-1–AD-3, AD-5–AD-7, AD-9–AD-13",
+  "source — _bmad-output/prototypes/p1-schwimmgefuehl.md, Bewegungsmodell und Startwerte",
+]
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "Der Aufbruch trägt die Spezies von Phase 1 bis in Phase 3"
+description = "Der Spieler bricht nach einem Hinweis selbst auf, erlebt Kamera-Rückzug und Aufbruch-Dialog, und Körperbau und Kommunikation kommen festgeschrieben in der grauen Phase 2 (Gruppe folgt) und der grauen Phase 3 (Rivale, Aufstieg, Eroberung) an. Baut auf Story 1 auf; Story 3 nutzt den Aufbruch-Ablauf für 3→4a, Story 4 die Phasenwechsel für den Phasenbeginn-Stand."
+verify = "Ein Durchlauf führt von Phase 1 über Phase 2 bis zur Eroberung der Rivalen-Siedlung in Phase 3. Bei den Aufbrüchen 1→2 und 2→3 erscheinen Hinweis, Kamera-Rückzug und Dialog mit ausgegrauten Abzweigungen; die Achsen stehen festgeschrieben in der Spezies. Der Verlust der Heimatsiedlung verliert die Phase, Pause wirkt in Phase 2, Phase 3 und im Dialog, und das Messprotokoll enthält die Dauer jedes Phasenwechsels."
+covers = ["R2", "R3", "R4", "R6", "R7", "R13", "R15"]
+after = [1]
+hitl = false
+risk = "medium"
+references = [
+  "architecture — _bmad-output/initiative-ad-astra-mvp/arch-spine-ad-astra/arch-spine-ad-astra.md, AD-8, AD-13, Contract index (Übertrag, Achsen- und Pfad-Optionen mit Freischaltungen)",
+  "source — _bmad-output/gdd-ad-astra/gdd-ad-astra.md, Phasenübergänge, Win/Loss Conditions",
+]
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "Phase 4a endet mit dem Sieg und der Roh-Chronik"
+description = "Über den Aufbruch-Ablauf aus Story 2 kommt die Spezies mit festgeschriebenen Werten in die graue Phase 4a, trifft auf den Antagonisten mit einem Platzhalter-Verb-Set aus dem Seed und erobert mit Flotte, Invasion und deterministischem Auto-Kampf seine Heimatwelt; nach dem Sieg listet die Roh-Chronik alle Festschreibungen und Punkte. Story 4 nutzt die Niederlage in 4a, E5 und E6 nutzen Auto-Kampf und Chronik-Einträge."
+verify = "Ein grauer Durchlauf von der Zelle bis zur Nachbar-Kontrolle dauert über den Pages-Link ≤ 10 min. Er endet mit einer Roh-Chronik, die alle drei Achsen und alle Punkte listet. Bei Werte-Gleichstand fragt der Dialog 3→4a nach der Wahl. Der Verlust der eigenen Heimatwelt ist die Niederlage, Pause wirkt in 4a, und der Wiederholungstest läuft in der CI grün."
+covers = ["R3", "R4", "R8", "R11", "R12", "R13"]
+after = [2]
+hitl = false
+risk = "medium"
+references = [
+  "architecture — _bmad-output/initiative-ad-astra-mvp/arch-spine-ad-astra/arch-spine-ad-astra.md, AD-3, AD-8, AD-9, AD-10, Contract index (Chronik-Eintrag, Verb-Set-Zuordnung)",
+  "source — _bmad-output/gdd-ad-astra/gdd-ad-astra.md, Win/Loss Conditions, M9",
+]
+refine = true
+
+[[entry]]
+id = 4
+type = "story"
+title = "Speichern & Beenden und Neustart ab Phasenbeginn"
+description = "Der Spieler beendet in jeder Phase mit „Speichern & Beenden“ und setzt genau dort fort; nach einer Niederlage in Phase 3 oder 4a startet die Phase ab dem Phasenbeginn-Stand neu, und unpassende Spielstände werden mit Hinweis verworfen. Nutzt die Phasenwechsel aus Story 2 und die Niederlage in 4a aus Story 3."
+verify = "In jeder der vier Phasen setzt ein Fortsetzen nach „Speichern & Beenden“ am selben Zustand fort. Eine Niederlage in Phase 3 und in 4a startet ab Phasenbeginn neu. Ein manipulierter Stand wird mit Hinweis verworfen, Tastenbelegung und Messprotokoll bleiben erhalten, und das Messprotokoll enthält die Dauer des Fortsetzens."
+covers = ["R10", "R15"]
+after = [3]
+hitl = false
+risk = "medium"
+references = [
+  "architecture — _bmad-output/initiative-ad-astra-mvp/arch-spine-ad-astra/arch-spine-ad-astra.md, AD-6, Consistency conventions (Spielstände)",
+  "source — _bmad-output/gdd-ad-astra/decision-log.md, GDD-D8, GDD-D10",
+]
+refine = true
