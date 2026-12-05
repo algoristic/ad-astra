@@ -1,0 +1,56 @@
+# Epics der Initiative ad-astra-mvp, verbatim aus _bmad-output/gdd-ad-astra/epics.md (E1–E6).
+# Tabellenreihenfolge = Bau-Reihenfolge. PT3 (parallel zu E1) und PT2 (vor E4) laufen in ad-astra-prototypes, nicht hier (C8, C9).
+
+[[epic]]
+id = 1
+slug = "epic-regelkern-und-durchstich"
+title = "Regelkern und Durchstich"
+description = "Alle vier Phasen sind grau verkettet auf einem soliden Regelkern spielbar: ein Durchlauf von der Zelle bis zur Nachbar-Kontrolle in ≤ 10 min, mit Speicherständen und einer Roh-Chronik aller drei festgeschriebenen Achsen."
+covers = ["R1"]
+
+[[epic]]
+id = 2
+slug = "epic-phase-1-und-kreaturen-editor"
+title = "Phase 1 und Kreaturen-Editor"
+description = "Phase 1 ist das einzige ausgearbeitete Stück des MVP: träges Schwimmen mit PT1-Gefühl, ein Editor, dessen Bauteile die Steuerung verändern, und ein Agent, der per MCP Organismen baut."
+covers = ["R2"]
+after = [{ epic = 1, needs = "Regelkern mit Speziesmodell, Phasenmodul-Schnittstelle (enter/exit), Befehle, Momentaufnahme, Modifikator-Rechenregel (AD-10), Inhalts-Schemas, Spielstand-Format, Render-Modul-Schnittstelle, Spielschleife, Editor-Stub, Referenzgerät mit FPS-Overlay sowie CI und Pages" }]
+
+[[epic]]
+id = 3
+slug = "epic-phase-2"
+title = "Phase 2"
+description = "Vom Individuum zur Gruppe: Die Kreatur führt an Land eine Gruppe, und das gewählte Kommunikationsorgan ändert spürbar, wie der Spieler sie steuert."
+covers = ["R3"]
+after = [{ epic = 2, needs = "Kreaturen-Editor mit Bauteil-System und MCP-Werkzeugen, exit von Phase 1 mit Übertrag p1→p2 (festgeschriebener Körperbau, Bonus-Bauteilstufen)" }]
+
+[[epic]]
+id = 4
+slug = "epic-phase-3"
+title = "Phase 3"
+description = "RTS-light: Die Werte entscheiden, wie der Planet übernommen wird, und der Körperbau, wie Einheiten entstehen; der Aufbruch ordnet das Verb-Set zu."
+covers = ["R4"]
+after = [{ epic = 3, needs = "exit von Phase 2 mit Übertrag p2→p3 (Sammler, Werte-Startpunkte, Aufstiegspfad-Punkte, Ergebnis der Bioformen-Prüfung 2→3, festgeschriebene Kommunikation)" }]
+
+[[epic]]
+id = 5
+slug = "epic-phase-4a-und-verb-sets"
+title = "Phase 4a und Verb-Sets"
+description = "Die Kernhypothese: Basis, Schwarm und Händlervolk spielen sich in 4a mechanisch verschieden und tragen ihre Machtfantasie bis zum MVP-Sieg über den Antagonisten."
+covers = ["R5"]
+after = [
+  { epic = 4, needs = "vollständige Verb-Set-Zuordnung, exit von Phase 3 mit Übertrag p3→p4a und die im Weltmodell erfasste Verweildauer in Phase 3 (Startstärke des Antagonisten)" },
+  { epic = 1, needs = "deterministischer Auto-Kampf (M9) und Weltmodell mit Antagonist-Verb-Set per Seed" },
+]
+
+[[epic]]
+id = 6
+slug = "epic-chronik-testfassung-messung"
+title = "Chronik, Testfassung, Messung"
+description = "Die MVP-Hypothese ist mit 2–3 externen Spielern geprüft: Sie sehen nach dem Sieg die vollständige Chronik, und die Entscheidung über den nächsten Schritt steht im Decision Log."
+covers = ["R6"]
+after = [
+  { epic = 5, needs = "MVP-Sieg als Auslöser der Chronik und alle Verb-Sets spielbar" },
+  { epic = 4, needs = "vollständige Verb-Set-Zuordnung als reine Funktion für die Zeile „Andere Weichen“" },
+  { epic = 1, needs = "Chronik-Einträge aller Kategorien im Regelkern und Messprotokoll-Gerüst" },
+]
