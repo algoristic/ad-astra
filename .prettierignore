@@ -1,0 +1,10 @@
+_bmad/
+_bmad-output/
+.claude/
+skills-lock.json
+pnpm-lock.yaml
+node_modules/
+dist/
+.angular/
+test-results/
+playwright-report/

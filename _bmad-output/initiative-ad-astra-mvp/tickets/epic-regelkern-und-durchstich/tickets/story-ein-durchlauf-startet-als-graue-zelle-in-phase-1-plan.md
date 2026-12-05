@@ -3,14 +3,14 @@ title: 'Story 1.1 – Ein Durchlauf startet als graue Zelle in Phase 1'
 type: feature
 ticket: '1'
 created: '2026-12-05'
-status: ready-for-dev
-baseline_revision: ''
+status: built
+baseline_revision: '396c1dfc1f0ffd64b1ead9c69f5e321be4a1a87b'
 route: full
 route_source: auto
 risk: high
-review: ''
-review_source: ''
-lenses_ran: []
+review: quick
+review_source: pinned
+lenses_ran: [quick]
 review_loop_iteration: 0
 context:
   - '{project-root}/_bmad-output/initiative-ad-astra-mvp/arch-spine-ad-astra/arch-spine-ad-astra.md'
@@ -55,25 +55,25 @@ Greenfield: Das Repo enthält nur `_bmad*`, `README.md` und `skills-lock.json`; 
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] `package.json`, `pnpm-workspace.yaml`, `.nvmrc` (26.14.0), `tsconfig.base.json`, `.prettierrc.json`, `.prettierignore`, `.gitignore`, `vitest.config.ts` (projects) -- Root-Workspace und Skripte `typecheck`, `format:check`, `lint`, `test`, `build`, `e2e` -- R14
-- [ ] `packages/core/src/schemas/{common,species,run-world,commands,p1-state}.ts`, `packages/core/src/schemas/content/{run-world-content,p1-content,parts}.ts` -- alle Verträge als zod-Schemas (Felder siehe Design Notes) -- R9, Contract index
-- [ ] `packages/core/src/species/{modifier,body,species}.ts` -- `effectiveValue`, `upsertModifier`, `complexity`, `createSpecies` -- AD-10, AD-12
-- [ ] `packages/core/src/run-world/{streams,run-world}.ts` -- Ströme `<phaseId>.<teilsystem>` (FNV-1a über den Schlüssel, XOR mit dem Seed), `createRunWorld` mit Rivalen und genau einem Antagonisten -- AD-9
-- [ ] `packages/core/src/sim/{run,commands,snapshot,deep-readonly,ticks}.ts` -- `createRun`, `tick`, `dispatch` (zod-Prüfung, Phasenweiche, Befehlsprotokoll), `snapshot`, `TICKS_PER_SECOND = 60` -- AD-3, AD-7
-- [ ] `packages/core/src/phases/phase-module.ts`, `packages/core/src/phases/p1/{index,enter,map,movement,food,commands,snapshot,rules}.ts` -- Phase 1 grau; `rules.ts` rechnet die Inhalte einmal in Werte je Tick um -- AD-8, AD-11
-- [ ] `packages/core/src/index.ts`, `packages/core/src/p1.ts`, `packages/core/package.json` -- Einstiegspunkte `.` und `./p1`
-- [ ] `packages/core/test/*.test.ts` -- Rechenregel (gemischt `add`/`pct`, mehrere Stufen einer Quelle), Modifikator ohne Quelle (Schema + `@ts-expect-error`), Seed-Gleichheit/-Ungleichheit, Bewegung, Fressen, Nachwuchs, Editor, Ablehnung = Deep-Equal, JSON-Rundlauf, Befehls-Namensmuster, Matrix oben -- AC2, AC4–AC6, AC9
-- [ ] `packages/content/{package.json,run-world.json,p1/p1-start-values.json,p1/parts.json}`, `packages/content/test/content.test.ts` -- Startwerte, alle Dateien gegen die Schemas geprüft -- AD-11, AC3
-- [ ] `packages/render/src/{index,render-module,renderer}.ts`, `packages/render/src/p1/{index,p1-render-module}.ts` -- PixiJS 8 über `autoDetectRenderer` ohne Ticker, graue Kreise, Kamera folgt der Zelle, `screenToWorld` -- AD-2, AD-13
-- [ ] `packages/app/{angular.json,tsconfig*.json,package.json}`, `packages/app/src/{main.ts,index.html,styles.css}` -- zoneless, `prebundle.exclude` für die Workspace-Pakete -- AD-5
-- [ ] `packages/app/src/app/loop/game-loop.ts` -- rAF, Akkumulator, `MAX_TICKS_PER_FRAME = 8`, Pause und verstecktes Tab = keine Ticks, `alpha`, gedrosseltes Signal (≤ 10 Hz) -- AD-13
-- [ ] `packages/app/src/app/input/{actions,key-bindings,input-controller}.ts` -- Belegungstabelle → Aktionen → zustandssetzende Befehle, nur bei Wertänderung; Maus über `screenToWorld` -- AC3, AC7
-- [ ] `packages/app/src/app/storage/db.ts`, `packages/app/src/app/measurement/measurement-log.ts` -- `idb`, Datenbank `ad-astra` v1 mit den Speichern `keyBindings` und `measurement`; Seed (garantiert ≠ vorigem), Spielzeit p1 alle 5 s und bei `pagehide`, Ladezeit bis Hauptmenü -- AC1, AC11
-- [ ] `packages/app/src/app/{app,main-menu,game-view,editor-stub,pause-menu,key-bindings-view,fps-overlay}.ts` + `packages/app/src/app/phases/p1/p1-session.ts` (lazy) + `packages/app/src/texts/de/{common,p1}.ts` -- Oberfläche; Overlay mit `isDevMode() || ?overlay=1` -- AC1, AC5, AC7, AC10
-- [ ] `eslint.config.js`, `tools/conventions/{lint-rules,files}.test.ts`, `tools/conventions/fixtures/**` -- ein absichtlicher Verstoß je Zeile der Durchsetzungs-Tabelle über die ESLint-API -- AC9
-- [ ] `e2e/smoke.spec.ts`, `playwright.config.ts`, `tools/static-server.mjs` -- Rauchtest gegen den Produktions-Build mit Base `/ad-astra/` -- AC8
-- [ ] `.github/workflows/ci.yml` -- Jobs `check` → `build` → `e2e` → `deploy` (`needs`, nur auf `main`, `actions/deploy-pages`), `404.html`-Kopie -- AC8
-- [ ] `README.md` -- Abschnitt Entwicklung: Node über `.nvmrc`, pnpm 12, Skripte
+- [x] `package.json`, `pnpm-workspace.yaml`, `.nvmrc` (26.14.0), `tsconfig.base.json`, `.prettierrc.json`, `.prettierignore`, `.gitignore`, `vitest.config.ts` (projects) -- Root-Workspace und Skripte `typecheck`, `format:check`, `lint`, `test`, `build`, `e2e` -- R14
+- [x] `packages/core/src/schemas/{common,species,run-world,commands,p1-state}.ts`, `packages/core/src/schemas/content/{run-world-content,p1-content,parts}.ts` -- alle Verträge als zod-Schemas (Felder siehe Design Notes) -- R9, Contract index
+- [x] `packages/core/src/species/{modifier,body,species}.ts` -- `effectiveValue`, `upsertModifier`, `complexity`, `createSpecies` -- AD-10, AD-12
+- [x] `packages/core/src/run-world/{streams,run-world}.ts` -- Ströme `<phaseId>.<teilsystem>` (FNV-1a über den Schlüssel, XOR mit dem Seed), `createRunWorld` mit Rivalen und genau einem Antagonisten -- AD-9
+- [x] `packages/core/src/sim/{run,commands,snapshot,deep-readonly,ticks}.ts` -- `createRun`, `tick`, `dispatch` (zod-Prüfung, Phasenweiche, Befehlsprotokoll), `snapshot`, `TICKS_PER_SECOND = 60` -- AD-3, AD-7
+- [x] `packages/core/src/phases/phase-module.ts`, `packages/core/src/phases/p1/{index,enter,map,movement,food,commands,snapshot,rules}.ts` -- Phase 1 grau; `rules.ts` rechnet die Inhalte einmal in Werte je Tick um -- AD-8, AD-11
+- [x] `packages/core/src/index.ts`, `packages/core/src/p1.ts`, `packages/core/package.json` -- Einstiegspunkte `.` und `./p1`
+- [x] `packages/core/test/*.test.ts` -- Rechenregel (gemischt `add`/`pct`, mehrere Stufen einer Quelle), Modifikator ohne Quelle (Schema + `@ts-expect-error`), Seed-Gleichheit/-Ungleichheit, Bewegung, Fressen, Nachwuchs, Editor, Ablehnung = Deep-Equal, JSON-Rundlauf, Befehls-Namensmuster, Matrix oben -- AC2, AC4–AC6, AC9
+- [x] `packages/content/{package.json,run-world.json,p1/p1-start-values.json,p1/parts.json}`, `packages/content/test/content.test.ts` -- Startwerte, alle Dateien gegen die Schemas geprüft -- AD-11, AC3
+- [x] `packages/render/src/{index,render-module,renderer}.ts`, `packages/render/src/p1/{index,p1-render-module}.ts` -- PixiJS 8 über `autoDetectRenderer` ohne Ticker, graue Kreise, Kamera folgt der Zelle, `screenToWorld` -- AD-2, AD-13
+- [x] `packages/app/{angular.json,tsconfig*.json,package.json}`, `packages/app/src/{main.ts,index.html,styles.css}` -- zoneless, `prebundle.exclude` für die Workspace-Pakete -- AD-5
+- [x] `packages/app/src/app/loop/game-loop.ts` -- rAF, Akkumulator, `MAX_TICKS_PER_FRAME = 8`, Pause und verstecktes Tab = keine Ticks, `alpha`, gedrosseltes Signal (≤ 10 Hz) -- AD-13
+- [x] `packages/app/src/app/input/{actions,key-bindings,input-controller}.ts` -- Belegungstabelle → Aktionen → zustandssetzende Befehle, nur bei Wertänderung; Maus über `screenToWorld` -- AC3, AC7
+- [x] `packages/app/src/app/storage/db.ts`, `packages/app/src/app/measurement/measurement-log.ts` -- `idb`, Datenbank `ad-astra` v1 mit den Speichern `keyBindings` und `measurement`; Seed (garantiert ≠ vorigem), Spielzeit p1 alle 5 s und bei `pagehide`, Ladezeit bis Hauptmenü -- AC1, AC11
+- [x] `packages/app/src/app/{app,main-menu,game-view,editor-stub,pause-menu,key-bindings-view,fps-overlay}.ts` + `packages/app/src/app/phases/p1/p1-session.ts` (lazy) + `packages/app/src/texts/de/{common,p1}.ts` -- Oberfläche; Overlay mit `isDevMode() || ?overlay=1` -- AC1, AC5, AC7, AC10
+- [x] `eslint.config.js`, `tools/conventions/{lint-rules,files}.test.ts`, `tools/conventions/fixtures/**` -- ein absichtlicher Verstoß je Zeile der Durchsetzungs-Tabelle über die ESLint-API -- AC9
+- [x] `e2e/smoke.spec.ts`, `playwright.config.ts`, `tools/static-server.mjs` -- Rauchtest gegen den Produktions-Build mit Base `/ad-astra/` -- AC8
+- [x] `.github/workflows/ci.yml` -- Jobs `check` → `build` → `e2e` → `deploy` (`needs`, nur auf `main`, `actions/deploy-pages`), `404.html`-Kopie -- AC8
+- [x] `README.md` -- Abschnitt Entwicklung: Node über `.nvmrc`, pnpm 12, Skripte
 
 **Acceptance Criteria:** Story-AC1–AC11 gelten unverändert. Zusätzlich:
 - Given ein Frame-Stau von 0,5 s, when die Schleife läuft, then rechnet sie 8 Ticks, und die Spielzeit läuft langsamer, ohne nachzuholen.
@@ -81,9 +81,31 @@ Greenfield: Das Repo enthält nur `_bmad*`, `README.md` und `skills-lock.json`; 
 
 ## Implementation Notes
 
+- Zusätzliche Dateien: `packages/core/src/schemas/run-state.ts` (zod-Schema für `RunState` inkl. Stromschlüssel), `packages/core/src/sim/math.ts` (`TAU`, `HALF`, `clamp`, `wrapAngle`; hält Zahlenliterale aus `phases/`), `packages/core/test/fixtures.ts` (eigene Testinhalte, weil `core` kein anderes Paket importiert).
+- Laufzeitobjekt `Run = { state, parts, phase: { module, rules } }`: `tick(run)`, `dispatch(run, command)`, `snapshot(run)`. Nur `state` ist JSON; die aus den Inhalten abgeleiteten Regeln liegen daneben. `PhaseModule` hat `createRules`, `enter`, `tick`, `dispatch`, `view`; `exit` folgt mit Story 1.2.
+- Phasenweiche: `pX.*` einer anderen Phase und `editor.*` außerhalb von `EDITOR_PHASES = ['p1']` → `command.wrongPhase`; danach Schema-Prüfung → `command.invalid`.
+- Ein Bauteil je `partType`: gleiche `partId` erhöht die Stufe, anderer Teil desselben Typs ersetzt ihn (Stufe 1). `maxLevel` 3 laut GDD (8 Bauteile × 3 Stufen).
+- `offspring.cost` liegt in den Inhalten, wird aber nicht verrechnet: Laut Matrix setzt Nachwuchs die Energie auf `offspringEnergy`.
+- Zusätzliches Vitest-Projekt `app` mit `packages/app/test/game-loop.test.ts` (Frame-Stau 0,5 s → 8 Ticks, Pause, verstecktes Tab).
+- `packages/app` hängt direkt von `pixi.js`, `pure-rand` und `zod` ab: Ohne diese Einträge löst `ng serve` die nackten Importe aus `core`/`render` nicht auf (pnpm isoliert), `ng build` war davon nicht betroffen.
+- Messprotokoll: Spielzeit ist echte Zeit, solange Ticks laufen (nicht pausiert, Tab sichtbar); Ladezeit ist `performance.now()` beim ersten Rendern des Hauptmenüs.
+- `input/` und `measurement/` liegen unter `packages/app/src/input/` und `packages/app/src/measurement/` (statt `packages/app/src/app/…` wie in den Tasks), passend zum Contract index des Spines. Der Angular-Dienst `KeyBindingsService` liegt in `input/key-bindings-service.ts`, damit `key-bindings.ts` ohne Angular testbar bleibt.
+- Die Maus setzt das Lenkziel nur bei Zeigerereignissen (pointerdown/pointermove per `screenToWorld`; loslassen, Fokusverlust oder Pause setzen `null`), nie je Frame.
+- CI-Actions auf den aktuellen Major-Versionen (checkout v7, setup-node v7, pnpm/action-setup v6, upload-artifact v7, download-artifact v8, upload-pages-artifact v5, deploy-pages v5).
+
 ## Plan Change Log
 
 ## Review Triage Log
+
+| # | Lens | Finding | Verdict | Route | Evidence |
+|---|---|---|---|---|---|
+| 1 | quick | `input-controller.ts` `update()`: Maus gehalten → `p1.setSteerTarget` fast jeden Frame | medium | patch | Kamera folgt der interpolierten Zelle, daher ändert sich das gerundete Weltziel bei Bewegung jeden Frame; verletzt AD-3 („nie ein Befehl je Frame“) und lässt `commandLog` um ~60 Einträge/s wachsen. Fix: Ziel nur bei Zeiger-Ereignissen (down/move/up) setzen. |
+| 2 | quick | `p1-render-module.ts` `drawPart` wählt die Form nach `partType` statt nach `appearance.shape` | low | patch | AD-12: Zeichnen nur aus dem Erscheinungsteil. Fällt heute nicht auf, weil `defaultAppearance` shape = partType setzt; der Editor in E2 würde abweichen. Direkte Korrektur. Farbe bleibt grau (Phase 1 grau). |
+| 3 | quick | `StartPart` (interface) und `RngStore` doppeln Schema-Typen | low | patch | Plan-Always: Vertragstypen nur über `z.infer`. Zwei Quellen für `startBody` und `rng`. Direkte Ersetzung durch abgeleitete Typen. |
+| 4 | quick | `input/` und `measurement/` liegen unter `app/src/app/` statt unter `app/src/` wie im Contract index des Spine | low | patch | Spine-Zeilen 405–406 nennen `packages/app/src/input/` und `packages/app/src/measurement/`; Story 1.2+ suchen dort. Ordner verschieben, Importe anpassen. |
+| 5 | quick | `isForActivePhase`: Befehlstyp ohne Punkt wird als Bereich gelesen (`'p2x'` → `command.wrongPhase`) | low | patch | `indexOf('.')` = −1 → `slice(0,-1)`; Matrix verlangt für schema-ungültig `command.invalid`. Direkte Korrektur. |
+| 6 | quick | `rebind()` kann einer Aktion die letzte Taste nehmen (z. B. `menu` leer) | medium | patch | Esc auf Schub legen leert `menu`; im Durchlauf kein Pausenmenü mehr, nur ein Neuladen hilft. Fix: tauschen, d. h. die verdrängte Aktion erhält die bisherige Taste des Slots. Der Punkt „kein Abbrechen beim Erfassen“ ist abgelehnt (selten; das Tauschen macht ihn umkehrbar). |
+| 7 | quick | AC8 (Pages, rote CI), AC10 und AC11 (Epic-Notizen) fehlen im Diff | false | reject | Das sind die Entwicklerschritte (hitl) aus den Design Notes; sie sind dem Nutzer nach dem Bau zugewiesen und kein Code-Defekt. |
 
 ## Design Notes
 

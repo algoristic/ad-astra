@@ -1,0 +1,40 @@
+{
+  "movement": {
+    "thrust": 420,
+    "drag": 1.6,
+    "turnInertia": 0.65,
+    "maxSpeed": 220,
+    "turnRate": 2.5
+  },
+  "current": {
+    "calm": { "min": 0, "max": 20 },
+    "medium": { "min": 45, "max": 45 },
+    "strong": { "min": 90, "max": 90 }
+  },
+  "map": {
+    "width": 4000,
+    "height": 4000,
+    "zoneColumns": 4,
+    "zoneRows": 4
+  },
+  "food": {
+    "count": 300,
+    "energy": 5,
+    "eatRadius": 20
+  },
+  "energy": {
+    "max": 100,
+    "start": 40,
+    "basalPerSecond": 0.1,
+    "thrustPerSecond": 0.5
+  },
+  "offspring": {
+    "energyThreshold": 80,
+    "cost": 60,
+    "offspringEnergy": 40
+  },
+  "startBody": [
+    { "partId": "flagellum", "level": 1 },
+    { "partId": "mouth-filter", "level": 1 }
+  ]
+}

@@ -1,0 +1,6 @@
+[
+  { "id": "flagellum", "partType": "flagellum", "maxLevel": 3 },
+  { "id": "fin", "partType": "fin", "maxLevel": 3 },
+  { "id": "mouth-filter", "partType": "mouth", "maxLevel": 3 },
+  { "id": "mouth-biter", "partType": "mouth", "maxLevel": 3 }
+]

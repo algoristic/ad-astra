@@ -1,0 +1,54 @@
+:root {
+  color-scheme: dark;
+  --bg: #161616;
+  --panel: #262626;
+  --panel-edge: #444;
+  --text: #e4e4e4;
+  --muted: #9a9a9a;
+  --accent: #cfcfcf;
+  font-family: system-ui, sans-serif;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  overflow: hidden;
+}
+
+button {
+  font: inherit;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--panel-edge);
+  border-radius: 4px;
+  padding: 0.4rem 0.9rem;
+  cursor: pointer;
+}
+
+button:hover,
+button:focus-visible {
+  border-color: var(--accent);
+}
+
+button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: #3a3a3a;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--panel-edge);
+  border-radius: 6px;
+  padding: 1.25rem 1.5rem;
+}
+
+.overlay-center {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgb(0 0 0 / 45%);
+}

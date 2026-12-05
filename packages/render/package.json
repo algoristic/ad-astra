@@ -1,0 +1,17 @@
+{
+  "name": "@ad-astra/render",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./p1": "./src/p1/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@ad-astra/core": "workspace:*",
+    "pixi.js": "~8.23.0"
+  }
+}
