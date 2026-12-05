@@ -12,6 +12,7 @@ companions:
   - _bmad-output/initiative-ad-astra-mvp/arch-spine-ad-astra/arch-spine-ad-astra.md
 after: []
 risk: high
+status: in-progress
 ---
 
 # Ad Astra MVP – vertikaler Schnitt Phase 1–4a

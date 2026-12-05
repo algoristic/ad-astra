@@ -12,6 +12,7 @@ companions:
 after: []
 refined: true
 risk: high
+status: in-progress
 ---
 
 # Regelkern und Durchstich

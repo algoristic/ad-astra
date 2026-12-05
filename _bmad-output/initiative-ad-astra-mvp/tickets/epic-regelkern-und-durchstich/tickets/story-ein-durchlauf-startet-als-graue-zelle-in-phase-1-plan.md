@@ -3,7 +3,7 @@ title: 'Story 1.1 – Ein Durchlauf startet als graue Zelle in Phase 1'
 type: feature
 ticket: '1'
 created: '2026-12-05'
-status: built
+status: done
 baseline_revision: '396c1dfc1f0ffd64b1ead9c69f5e321be4a1a87b'
 route: full
 route_source: auto
