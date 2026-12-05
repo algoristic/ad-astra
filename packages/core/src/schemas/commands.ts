@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { kebabIdSchema, vec2Schema } from './common';
+import { kebabIdSchema, steerDirectionSchema } from './common';
 import { appearanceSchema, bodyPlanSchema } from './species';
 
 export const p1SetThrustSchema = z.object({
@@ -12,10 +12,10 @@ export const p1SetTurnSchema = z.object({
   turn: z.number().min(-1).max(1),
 });
 
-/** Mouse steering target in world coordinates; `null` releases it. */
-export const p1SetSteerTargetSchema = z.object({
-  type: z.literal('p1.setSteerTarget'),
-  target: vec2Schema.nullable(),
+/** Mouse steering direction as a world angle in radians (−π..π); `null` releases it. */
+export const p1SetSteerDirectionSchema = z.object({
+  type: z.literal('p1.setSteerDirection'),
+  direction: steerDirectionSchema.nullable(),
 });
 
 export const p1SpawnOffspringSchema = z.object({
@@ -36,7 +36,7 @@ export const editorAddPartSchema = z.object({
 export const p1CommandSchema = z.discriminatedUnion('type', [
   p1SetThrustSchema,
   p1SetTurnSchema,
-  p1SetSteerTargetSchema,
+  p1SetSteerDirectionSchema,
   p1SpawnOffspringSchema,
 ]);
 export type P1Command = z.infer<typeof p1CommandSchema>;

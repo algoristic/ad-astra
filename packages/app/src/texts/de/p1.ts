@@ -3,7 +3,7 @@ export const P1_TEXTS = {
   phase: 'Phase 1 – Ursuppe',
   generation: 'Generation {generation}',
   energy: 'Energie',
-  offspringReady: 'Nachwuchs möglich ({key})',
+  spawnOffspring: 'Nachwuchs erzeugen ({key})',
   editor: {
     title: 'Editor',
     bodyPlan: 'Körperbauplan',

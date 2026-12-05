@@ -23,6 +23,11 @@ export interface P1Rules {
   readonly turnRatePerTick: number;
   /** Share by which the turn speed approaches its target per tick (time constant `turnInertia`). */
   readonly turnBlend: number;
+  /**
+   * `turnInertia` in ticks. Times the turn speed per tick it gives `angularVelocity·turnInertia`
+   * in radians, the damping term of the mouse steering.
+   */
+  readonly turnDampingTicks: number;
   readonly currentPerTick: Readonly<Record<CurrentClass, Range>>;
   readonly foodCount: number;
   readonly foodEnergy: number;
@@ -49,6 +54,7 @@ export function createP1Rules(content: Readonly<P1Content>): P1Rules {
     maxSpeedPerTick: content.movement.maxSpeed * dt,
     turnRatePerTick: content.movement.turnRate * dt,
     turnBlend: 1 - Math.exp(-dt / content.movement.turnInertia),
+    turnDampingTicks: content.movement.turnInertia / dt,
     currentPerTick: {
       calm: perTick(content.current.calm),
       medium: perTick(content.current.medium),

@@ -11,10 +11,8 @@ export function dispatchP1(state: P1State, command: P1Command, rules: P1Rules): 
     case 'p1.setTurn':
       state.input.turn = command.turn;
       return { ok: true };
-    case 'p1.setSteerTarget':
-      state.input.steerTarget = command.target
-        ? { x: command.target.x, y: command.target.y }
-        : null;
+    case 'p1.setSteerDirection':
+      state.input.steerDirection = command.direction;
       return { ok: true };
     case 'p1.spawnOffspring':
       return spawnOffspring(state, rules);

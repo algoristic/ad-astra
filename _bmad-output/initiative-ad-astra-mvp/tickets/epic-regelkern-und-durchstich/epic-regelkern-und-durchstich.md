@@ -63,6 +63,16 @@ Der Entwickler spielt im Browser einen grauen Durchlauf von der Zelle bis zur Na
 - source — _bmad-output/gdd-ad-astra/gdd-ad-astra.md, Phasenübergänge, Win/Loss Conditions, Controls and Input
 - architecture — _bmad-output/initiative-ad-astra-mvp/arch-spine-ad-astra/arch-spine-ad-astra.md, Capability map (E1), AD-1–AD-3, AD-5–AD-13, Consistency conventions, Contract index, Structural seed and operations
 
+## Messwerte
+
+Gemessen auf dem Referenzgerät im Produktions-Build über den Pages-Link (OKR-3 bis OKR-5).
+
+| Messpunkt | Ziel | Wert | Bedingungen | Story |
+|---|---|---|---|---|
+| Ladezeit bis Hauptmenü (`loadToMenuMs`) | ≤ 10 s (OKR-3) | 194 ms (Median aus 5; Spanne 171–255 ms; erster Lauf nach Deploy 529 ms) | kalter Cache, frisches Browser-Profil, 50 Mbit/s Download, 10 Mbit/s Upload, 20 ms Latenz | 1.1 |
+| Phasenwechsel | ≤ 5 s (OKR-4) | offen | | 1.2 |
+| Fortsetzen | ≤ 2 s (OKR-5) | offen | | 1.4 |
+
 ## Notes
 
 - Assumption: Die Angular-CLI bindet `core` und `render` direkt aus dem Quellcode ein, auch mit Einstiegspunkten je Phase; die erste Story prüft das mit einer kurzen Probe, sonst werden die Pakete vorher gebaut (Spine Open questions).
@@ -72,3 +82,4 @@ Der Entwickler spielt im Browser einen grauen Durchlauf von der Zelle bis zur Na
 - Decision: 2026-12-05 — E1 wird in vier Stories geschnitten, eine geordnete Spur ohne parallele Arbeit: (1) Durchlauf startet in Phase 1 mit dem ganzen Gerüst, (2) Aufbruch 1→2→3 mit Phase 2 und 3 grau, (3) Phase 4a bis Sieg mit Roh-Chronik, (4) Speichern & Beenden und Phasenbeginn-Neustart zuletzt, weil beide Stände erst mit allen Phasen und beiden Niederlagen prüfbar sind. Story 1 bleibt trotz Größe eine Story, weil vorher kein Ablauf durchgehend prüfbar ist.
 - Decision: 2026-12-05 — E1 liefert das Verb-Set des Antagonisten als Platzhalter per Seed im Weltmodell (R8, Story 3), weil E5 es laut seinem `after` von E1 erwartet (Spine AD-9).
 - Decision: 2026-12-05 — Alle vier Stories werden jetzt als Refined Stories ausgearbeitet; nur Story 1 bekommt `plan_checkpoint` (Angular-Probe, Vertragsfelder, Werkzeuge).
+- Decision: 2026-12-05 — Das Referenzgerät ist festgelegt (Modell, Grafik, Browser, Version). Weil das Repository öffentlich ist, stehen die Gerätedaten nur beim Entwickler lokal in `_bmad-output/initiative-ad-astra-mvp/reference-device.local.md`, das per `.git/info/exclude` nie committet wird.

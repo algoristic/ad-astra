@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { runtimeIdSchema, vec2Schema } from './common';
+import { runtimeIdSchema, steerDirectionSchema, vec2Schema } from './common';
 
 export const currentClassSchema = z.enum(['calm', 'medium', 'strong']);
 export type CurrentClass = z.infer<typeof currentClassSchema>;
@@ -32,7 +32,7 @@ export type P1Cell = z.infer<typeof p1CellSchema>;
 export const p1InputSchema = z.object({
   thrust: z.number().min(0).max(1),
   turn: z.number().min(-1).max(1),
-  steerTarget: vec2Schema.nullable(),
+  steerDirection: steerDirectionSchema.nullable(),
 });
 
 export const p1FoodSchema = z.object({

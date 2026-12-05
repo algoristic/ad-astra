@@ -9,6 +9,10 @@ const still: P1Content = {
   food: { ...p1Content.food, count: 0 },
 };
 
+/** Wraps an angle into [-π, π). */
+const wrapAngle = (angle: number) =>
+  angle - 2 * Math.PI * Math.floor((angle + Math.PI) / (2 * Math.PI));
+
 const cellOf = (run: Run) => run.state.phase.state.cell;
 const speedPerSecond = (run: Run) =>
   Math.hypot(cellOf(run).velocity.x, cellOf(run).velocity.y) * TICKS_PER_SECOND;
@@ -72,14 +76,52 @@ describe('phase 1 movement', () => {
     expect(moved).toBeCloseTo(30 / 60, 10);
   });
 
-  it('steers towards the mouse target with thrust', () => {
+  it.each([
+    // Settling times measured with the specified formula: 90° ≈ 3.5 s, 180° ≈ 4.3 s.
+    ['90°', Math.PI / 2, 4],
+    ['180°', Math.PI, 4.5],
+  ])(
+    'turns %s towards the mouse direction without overshoot and swims there',
+    (_, target, settled) => {
+      const run = newRun(1, still);
+      expect(dispatch(run, { type: 'p1.setSteerDirection', direction: target })).toEqual({
+        ok: true,
+      });
+      const tolerance = 0.02;
+      const error = () => wrapAngle(target - cellOf(run).heading);
+      const side = Math.sign(error());
+      for (let t = 1; t <= 10 * TICKS_PER_SECOND; t += 1) {
+        tick(run);
+        // The remaining error never changes sign by more than the tolerance (no overshoot).
+        expect(side * error()).toBeGreaterThanOrEqual(-tolerance);
+        if (t >= settled * TICKS_PER_SECOND)
+          expect(Math.abs(error())).toBeLessThanOrEqual(tolerance);
+      }
+      const dx = cellOf(run).position.x - 2000;
+      const dy = cellOf(run).position.y - 2000;
+      expect(Math.hypot(dx, dy)).toBeGreaterThan(1000);
+      expect(Math.abs(wrapAngle(Math.atan2(dy, dx) - target))).toBeLessThan(0.3);
+    },
+  );
+
+  it('keeps the direction while the cell swims on (no circling)', () => {
     const run = newRun(1, still);
-    dispatch(run, { type: 'p1.setSteerTarget', target: { x: 2000, y: 2500 } });
+    dispatch(run, { type: 'p1.setSteerDirection', direction: Math.PI });
+    ticks(run, 10 * TICKS_PER_SECOND, tick);
+    expect(Math.abs(cellOf(run).heading)).toBeCloseTo(Math.PI, 2);
+    expect(cellOf(run).position.x).toBeLessThan(2000 - 1000);
+  });
+
+  it('releases the mouse direction with null and falls back to the keys', () => {
+    const run = newRun(1, still);
+    dispatch(run, { type: 'p1.setSteerDirection', direction: Math.PI / 2 });
+    ticks(run, TICKS_PER_SECOND, tick);
+    dispatch(run, { type: 'p1.setSteerDirection', direction: null });
+    expect(run.state.phase.state.input.steerDirection).toBeNull();
+    const energy = cellOf(run).energy;
     ticks(run, 3 * TICKS_PER_SECOND, tick);
-    expect(cellOf(run).position.y).toBeGreaterThan(2000);
-    expect(cellOf(run).heading).toBeGreaterThan(0.5);
-    dispatch(run, { type: 'p1.setSteerTarget', target: null });
-    expect(run.state.phase.state.input.steerTarget).toBeNull();
+    expect(Math.abs(cellOf(run).angularVelocity)).toBeLessThan(0.001);
+    expect(cellOf(run).energy).toBeCloseTo(energy - 0.3, 10);
   });
 
   it('stays inside the map', () => {

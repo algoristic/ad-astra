@@ -23,3 +23,6 @@ export const vec2Schema = z.object({
 export type Vec2 = z.infer<typeof vec2Schema>;
 
 export const hexColorSchema = z.string().regex(/^#[0-9a-f]{6}$/);
+
+/** A world direction as an angle in radians, −π..π. */
+export const steerDirectionSchema = z.number().min(-Math.PI).max(Math.PI);

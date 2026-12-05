@@ -64,7 +64,6 @@ export class P1Session {
       options.bindings,
       {
         dispatch: (command) => void this.dispatch(command),
-        screenToWorld: (point) => view.screenToWorld(point),
         onPress: options.onPress,
         isBlocked: () => this.blocked,
       },

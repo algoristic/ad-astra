@@ -33,6 +33,9 @@ describe('commands', () => {
     unchanged(run, null, 'command.invalid');
     unchanged(run, 'p1.setThrust', 'command.invalid');
     unchanged(run, { type: 42 }, 'command.invalid');
+    unchanged(run, { type: 'p1.setSteerDirection', direction: 3.15 }, 'command.invalid');
+    unchanged(run, { type: 'p1.setSteerDirection', direction: -3.15 }, 'command.invalid');
+    unchanged(run, { type: 'p1.setSteerDirection' }, 'command.invalid');
   });
 
   it('logs accepted commands with their tick', () => {
@@ -49,9 +52,9 @@ describe('commands', () => {
     const plan: [number, unknown][] = [
       [0, { type: 'p1.setThrust', thrust: 1 }],
       [20, { type: 'p1.setTurn', turn: -1 }],
-      [90, { type: 'p1.setSteerTarget', target: { x: 1800, y: 2300 } }],
+      [90, { type: 'p1.setSteerDirection', direction: 2.1 }],
       [150, { type: 'editor.addPart', partId: 'fin', appearance }],
-      [200, { type: 'p1.setSteerTarget', target: null }],
+      [200, { type: 'p1.setSteerDirection', direction: null }],
     ];
     for (let t = 0; t < 300; t += 1) {
       for (const [at, command] of plan) if (at === t) dispatch(original, command);
@@ -77,7 +80,7 @@ describe('state is JSON only', () => {
     dispatch(run, { type: 'p1.setTurn', turn: -1 });
     ticks(run, 600, tick);
     roundTrip();
-    dispatch(run, { type: 'p1.setSteerTarget', target: { x: 0, y: 0 } });
+    dispatch(run, { type: 'p1.setSteerDirection', direction: -2.36 });
     dispatch(run, { type: 'editor.addPart', partId: 'mouth-biter', appearance });
     dispatch(run, { type: 'editor.setBodyPlan', bodyPlan: 'segmented' });
     ticks(run, 600, tick);

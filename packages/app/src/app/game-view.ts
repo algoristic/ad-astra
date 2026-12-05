@@ -72,9 +72,16 @@ export function reasonText(result: CommandResult): string {
             </div>
             <span>{{ h.energy }}</span>
           </div>
-          @if (h.canSpawnOffspring) {
-            <div class="ready">{{ offspringText() }}</div>
-          }
+          <button
+            type="button"
+            class="offspring"
+            data-testid="spawn-offspring"
+            [disabled]="!h.canSpawnOffspring"
+            (mousedown)="$event.preventDefault()"
+            (click)="spawnOffspring()"
+          >
+            {{ offspringText() }}
+          </button>
         </div>
       } @else {
         <div class="overlay-center">{{ texts.loading }}</div>
@@ -160,8 +167,15 @@ export function reasonText(result: CommandResult): string {
       height: 100%;
       background: var(--accent);
     }
-    .ready {
-      color: #fff;
+    .offspring {
+      pointer-events: auto;
+      align-self: flex-start;
+      margin-top: 0.2rem;
+    }
+    .offspring:disabled {
+      opacity: 0.5;
+      cursor: default;
+      border-color: var(--panel-edge);
     }
     .message {
       position: absolute;
@@ -271,7 +285,7 @@ export class GameView {
     }
   }
 
-  private spawnOffspring(): void {
+  protected spawnOffspring(): void {
     if (!this.session || this.paused() || this.menuOpen() || this.editorOpen()) return;
     const result = this.session.dispatch({ type: 'p1.spawnOffspring' });
     if (!result.ok) {
@@ -307,7 +321,7 @@ export class GameView {
 
   protected offspringText(): string {
     const key = this.keyBindings.bindings().spawnOffspring[0];
-    return formatText(P1_TEXTS.offspringReady, { key: key ? keyLabel(key) : '–' });
+    return formatText(P1_TEXTS.spawnOffspring, { key: key ? keyLabel(key) : '–' });
   }
 
   protected pausedText(): string {

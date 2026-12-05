@@ -3,14 +3,17 @@ import { clamp, wrapAngle } from '../../sim/math';
 import { zoneAt } from './map';
 import type { P1Rules } from './rules';
 
-/** Thrust and turn for this tick: the mouse target wins over held keys. */
-function steering(state: P1State): { thrust: number; turn: number } {
+/**
+ * Thrust and turn for this tick: the mouse direction wins over held keys. The mouse turn is
+ * damped by `angularVelocity·turnInertia`; with turn rate R and inertia τ the damping ratio is
+ * (1+Rτ)/(2√(Rτ)) ≥ 1, so the cell never overshoots the direction.
+ */
+function steering(state: P1State, rules: P1Rules): { thrust: number; turn: number } {
   const { input, cell } = state;
-  if (!input.steerTarget) return { thrust: input.thrust, turn: input.turn };
-  const dx = input.steerTarget.x - cell.position.x;
-  const dy = input.steerTarget.y - cell.position.y;
-  const offset = wrapAngle(Math.atan2(dy, dx) - cell.heading);
-  return { thrust: 1, turn: clamp(offset, -1, 1) };
+  if (input.steerDirection === null) return { thrust: input.thrust, turn: input.turn };
+  const offset = wrapAngle(input.steerDirection - cell.heading);
+  const damping = cell.angularVelocity * rules.turnDampingTicks;
+  return { thrust: 1, turn: clamp(offset - damping, -1, 1) };
 }
 
 /**
@@ -23,7 +26,7 @@ export function moveCell(state: P1State, rules: P1Rules): void {
   cell.prevPosition = { x: cell.position.x, y: cell.position.y };
   cell.prevHeading = cell.heading;
 
-  const { thrust, turn } = steering(state);
+  const { thrust, turn } = steering(state, rules);
   const targetTurnSpeed = turn * rules.turnRatePerTick;
   cell.angularVelocity += (targetTurnSpeed - cell.angularVelocity) * rules.turnBlend;
   cell.heading = wrapAngle(cell.heading + cell.angularVelocity);

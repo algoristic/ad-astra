@@ -3,11 +3,11 @@ import { isPressAction } from './actions';
 import type { PressAction } from './actions';
 import { actionsForCode } from './key-bindings';
 import type { KeyBindings } from './key-bindings';
+import { steerDirection } from './steer-direction';
 
 export interface InputTarget {
   /** Sends a state-setting command to the core. */
   dispatch(command: Command): void;
-  screenToWorld(point: Vec2): Vec2;
   /** A press action fired (menu, pause, offspring). */
   onPress(action: PressAction): void;
   /** While blocked (pause, menu, editor), held input counts as released. */
@@ -22,7 +22,8 @@ export class InputController {
   private readonly pressed = new Set<string>();
   private pointer: Vec2 | null = null;
   private mouseHeld = false;
-  private sent = { thrust: 0, turn: 0, target: null as Vec2 | null };
+  private wasBlocked = false;
+  private sent = { thrust: 0, turn: 0, direction: null as number | null };
 
   constructor(
     private readonly bindings: () => KeyBindings,
@@ -70,22 +71,29 @@ export class InputController {
       this.target.dispatch({ type: 'p1.setTurn', turn });
     }
 
-    if (blocked) this.sendSteerTarget(null);
+    if (blocked) this.sendSteerDirection(null);
+    // A mouse held through a pause steers again once, when the block ends.
+    else if (this.wasBlocked) this.steerToPointer();
+    this.wasBlocked = blocked;
   }
 
-  /** Mouse steering target in world coordinates; sent only when it changes (AD-3). */
-  private sendSteerTarget(target: Vec2 | null): void {
-    const last = this.sent.target;
-    if (target?.x === last?.x && target?.y === last?.y) return;
-    this.sent.target = target;
-    this.target.dispatch({ type: 'p1.setSteerTarget', target });
+  /** Mouse steering direction in radians; sent only when it changes (AD-3). */
+  private sendSteerDirection(direction: number | null): void {
+    if (direction === this.sent.direction) return;
+    this.sent.direction = direction;
+    this.target.dispatch({ type: 'p1.setSteerDirection', direction });
   }
 
-  /** Converts the pointer to world coordinates once per pointer event, never once per frame. */
+  /**
+   * Turns the pointer into a direction once per pointer event or when a block ends, never per
+   * frame. The camera keeps the cell in the middle of the surface, so the direction stays valid
+   * while it swims. Inside the dead zone around the cell the last direction stays.
+   */
   private steerToPointer(): void {
     if (!this.mouseHeld || !this.pointer || this.target.isBlocked()) return;
-    const world = this.target.screenToWorld(this.pointer);
-    this.sendSteerTarget({ x: Math.round(world.x), y: Math.round(world.y) });
+    const rect = this.surface.getBoundingClientRect();
+    const direction = steerDirection(this.pointer, { x: rect.width / 2, y: rect.height / 2 });
+    if (direction !== null) this.sendSteerDirection(direction);
   }
 
   private readonly onKeyDown = (event: KeyboardEvent): void => {
@@ -105,7 +113,7 @@ export class InputController {
   private readonly releaseAll = (): void => {
     this.pressed.clear();
     this.mouseHeld = false;
-    this.sendSteerTarget(null);
+    this.sendSteerDirection(null);
   };
 
   private readonly onPointerDown = (event: PointerEvent): void => {
@@ -124,7 +132,7 @@ export class InputController {
   private readonly onPointerUp = (event: PointerEvent): void => {
     if (event.button !== 0 && event.type !== 'pointercancel') return;
     this.mouseHeld = false;
-    this.sendSteerTarget(null);
+    this.sendSteerDirection(null);
   };
 
   private readonly preventDefault = (event: Event): void => event.preventDefault();

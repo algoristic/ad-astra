@@ -12,6 +12,7 @@ test('the app starts and a new run begins in phase 1', async ({ page }) => {
   await expect(hud).toBeVisible();
   await expect(hud).toContainText('Phase 1');
   await expect(hud).toContainText('Generation 1');
+  await expect(page.getByTestId('spawn-offspring')).toBeDisabled();
   expect(errors).toEqual([]);
 });
 

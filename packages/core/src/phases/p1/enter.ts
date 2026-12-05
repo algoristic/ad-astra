@@ -24,7 +24,7 @@ export function enterP1(input: PhaseEnterInput<P1Rules, null>, ctx: PhaseContext
   return {
     map: { width: rules.map.width, height: rules.map.height, zones },
     cell,
-    input: { thrust: 0, turn: 0, steerTarget: null },
+    input: { thrust: 0, turn: 0, steerDirection: null },
     food,
     generation: 1,
   };
