@@ -40,3 +40,7 @@ Der Entwickler weiß anhand gemessener Ergebnisse, ob der nächste Schnitt folgt
 - source — _bmad-output/gdd-ad-astra/epics.md, E6: Chronik, Testfassung, Messung
 - source — _bmad-output/gdd-ad-astra/gdd-ad-astra.md, Success Metrics
 - architecture — _bmad-output/initiative-ad-astra-mvp/arch-spine-ad-astra/arch-spine-ad-astra.md, Capability map (E6), AD-10, Design paradigm and boundaries (Messpunkte)
+
+## Notes
+
+- Aus Retro E1 (F18, A7): Das Messprotokoll unterscheidet weder Sieg und Niederlage noch Versuche. Die Spielzeit verlorener Versuche und Neustarts zählt in denselben Phaseneintrag, und ein Phasenwechsel kann nach einem Rücksprung doppelt erscheinen. Für die Gesamtmessung und die Auswertung mit Testern (jede Phase 10–15 min) muss E6 Ausgang und Versuche erfassen. Seit Retro E1 A8 gehören auch Origin und Build-Kennung dazu.

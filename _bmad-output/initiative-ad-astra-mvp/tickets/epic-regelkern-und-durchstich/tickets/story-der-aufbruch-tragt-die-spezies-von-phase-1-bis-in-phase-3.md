@@ -60,7 +60,7 @@ Die Story liefert den Phasenrahmen des Epics für die Übergänge 1→2 und 2→
    **Given** die graue Phase 3
    **When** der Rivale die Heimatsiedlung des Spielers einnimmt
    **Then** ist die Phase verloren, und das Spiel zeigt die Niederlage
-   **And** den Neustart ab Phasenbeginn liefert Story 4; bis dahin führt die Niederlage zurück ins Hauptmenü.
+   **And** die Phase lässt sich ab dem Phasenbeginn-Stand neu starten (geliefert von Story 4; vorher führte die Niederlage zurück ins Hauptmenü).
 
 8. **Pause in den neuen Phasen** (R13)
    **Given** Phase 2, Phase 3 oder der offene Aufbruch-Dialog
@@ -85,3 +85,7 @@ Die Story liefert den Phasenrahmen des Epics für die Übergänge 1→2 und 2→
 - parent — _bmad-output/initiative-ad-astra-mvp/tickets/epic-regelkern-und-durchstich/epic-regelkern-und-durchstich.md, Requirements R2, R3, R4, R6, R7, R13, R15
 - architecture — _bmad-output/initiative-ad-astra-mvp/arch-spine-ad-astra/arch-spine-ad-astra.md, AD-8, AD-13, Contract index (Übertrag, Achsen- und Pfad-Optionen mit Freischaltungen)
 - source — _bmad-output/gdd-ad-astra/gdd-ad-astra.md, Phasenübergänge, Win/Loss Conditions, Controls and Input
+
+## Notes
+
+- Decision: 2026-12-06 — Der Text zur Niederlage folgt jetzt Story 4: Statt ins Hauptmenü führt sie zum Neustart ab dem Phasenbeginn-Stand (Retro E1 F19, A7).

@@ -45,3 +45,11 @@ Der Spieler schwimmt als Zelle durch Strömungen, entkommt Räubern, gestaltet G
 ## Notes
 
 - Unknown: Transport und Werkzeugliste des MCP-Servers sowie eine visuelle Vorschau für Agents; entschieden in der Story „Agent baut Organismus“ (Spine Explicitly deferred decisions).
+- Open question: Brauchen Spielstände eine Inhaltsversion (Content-Hash), bevor E2 die Startwerte ernsthaft ändert? Heute baut `restoreRun` die Regeln aus dem aktuellen Content. Ein geänderter Wert kann einen alten Stand unbemerkt verändern, z. B. greift die p3-KI dann nie an. Der Spine führt das als *Explicitly deferred*. Klärt Winston vor E2 am Spine (Retro E1 F10, A7).
+- Bestehendes Verhalten aus E1, das keine Spec verlangt hat, aber bleiben soll (Retro E1 F20, A7). Beim Umbau von `game-view.ts` (A6) und bei der Spielstand-Story (A3) nicht unwissentlich brechen:
+  - Hinweis `save-load-failed`, bei dem beide Stände erhalten bleiben
+  - Fehlerhinweis, wenn „Speichern & Beenden“ nicht schreiben kann
+  - Umbelegen einer Taste tauscht sie mit der bisherigen Belegung
+  - Leertaste als zweite Pause-Taste
+  - Gespeicherte Belegungen werden mit neuen Standardtasten zusammengeführt
+  - Grund `command.wrongIssuer` für Befehle mit falschem Absender

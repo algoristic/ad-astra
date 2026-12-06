@@ -110,7 +110,7 @@ context:
 export const SAVE_FORMAT_VERSION = 1;
 export const saveSchema = z.object({ formatVersion: z.literal(SAVE_FORMAT_VERSION), state: runStateSchema });
 // sim/save.ts
-toSave(run): Save                 // { formatVersion, state: structuredClone(run.state) }
+toSave(run): Save                 // { formatVersion, state: cloneJson(run.state) }
 parseSave(value: unknown): Save | null   // safeParse; kein throw
 // sim/run.ts – Überladungen je Phase wie prepareDeparture; next = null
 restoreRun({ save, parts, phase: { module, content } }): Run

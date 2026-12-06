@@ -42,7 +42,7 @@ Die Story schließt den grauen Durchlauf des Epics: den Übergang 3→4a (R3, R4
    **Given** die graue Phase 4a
    **When** der Antagonist die Heimatwelt des Spielers einnimmt
    **Then** ist die Phase verloren, und das Spiel zeigt die Niederlage
-   **And** den Neustart ab Phasenbeginn liefert Story 4; bis dahin führt die Niederlage zurück ins Hauptmenü.
+   **And** die Phase lässt sich ab dem Phasenbeginn-Stand neu starten (geliefert von Story 4; vorher führte die Niederlage zurück ins Hauptmenü).
 
 5. **Auto-Kampf nach der GDD-Regel** (R8)
    **Given** Flotten mit bekannter Kampfkraft, Modifikatoren und Nachschubfaktor
@@ -89,3 +89,7 @@ Die Story schließt den grauen Durchlauf des Epics: den Übergang 3→4a (R3, R4
 - parent — _bmad-output/initiative-ad-astra-mvp/tickets/epic-regelkern-und-durchstich/epic-regelkern-und-durchstich.md, Requirements R3, R4, R8, R11, R12, R13
 - architecture — _bmad-output/initiative-ad-astra-mvp/arch-spine-ad-astra/arch-spine-ad-astra.md, AD-3, AD-8, AD-9, AD-10, Contract index (Chronik-Eintrag, Verb-Set-Zuordnung, Weltmodell)
 - source — _bmad-output/gdd-ad-astra/gdd-ad-astra.md, Phasenübergänge, Win/Loss Conditions, M9 Verb-Sets in Phase 4a (Auto-Kampf)
+
+## Notes
+
+- Decision: 2026-12-06 — Der Text zur Niederlage folgt jetzt Story 4: Statt ins Hauptmenü führt sie zum Neustart ab dem Phasenbeginn-Stand (Retro E1 F19, A7).

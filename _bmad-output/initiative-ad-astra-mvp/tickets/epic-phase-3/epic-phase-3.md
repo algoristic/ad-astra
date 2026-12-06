@@ -45,3 +45,4 @@ Der Spieler übernimmt Rivalen je nach Werten durch Eroberung, Anschluss oder Fr
 - Waits on the PT3 decision point and the PT2 report (C9, GDD-D29), then a spine update reviewing the species model and point systems with the architect (Decision 2026-12-05 in der Initiative).
 - Waits on the initiative's open question on the clock formulas: Erfasst E4 die Verweildauer in Phase 3 für die Startstärke des Antagonisten? Antwort im GDD vor E4.
 - Unknown: Wegfindung in Phase 3; entschieden zu Beginn von E4 (Spine Explicitly deferred decisions).
+- Bestehendes Verhalten aus E1, das bleiben soll (Retro E1 F20, A7): die Ablehnungsgründe `p3.moveUnits.notOwn` und `p3.moveUnits.outsideMap`.

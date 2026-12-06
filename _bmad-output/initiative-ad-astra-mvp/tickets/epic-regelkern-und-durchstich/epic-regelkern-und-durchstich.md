@@ -12,7 +12,7 @@ companions:
 after: []
 refined: true
 risk: high
-status: in-progress
+status: done
 ---
 
 # Regelkern und Durchstich
@@ -77,8 +77,8 @@ Gemessen auf dem Referenzgerät im Produktions-Build über den Pages-Link (OKR-3
 
 ## Notes
 
-- Assumption: Die Angular-CLI bindet `core` und `render` direkt aus dem Quellcode ein, auch mit Einstiegspunkten je Phase; die erste Story prüft das mit einer kurzen Probe, sonst werden die Pakete vorher gebaut (Spine Open questions).
-- Assumption: Konkrete Felder der Verträge, Obergrenze N Ticks je Frame, Lint- und Formatter-Werkzeug und Referenzgerät legt die E1-Story fest, die sie zuerst braucht (Spine Explicitly deferred decisions).
+- Decision: 2026-12-05 — Die Angular-Probe in Story 1.1 ist bestanden: Die App bindet `core` und `render` aus dem Quellcode ein, auch mit Einstiegspunkten je Phase. Festgehalten in `docs/decisions/adr-workspace-pakete-aus-dem-quellcode-einbinden.md` (ersetzt die Annahme aus der Spine-Open-question).
+- Decision: 2026-12-05 — Story 1.1 hat festgelegt: Vertragsfelder im Bauplan 1.1, höchstens 8 Ticks je Frame mit Verwerfen des Rückstaus, ESLint mit typescript-eslint und Prettier als Werkzeuge, Referenzgerät lokal (siehe unten). Begründung im Plan 1.1, Design Notes (ersetzt die Annahme aus *Explicitly deferred decisions* im Spine).
 - Assumption: Die grauen Phasen nutzen vereinfachte Aufbruch-Bedingungen als Inhaltswerte, damit ein Durchlauf ≤ 10 min bleibt; die Bedingungen aus dem GDD bringen E2–E5.
 - Decision: 2026-12-05 — Kein `prd-epic` für E1: epics.md und GDD klären die Spielerseite, der Spine die Technik. Bei Hobby-Stakes keine eigenen UX- oder Architektur-Companions für E1.
 - Decision: 2026-12-05 — E1 wird in vier Stories geschnitten, eine geordnete Spur ohne parallele Arbeit: (1) Durchlauf startet in Phase 1 mit dem ganzen Gerüst, (2) Aufbruch 1→2→3 mit Phase 2 und 3 grau, (3) Phase 4a bis Sieg mit Roh-Chronik, (4) Speichern & Beenden und Phasenbeginn-Neustart zuletzt, weil beide Stände erst mit allen Phasen und beiden Niederlagen prüfbar sind. Story 1 bleibt trotz Größe eine Story, weil vorher kein Ablauf durchgehend prüfbar ist.
@@ -86,3 +86,8 @@ Gemessen auf dem Referenzgerät im Produktions-Build über den Pages-Link (OKR-3
 - Decision: 2026-12-05 — Alle vier Stories werden jetzt als Refined Stories ausgearbeitet; nur Story 1 bekommt `plan_checkpoint` (Angular-Probe, Vertragsfelder, Werkzeuge).
 - Decision: 2026-12-05 — Das Referenzgerät ist festgelegt (Modell, Grafik, Browser, Version). Weil das Repository öffentlich ist, stehen die Gerätedaten nur beim Entwickler lokal in `_bmad-output/initiative-ad-astra-mvp/reference-device.local.md`, das per `.git/info/exclude` nie committet wird.
 - Decision: 2026-12-06 — Die Messwerte-Tabelle zeigt jetzt die Pages-Reihe nach dem Deploy von `5dc03f5` (Retro A2, F3). Origin ist Pages (Angabe des Nutzers). Dass der Build `5dc03f5` ist, zeigt der Zeitpunkt: Das Deploy endete um 05:32:00Z, die Ladung war um 05:32:06Z, und seitdem hat sich am Spielcode nichts geändert. Die früheren Werte von 1.2–1.4 liefen lokal und stehen nur noch zum Vergleich da.
+- Decision: 2026-12-06 — Die Pages-Reihe nach dem Deploy von `5dc03f5` lief auf dem Referenzgerät (Bestätigung des Nutzers).
+- Decision: 2026-12-06 — Der Nutzer hat am Ende des Pages-Laufs mit Seed 2446917440 gesehen, dass die Roh-Chronik alle drei festgeschriebenen Achsen und alle Punkte listet. Das belegt *Done when* 1 zusammen mit `chronicle.test.ts`.
+- Decision: 2026-12-06 — Die Stories 1.2–1.4 wurden zusammen gepusht und erst mit `5dc03f5` grün deployt (CI-Lauf 47613244425). Für E1 gilt das als Done-Beleg. Ab E2 wird jede Story einzeln gepusht (Retro E1 A8).
+- Decision: 2026-12-06 — Die Ladezeit wird auf `5dc03f5` nicht unter OKR-3-Bedingungen nachgemessen. Gedrosselt waren es auf Stand 1.1 194 ms, ungedrosselt auf `5dc03f5` 513 ms, das Ziel ist 10 s. E6 misst den Gesamtstand.
+- Decision: 2026-12-06 — Epic E1 ist abgeschlossen. Die Abschlussprüfung gegen Requirements und *Done when* ist bestanden, der Nutzer hat bestätigt. Offen und zugeordnet bleiben Retro A3 (erste E2-Story), A4, A5, A6, A8 und A9.

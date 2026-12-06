@@ -43,3 +43,5 @@ Der Spieler erobert, verschlingt oder bindet die Heimatwelt des Antagonisten auf
 ## Notes
 
 - Waits on the initiative's open question on the clock formulas: Ist „Startstärke des Antagonisten +10 % je 3 min Verweildauer über 10 min“ zulässig?
+- Bestehendes Verhalten aus E1, das bleiben soll (Retro E1 F20, A7): die vorgemerkte Invasion bei Ankunft in `P4aPointer`, der Ablehnungsgrund `p4a.moveFleet.sameWorld` und der Kampfverlauf `combats` im Zustand von p4a.
+- Open question: Die vorgemerkte Invasion liegt nur im UI-Zustand und geht beim Speichern und Fortsetzen verloren. Danach kommt die Flotte an und bleibt stehen. Ohne Vormerkung verliert ein Mensch das Ankunftsrennen gegen die KI immer. Führt E5 die Absicht als Kernzustand, oder dokumentiert und testet es die Folge? Entscheidung beim Verfeinern von E5 (Retro E1 F7, A7).

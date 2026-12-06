@@ -78,7 +78,7 @@ Die Story ist der erste Teil des Durchstichs (Epic R1, R5, R9, R13–R15): Sie l
     **Given** der Produktions-Build über den Pages-Link
     **When** der Entwickler den URL-Schalter für das Overlay setzt
     **Then** zeigt das Overlay FPS und Rechenzeit je Tick, im Entwicklungsmodus ist es immer an
-    **And** das Referenzgerät ist mit Modell, Grafik, Browser und Version im Epic notiert.
+    **And** das Referenzgerät ist mit Modell, Grafik, Browser und Version notiert, lokal beim Entwickler (Decision 2026-12-05 im Epic).
 
 11. **Messprotokoll-Gerüst** (R15)
     **Given** ein Durchlauf in Phase 1
@@ -102,6 +102,8 @@ Die Story ist der erste Teil des Durchstichs (Epic R1, R5, R9, R13–R15): Sie l
 ## Notes
 
 - Decision: 2026-12-05 — `plan_checkpoint`: Der Entwickler gibt den Bauplan frei, bevor gebaut wird (Angular-Probe, Vertragsfelder, Werkzeuge).
-- Schritte des Entwicklers (hitl): GitHub-Repo und Pages einrichten; Referenzgerät wählen und im Epic notieren; Ladezeit auf dem Referenzgerät messen.
+- Schritte des Entwicklers (hitl): GitHub-Repo und Pages einrichten; Referenzgerät wählen und lokal notieren; Ladezeit auf dem Referenzgerät messen.
 - Prüfung über die Kriterien hinaus (hohes Risiko): Vor dem Bauplan die Angular-Probe aus den Epic-Notes ausführen und das Ergebnis im Plan festhalten; dabei bindet die App `core` und `render` mit einem Einstiegspunkt je Phase ein.
 - Die Vertragsfelder, das Lint- und Formatter-Werkzeug und die Obergrenze N Ticks je Frame legt diese Story fest (Epic Notes); was sie festlegt, steht im Bauplan.
+- Decision: 2026-12-06 — AC10: Das Referenzgerät steht nur lokal in `reference-device.local.md`, weil das Repository öffentlich ist (Decision 2026-12-05 im Epic; Retro E1 F19, A7).
+- Decision: 2026-12-06 — AC8: Den absichtlich roten Lint-Push gab es nicht. Als Beleg, dass ein roter Lauf das Deployment verhindert, gilt CI-Lauf 47611352460 (rot, Pages blieb auf dem vorigen Stand). Retro E1 F4, A7.
