@@ -1,6 +1,7 @@
 import type { P1View } from '../phases/p1';
 import type { P2View } from '../phases/p2';
 import type { P3View } from '../phases/p3';
+import type { P4aView } from '../phases/p4a';
 import type { DepartureStatus } from '../schemas/departure';
 import type { Species } from '../schemas/species';
 import { activePhase, stateOf } from './active-phase';
@@ -23,6 +24,7 @@ export type Snapshot = DeepReadonly<
   | (SnapshotBase & { phaseId: 'p1'; p1: P1View })
   | (SnapshotBase & { phaseId: 'p2'; p2: P2View })
   | (SnapshotBase & { phaseId: 'p3'; p3: P3View })
+  | (SnapshotBase & { phaseId: 'p4a'; p4a: P4aView })
 >;
 
 export function snapshot(run: Run): Snapshot {
@@ -39,5 +41,11 @@ export function snapshot(run: Run): Snapshot {
       return { ...base, phaseId: 'p2', p2: phase.module.view(stateOf(state, 'p2'), phase.rules) };
     case 'p3':
       return { ...base, phaseId: 'p3', p3: phase.module.view(stateOf(state, 'p3'), phase.rules) };
+    case 'p4a':
+      return {
+        ...base,
+        phaseId: 'p4a',
+        p4a: phase.module.view(stateOf(state, 'p4a'), phase.rules),
+      };
   }
 }

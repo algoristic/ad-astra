@@ -75,9 +75,10 @@ export interface PhaseModule<
   /** Pure: locks the axis, credits the base points, computes the carryover (AD-8). */
   exit?(input: PhaseExitInput<State, Rules>): PhaseExitOutput<CarryoverOut>;
   /**
-   * The AI opponents of the phase as a pure function: it reads the state and returns commands,
-   * which the core sends through `dispatch` as `rival` before each tick (AD-3). It never changes
-   * the state itself.
+   * The AI opponents of the phase as a pure function: it reads the state (and the species, as far
+   * as the opponent sees it, AD-14) and returns commands, which the core sends through `dispatch`
+   * with the issuer of the phase (`rival` in phase 3, `antagonist` in 4a) before each tick (AD-3).
+   * It never changes anything itself.
    */
-  ai?(state: Readonly<State>, rules: Rules): Command[];
+  ai?(state: Readonly<State>, rules: Rules, species: Readonly<Species>): Command[];
 }

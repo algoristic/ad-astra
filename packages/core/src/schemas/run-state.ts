@@ -4,6 +4,7 @@ import { commandLogEntrySchema } from './commands';
 import { p1StateSchema } from './p1-state';
 import { p2StateSchema } from './p2-state';
 import { p3StateSchema } from './p3-state';
+import { p4aStateSchema } from './p4a-state';
 import { runWorldSchema } from './run-world';
 import { speciesSchema } from './species';
 
@@ -15,6 +16,7 @@ export const phaseStateSchema = z.discriminatedUnion('id', [
   z.object({ id: z.literal('p1'), state: p1StateSchema }),
   z.object({ id: z.literal('p2'), state: p2StateSchema }),
   z.object({ id: z.literal('p3'), state: p3StateSchema }),
+  z.object({ id: z.literal('p4a'), state: p4aStateSchema }),
 ]);
 export type PhaseState = z.infer<typeof phaseStateSchema>;
 

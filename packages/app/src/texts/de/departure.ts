@@ -13,7 +13,9 @@ export const DEPARTURE_TEXTS = {
   lockedAxis: {
     bodyPlan: 'Körperbau – wird festgeschrieben',
     communication: 'Kommunikation – wird festgeschrieben',
+    values: 'Werte – werden festgeschrieben',
   } as Record<string, string>,
+  valuesTie: 'Militär und Wirtschaft sind gleichauf. Wähle, was festgeschrieben wird.',
   notTaken: 'nicht genommene Abzweigung',
   unknown: '?',
   points: 'Grundpunkte verteilen',
@@ -32,6 +34,7 @@ export const DEPARTURE_TEXTS = {
   confirm: 'Aufbrechen',
   cancel: 'Noch bleiben',
   pointsMissing: 'Verteile erst alle Grundpunkte.',
+  valuesChoiceMissing: 'Wähle erst Militär oder Wirtschaft.',
   unlocks: {
     'options.bodyPlan.segmented.armour': 'Panzerplatten an Land',
     'options.bodyPlan.segmented.legs': 'viele Beine, schnell auf festem Grund',
@@ -50,9 +53,12 @@ export const DEPARTURE_TEXTS = {
     'options.phase.p3.settlement': 'eine Heimatsiedlung',
     'options.phase.p3.units': 'Krieger befehligen',
     'options.phase.p3.ageUp': 'Zeitalter-Aufstieg',
+    'options.phase.p4a.fleet': 'Schiffe bauen und als Flotte verlegen',
+    'options.phase.p4a.invasion': 'fremde Welten per Invasion erobern',
   } as Record<string, string>,
   reasons: {
     'run.departure.notPrepared': 'Die nächste Phase lädt noch – gleich noch einmal versuchen.',
     'run.departure.points': 'Verteile genau die Grundpunkte des Übergangs.',
+    'run.departure.valuesChoice': 'Bei Gleichstand wählst du Militär oder Wirtschaft, sonst nicht.',
   } as Record<string, string>,
 };

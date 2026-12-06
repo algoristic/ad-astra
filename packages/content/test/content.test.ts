@@ -8,6 +8,7 @@ import {
   p1ContentSchema,
   p2ContentSchema,
   p3ContentSchema,
+  p4aContentSchema,
   partsContentSchema,
   runWorldContentSchema,
 } from '@ad-astra/core';
@@ -22,6 +23,7 @@ const schemas: Record<string, { safeParse(data: unknown): { error?: unknown } }>
   'p1/parts.json': partsContentSchema,
   'p2/p2-start-values.json': p2ContentSchema,
   'p3/p3-start-values.json': p3ContentSchema,
+  'p4a/p4a-start-values.json': p4aContentSchema,
 };
 
 function jsonFiles(dir: string): string[] {
@@ -85,10 +87,36 @@ describe('content', () => {
     expect(p3.ageUp.ages.length).toBeGreaterThan(1);
   });
 
-  it('options list unlocks for phases 2 and 3 as text keys', () => {
+  it('phase 3 ends in the age city, so a values tie (4:4) is reachable before 3→4a', () => {
+    const p3 = p3ContentSchema.parse(read('p3/p3-start-values.json'));
+    expect(p3.ageUp.ages).toEqual(['tribe', 'village', 'city']);
+    // 2 values points from 2→3 plus the points of every age-up; an even sum allows a tie.
+    const values = 2 + p3.ageUp.points * (p3.ageUp.ages.length - 1);
+    expect(values % 2).toBe(0);
+  });
+
+  it('phase 4a has the grey start values of the plan', () => {
+    const p4a = p4aContentSchema.parse(read('p4a/p4a-start-values.json'));
+    const { home, antagonistHome } = p4a.worlds;
+    const travelSeconds =
+      Math.hypot(antagonistHome.x - home.x, antagonistHome.y - home.y) / p4a.fleet.speed;
+    expect(travelSeconds).toBeCloseTo(30, 6);
+    expect(travelSeconds).toBeLessThanOrEqual(p4a.supply.rangeSeconds);
+    expect(p4a.antagonist.startShips).toBe(3);
+    expect(p4a.combat.randomFactor).toEqual({ min: 0.9, max: 1.1 });
+    expect(
+      p4aContentSchema.safeParse({
+        ...p4a,
+        combat: { ...p4a.combat, randomFactor: { min: 2, max: 1 } },
+      }).success,
+    ).toBe(false);
+  });
+
+  it('options list unlocks for phases 2, 3 and 4a as text keys', () => {
     const options = optionsContentSchema.parse(read('options.json'));
     expect(options.phases.p2?.unlocks.length).toBeGreaterThan(0);
     expect(options.phases.p3?.unlocks.length).toBeGreaterThan(0);
+    expect(options.phases.p4a?.unlocks.length).toBeGreaterThan(0);
     expect(
       optionsContentSchema.safeParse({ ...options, phases: { p2: { unlocks: ['Land!'] } } })
         .success,

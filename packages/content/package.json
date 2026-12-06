@@ -9,7 +9,8 @@
     "./p1/p1-start-values.json": "./p1/p1-start-values.json",
     "./p1/parts.json": "./p1/parts.json",
     "./p2/p2-start-values.json": "./p2/p2-start-values.json",
-    "./p3/p3-start-values.json": "./p3/p3-start-values.json"
+    "./p3/p3-start-values.json": "./p3/p3-start-values.json",
+    "./p4a/p4a-start-values.json": "./p4a/p4a-start-values.json"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json"

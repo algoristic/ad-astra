@@ -22,7 +22,8 @@ export const P3_TEXTS = {
     mainMenu: 'Zum Hauptmenü',
   },
   reasons: {
-    'p3.departure.unavailable': 'Der Aufbruch ins All folgt in einer späteren Version.',
+    'p3.departure.takeover': 'Noch kein Aufbruch: Übernimm zuerst den Rivalen.',
+    'p3.departure.age': 'Noch kein Aufbruch: Steige erst zum Zeitalter {age} auf.',
     'p3.ageUp.maxAge': 'Höchstes Zeitalter erreicht.',
     'p3.ageUp.points': 'Verteile genau {points} Werte-Punkte.',
     'p3.ageUp.notOwn': 'Nur der Spieler steigt auf.',

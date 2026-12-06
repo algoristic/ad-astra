@@ -1,5 +1,6 @@
 import { z } from 'zod';
-import { hexColorSchema, kebabIdSchema } from './common';
+import { hexColorSchema, kebabIdSchema, phaseIdSchema } from './common';
+import { textKeySchema } from './content/options';
 
 /** Stable target key `<phaseId|species>.<value>` in glossary English (AD-10). */
 export const modifierTargetSchema = z.string().regex(/^(p1|p2|p3|p4a|species)\.[a-z][A-Za-z]*$/);
@@ -70,6 +71,41 @@ export const pointsSchema = z.object({
   inclinationPoints: z.number().int().nonnegative(),
 });
 
+/** Verb-Set of a species in phase 4a (M9): base, swarm, traders. */
+export const verbSetSchema = z.enum(['base', 'swarm', 'traders']);
+export type VerbSet = z.infer<typeof verbSetSchema>;
+
+/** Chronicle categories of GDD *Win/Loss Conditions* (contract index, *Chronik-Eintrag*). */
+export const chronicleCategorySchema = z.enum([
+  'body',
+  'axis',
+  'inclinations',
+  'values',
+  'ascensionPath',
+  'verbSetFactors',
+  'worldMovesOn',
+]);
+export type ChronicleCategory = z.infer<typeof chronicleCategorySchema>;
+
+/** Where a chronicle entry comes from: a modifier source kind, a departure or a phase. */
+export const chronicleSourceSchema = z.object({
+  kind: z.union([modifierSourceKindSchema, z.enum(['departure', 'phase'])]),
+  id: kebabIdSchema,
+});
+
+/**
+ * A chronicle entry (AD-8, AD-10): a text key with parameters and its source, never display text.
+ * The app turns it into text; E6 shows the full chronicle.
+ */
+export const chronicleEntrySchema = z.object({
+  phase: phaseIdSchema,
+  category: chronicleCategorySchema,
+  key: textKeySchema,
+  params: z.record(z.string(), z.union([z.string(), z.number()])),
+  source: chronicleSourceSchema,
+});
+export type ChronicleEntry = z.infer<typeof chronicleEntrySchema>;
+
 export const speciesSchema = z.object({
   body: z.object({
     parts: z.array(partSchema),
@@ -84,5 +120,8 @@ export const speciesSchema = z.object({
     ascensionPath: z.object({ biology: pointsSchema, ingenuity: pointsSchema }),
   }),
   modifiers: z.array(modifierSchema),
+  /** Assigned at the departure 3→4a (M9); `null` before. */
+  verbSet: verbSetSchema.nullable(),
+  chronicle: z.array(chronicleEntrySchema),
 });
 export type Species = z.infer<typeof speciesSchema>;

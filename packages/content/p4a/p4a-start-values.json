@@ -1,0 +1,12 @@
+{
+  "worlds": {
+    "home": { "x": 4, "y": 20 },
+    "antagonistHome": { "x": 28, "y": 2 }
+  },
+  "material": { "start": 100, "perSecond": 2 },
+  "ship": { "cost": 50, "buildSeconds": 10, "combatPower": 10 },
+  "fleet": { "maxShips": 10, "speed": 1 },
+  "supply": { "rangeSeconds": 40, "farFactor": 0.7 },
+  "combat": { "randomFactor": { "min": 0.9, "max": 1.1 }, "lossShare": 0.5 },
+  "antagonist": { "startShips": 3, "defenders": 3, "attackMinShips": 4, "attackRatio": 1.3 }
+}

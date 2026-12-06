@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { valuesSchema } from './species';
 
 const points = z.number().int();
 
@@ -9,6 +10,8 @@ const points = z.number().int();
 export const departureChoicesSchema = z.object({
   ascensionPath: z.object({ biology: points, ingenuity: points }),
   values: z.object({ military: points, economy: points }).optional(),
+  /** Choice of the values axis at 3→4a, only when military and economy are tied. */
+  valuesChoice: valuesSchema.optional(),
 });
 export type DepartureChoices = z.infer<typeof departureChoicesSchema>;
 
@@ -21,7 +24,12 @@ export type TransitionBasePoints = z.infer<typeof transitionBasePointsSchema>;
 
 /** Answer of a phase to "departure possible?"; a refusal carries a text key, never display text. */
 export const departureStatusSchema = z.discriminatedUnion('ready', [
-  z.object({ ready: z.literal(true), basePoints: transitionBasePointsSchema }),
+  z.object({
+    ready: z.literal(true),
+    basePoints: transitionBasePointsSchema,
+    /** 3→4a: military and economy are tied, the player chooses the values axis. */
+    valuesTie: z.boolean().optional(),
+  }),
   z.object({
     ready: z.literal(false),
     reason: z.string(),

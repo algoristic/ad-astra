@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { createRunWorld, runWorldSchema, streamSeed } from '../src/index';
+import {
+  createRunWorld,
+  rivalPersonalitySchema,
+  runWorldSchema,
+  stream,
+  streamSeed,
+  verbSetSchema,
+} from '../src/index';
 import type { IdAllocator, RngStore } from '../src/index';
 import { newRun } from './fixtures';
 
@@ -18,6 +25,19 @@ describe('run world (AD-9)', () => {
     expect(a.rivals).toHaveLength(3);
     expect(a.antagonist.id).toBeTypeOf('number');
     expect(new Set([...a.rivals.map((r) => r.id), a.antagonist.id]).size).toBe(4);
+  });
+
+  it('draws the antagonist verb set after the rivals, so their personalities stay', () => {
+    const random = stream({}, 1234, 'run.world');
+    const personalities = [1, 2, 3].map(() => random.pick(rivalPersonalitySchema.options));
+    const verbSet = random.pick(verbSetSchema.options);
+    const a = world(1234);
+    expect(a.rivals.map((rival) => rival.personality)).toEqual(personalities);
+    expect(a.antagonist.verbSet).toBe(verbSet);
+    const verbSets = new Set(
+      [1, 2, 3, 4, 5, 6, 7, 8].map((seed) => world(seed).antagonist.verbSet),
+    );
+    expect(verbSets.size).toBeGreaterThan(1);
   });
 
   it('yields the same phase 1 map for the same seed', () => {

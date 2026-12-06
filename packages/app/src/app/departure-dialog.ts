@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
-import { optionsContentSchema } from '@ad-astra/core';
-import type { DepartureChoices, OptionsContent, PhaseId } from '@ad-astra/core';
+import { optionsContentSchema, valuesFocus } from '@ad-astra/core';
+import type { DepartureChoices, OptionsContent, PhaseId, Values } from '@ad-astra/core';
 import optionsJson from '@ad-astra/content/options.json';
 import { DEPARTURE_TEXTS } from '../texts/de/departure';
 import { formatText } from '../texts/de/common';
@@ -9,10 +9,13 @@ import type { DepartureInfo } from './session/run-session';
 const OPTIONS: OptionsContent = optionsContentSchema.parse(optionsJson);
 
 /** The axis each departure locks (spine, *Achsen*). */
-const LOCKED_AXIS: Partial<Record<PhaseId, 'bodyPlan' | 'communication'>> = {
+const LOCKED_AXIS: Partial<Record<PhaseId, 'bodyPlan' | 'communication' | 'values'>> = {
   p1: 'bodyPlan',
   p2: 'communication',
+  p3: 'values',
 };
+
+const VALUES: readonly Values[] = ['military', 'economy'];
 
 type PoolKey = 'ascensionPath' | 'values';
 const POOL_OPTIONS: Record<PoolKey, readonly [string, string]> = {
@@ -28,8 +31,9 @@ interface Branch {
 
 /**
  * Departure dialog (R3): what the species can do newly, the branch not taken greyed out with a
- * question mark, and the distribution of the transition's base points. Confirming is possible only
- * once every point is placed; the run pauses while it is open.
+ * question mark, and the distribution of the transition's base points. At 3→4a with a values tie
+ * the player chooses the values here (R4). Confirming is possible only once every point is placed
+ * and, on a tie, the values are chosen; the run pauses while it is open.
  */
 @Component({
   selector: 'app-departure-dialog',
@@ -51,6 +55,21 @@ interface Branch {
       </ul>
       @if (axisTitle(); as heading) {
         <h3>{{ heading }}</h3>
+        @if (valuesTie()) {
+          <p class="tie">{{ texts.valuesTie }}</p>
+          <div class="row">
+            @for (value of valueOptions; track value) {
+              <button
+                type="button"
+                [attr.aria-pressed]="valuesChoice() === value"
+                [attr.data-testid]="'values-' + value"
+                (click)="valuesChoice.set(value)"
+              >
+                {{ texts.options[value] }}
+              </button>
+            }
+          </div>
+        }
         <div class="branches">
           @for (branch of branches(); track branch.name) {
             <div
@@ -106,7 +125,7 @@ interface Branch {
           type="button"
           data-testid="confirm-departure"
           [disabled]="!complete()"
-          [attr.title]="complete() ? null : texts.pointsMissing"
+          [attr.title]="complete() ? null : missingText()"
           (click)="confirm.emit(choices())"
         >
           {{ texts.confirm }}
@@ -175,6 +194,17 @@ interface Branch {
     .message {
       color: #e0b070;
     }
+    .tie {
+      margin: 0 0 0.4rem;
+    }
+    .row {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 0.6rem;
+    }
+    button[aria-pressed='true'] {
+      border-color: var(--accent);
+    }
     .buttons {
       display: flex;
       justify-content: flex-end;
@@ -189,6 +219,9 @@ export class DepartureDialog {
   readonly confirm = output<DepartureChoices>();
   readonly cancel = output();
   protected readonly texts = DEPARTURE_TEXTS;
+  protected readonly valueOptions = VALUES;
+  /** The values chosen on a tie at 3→4a; `null` until the player chooses. */
+  protected readonly valuesChoice = signal<Values | null>(null);
   private readonly points = signal<Record<PoolKey, [number, number]>>({
     ascensionPath: [0, 0],
     values: [0, 0],
@@ -209,6 +242,20 @@ export class DepartureDialog {
 
   private readonly axis = computed(() => LOCKED_AXIS[this.info().from] ?? null);
 
+  /** The phase reports a values tie: the player chooses the values. */
+  protected readonly valuesTie = computed(() => {
+    const status = this.info().status;
+    return status.ready && status.valuesTie === true;
+  });
+
+  /** The option the departure locks: the chosen one; for the values their focus or the choice. */
+  private readonly chosen = computed((): string | null => {
+    const axis = this.axis();
+    if (!axis) return null;
+    if (axis !== 'values') return this.info().species.axes[axis].value;
+    return valuesFocus(this.info().species) ?? this.valuesChoice();
+  });
+
   protected readonly axisTitle = computed(() => {
     const axis = this.axis();
     return axis ? (DEPARTURE_TEXTS.lockedAxis[axis] ?? null) : null;
@@ -218,7 +265,7 @@ export class DepartureDialog {
   protected readonly branches = computed((): Branch[] => {
     const axis = this.axis();
     if (!axis) return [];
-    const chosen = this.info().species.axes[axis].value;
+    const chosen = this.chosen();
     return Object.entries(OPTIONS.axes[axis]).map(([name, option]) => ({
       name: DEPARTURE_TEXTS.options[name] ?? name,
       taken: name === chosen,
@@ -231,7 +278,7 @@ export class DepartureDialog {
     const to = this.info().to;
     const phase = to ? (OPTIONS.phases[to]?.unlocks ?? []) : [];
     const axis = this.axis();
-    const chosen = axis ? this.info().species.axes[axis].value : null;
+    const chosen = this.chosen();
     const branch =
       axis && chosen ? (OPTIONS.axes[axis] as Record<string, { unlocks: string[] }>)[chosen] : null;
     return [...phase, ...(branch?.unlocks ?? [])];
@@ -243,9 +290,17 @@ export class DepartureDialog {
       .map((key) => ({ key, options: POOL_OPTIONS[key] })),
   );
 
-  protected readonly complete = computed(() =>
-    (['ascensionPath', 'values'] as const).every((key) => this.left(key) === 0),
+  protected readonly complete = computed(
+    () =>
+      (['ascensionPath', 'values'] as const).every((key) => this.left(key) === 0) &&
+      (!this.valuesTie() || this.valuesChoice() !== null),
   );
+
+  protected missingText(): string {
+    return (['ascensionPath', 'values'] as const).some((key) => this.left(key) !== 0)
+      ? DEPARTURE_TEXTS.pointsMissing
+      : DEPARTURE_TEXTS.valuesChoiceMissing;
+  }
 
   protected unlockText(key: string): string {
     return DEPARTURE_TEXTS.unlocks[key] ?? key;
@@ -282,6 +337,8 @@ export class DepartureDialog {
     if (this.basePoints().values > 0) {
       choices.values = { military: values[0], economy: values[1] };
     }
+    const valuesChoice = this.valuesChoice();
+    if (this.valuesTie() && valuesChoice) choices.valuesChoice = valuesChoice;
     return choices;
   }
 }

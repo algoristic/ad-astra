@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { runtimeIdSchema, uint32Schema } from './common';
+import { verbSetSchema } from './species';
 
 export const rivalPersonalitySchema = z.enum(['aggressive', 'trading', 'isolationist']);
 
@@ -17,6 +18,8 @@ export const runWorldSchema = z.object({
   ),
   antagonist: z.object({
     id: runtimeIdSchema,
+    /** Placeholder verb set from the seed (AD-9); E5 gives it rules. */
+    verbSet: verbSetSchema,
   }),
 });
 export type RunWorld = z.infer<typeof runWorldSchema>;

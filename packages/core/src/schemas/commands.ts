@@ -57,6 +57,25 @@ export const p3AgeUpSchema = z.object({
   values: z.object({ military: z.number().int(), economy: z.number().int() }),
 });
 
+/** Puts a ship into the build queue of the issuer's party; it pays the material at once. */
+export const p4aBuildShipSchema = z.object({
+  type: z.literal('p4a.buildShip'),
+});
+
+/** Sends `ships` of a standing own fleet to a world; fewer ships than the fleet split it. */
+export const p4aMoveFleetSchema = z.object({
+  type: z.literal('p4a.moveFleet'),
+  fleetId: runtimeIdSchema,
+  worldId: runtimeIdSchema,
+  ships: z.number().int().min(1),
+});
+
+/** Orders the invasion of the foreign world an own fleet stands at; the tick decides the fight. */
+export const p4aInvadeSchema = z.object({
+  type: z.literal('p4a.invade'),
+  fleetId: runtimeIdSchema,
+});
+
 export const editorSetBodyPlanSchema = z.object({
   type: z.literal('editor.setBodyPlan'),
   bodyPlan: bodyPlanSchema,
@@ -93,6 +112,13 @@ export type P2Command = z.infer<typeof p2CommandSchema>;
 export const p3CommandSchema = z.discriminatedUnion('type', [p3MoveUnitsSchema, p3AgeUpSchema]);
 export type P3Command = z.infer<typeof p3CommandSchema>;
 
+export const p4aCommandSchema = z.discriminatedUnion('type', [
+  p4aBuildShipSchema,
+  p4aMoveFleetSchema,
+  p4aInvadeSchema,
+]);
+export type P4aCommand = z.infer<typeof p4aCommandSchema>;
+
 export const editorCommandSchema = z.discriminatedUnion('type', [
   editorSetBodyPlanSchema,
   editorAddPartSchema,
@@ -106,6 +132,7 @@ export const commandSchema = z.discriminatedUnion('type', [
   ...p1CommandSchema.options,
   ...p2CommandSchema.options,
   ...p3CommandSchema.options,
+  ...p4aCommandSchema.options,
   ...editorCommandSchema.options,
   ...runCommandSchema.options,
 ]);
@@ -126,10 +153,11 @@ export const commandResultSchema = z.union([
 export type CommandResult = z.infer<typeof commandResultSchema>;
 
 /**
- * Who sent a command: the player (also the MCP agent) or the rival AI (AD-3). The command itself
- * carries no faction, so nobody can order the units of another party.
+ * Who sent a command: the player (also the MCP agent), the rival AI of phase 3 or the antagonist AI
+ * of phase 4a (AD-3). The command itself carries no faction, so nobody can order the units of
+ * another party.
  */
-export const issuerSchema = z.enum(['player', 'rival']);
+export const issuerSchema = z.enum(['player', 'rival', 'antagonist']);
 export type Issuer = z.infer<typeof issuerSchema>;
 
 export const commandLogEntrySchema = z.object({

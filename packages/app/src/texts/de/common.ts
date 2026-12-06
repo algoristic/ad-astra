@@ -19,7 +19,7 @@ export const COMMON_TEXTS = {
     reset: 'Standard wiederherstellen',
     close: 'Schließen',
     mouseHint:
-      'Phase 1 und 2: linke Maustaste halten für Schub Richtung Mauszeiger. Phase 3: Linksklick oder Rahmen wählt Einheiten, Rechtsklick schickt sie los.',
+      'Phase 1 und 2: linke Maustaste halten für Schub Richtung Mauszeiger. Phase 3: Linksklick oder Rahmen wählt Einheiten, Rechtsklick schickt sie los. Phase 4a: Linksklick wählt eine Flotte, Rechtsklick auf eine Welt verlegt sie.',
   },
   actions: {
     thrust: 'Schub',
@@ -27,9 +27,11 @@ export const COMMON_TEXTS = {
     turnRight: 'Rechts drehen',
     spawnOffspring: 'Nachwuchs',
     depart: 'Aufbrechen',
-    speed1: 'Tempo 1× (Phase 3)',
-    speed2: 'Tempo 2× (Phase 3)',
-    speed3: 'Tempo 3× (Phase 3)',
+    buildShip: 'Schiff bauen (Phase 4a)',
+    invade: 'Invasion (Phase 4a)',
+    speed1: 'Tempo 1× (Phase 3/4a)',
+    speed2: 'Tempo 2× (Phase 3/4a)',
+    speed3: 'Tempo 3× (Phase 3/4a)',
     menu: 'Menü',
     pause: 'Pause',
   },

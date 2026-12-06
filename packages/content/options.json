@@ -32,6 +32,9 @@
     "p2": { "unlocks": ["options.phase.p2.land", "options.phase.p2.group"] },
     "p3": {
       "unlocks": ["options.phase.p3.settlement", "options.phase.p3.units", "options.phase.p3.ageUp"]
+    },
+    "p4a": {
+      "unlocks": ["options.phase.p4a.fleet", "options.phase.p4a.invasion"]
     }
   }
 }

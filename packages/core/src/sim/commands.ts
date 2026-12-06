@@ -4,7 +4,7 @@ import { commandSchema } from '../schemas/commands';
 import type { Command, CommandResult, Issuer } from '../schemas/commands';
 import { addPart } from '../species/body';
 import { setBodyPlan } from '../species/species';
-import { activePhase } from './active-phase';
+import { activePhase, AI_PHASE } from './active-phase';
 import { phaseContext } from './context';
 import { depart } from './departure';
 import type { Run } from './run';
@@ -63,6 +63,10 @@ export function dispatch(run: Run, command: unknown, issuer: Issuer = 'player'):
     return { ok: false, reason: 'command.wrongPhase', params: { type } };
   }
   if (issuer !== 'player' && area !== null && PLAYER_AREAS.includes(area)) {
+    return { ok: false, reason: 'command.wrongIssuer', params: { type } };
+  }
+  // An AI opponent (rival, antagonist) acts only in its own phase (AD-3).
+  if (issuer !== 'player' && AI_PHASE[issuer] !== run.state.phase.id) {
     return { ok: false, reason: 'command.wrongIssuer', params: { type } };
   }
   const parsed = commandSchema.safeParse(command);

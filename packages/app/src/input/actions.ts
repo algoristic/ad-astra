@@ -5,6 +5,8 @@ export const ACTIONS = [
   'turnRight',
   'spawnOffspring',
   'depart',
+  'buildShip',
+  'invade',
   'speed1',
   'speed2',
   'speed3',
@@ -20,6 +22,8 @@ export const HELD_ACTIONS = ['thrust', 'turnLeft', 'turnRight'] as const;
 export const PRESS_ACTIONS = [
   'spawnOffspring',
   'depart',
+  'buildShip',
+  'invade',
   'speed1',
   'speed2',
   'speed3',

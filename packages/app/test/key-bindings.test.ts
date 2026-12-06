@@ -48,6 +48,14 @@ describe('mergeStoredBindings', () => {
     expect(mergeStoredBindings({ thrust: 'KeyW' })).toBeNull();
   });
 
+  it('gives the actions of phase 4a their keys N and I, unless a stored table holds them', () => {
+    expect(DEFAULT_KEY_BINDINGS.buildShip).toEqual(['KeyN']);
+    expect(DEFAULT_KEY_BINDINGS.invade).toEqual(['KeyI']);
+    const merged = mergeStoredBindings(STORY_1_1);
+    expect(merged?.buildShip).toEqual(['KeyN']);
+    expect(merged?.invade).toEqual([]);
+  });
+
   it('has Space for pause and B, 1, 2, 3 for departure and speed by default', () => {
     expect(DEFAULT_KEY_BINDINGS.pause).toEqual(['KeyP', 'Space']);
     expect(DEFAULT_KEY_BINDINGS.depart).toEqual(['KeyB']);

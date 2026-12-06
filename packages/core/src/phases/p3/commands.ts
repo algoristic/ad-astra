@@ -5,7 +5,7 @@ import type { PhaseContext } from '../phase-module';
 import type { P3Rules } from './rules';
 
 /** The party a command acts for: the player's commands move player units, the AI's rival units. */
-const FACTION_OF: Readonly<Record<Issuer, Faction>> = { player: 'player', rival: 'rival' };
+const FACTION_OF: Readonly<Partial<Record<Issuer, Faction>>> = { player: 'player', rival: 'rival' };
 
 function moveUnits(
   state: P3State,

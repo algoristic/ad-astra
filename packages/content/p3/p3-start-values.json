@@ -15,5 +15,6 @@
   "player": { "warriors": 6 },
   "rival": { "defenders": 3, "attackers": 4, "attackAfterSeconds": 120 },
   "takeover": { "radius": 2, "holdSeconds": 5 },
-  "ageUp": { "points": 3, "ages": ["tribe", "village"] }
+  "ageUp": { "points": 3, "ages": ["tribe", "village", "city"] },
+  "departure": { "basePoints": { "ascensionPath": 0, "values": 0 } }
 }

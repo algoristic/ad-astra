@@ -2,7 +2,7 @@ import type { CommandResult } from '../schemas/commands';
 import type { P1Content } from '../schemas/content/p1-content';
 import type { PartsContent } from '../schemas/content/parts';
 import type { DepartureChoices } from '../schemas/departure';
-import type { BodyPlan, Communication, Species } from '../schemas/species';
+import type { BodyPlan, Communication, Species, Values } from '../schemas/species';
 import { defaultAppearance } from './body';
 
 /** A part of the start body, as in the content schema. */
@@ -42,6 +42,8 @@ export function createSpecies(
       ascensionPath: { biology: points(), ingenuity: points() },
     },
     modifiers: [],
+    verbSet: null,
+    chronicle: [],
   };
 }
 
@@ -75,4 +77,16 @@ export function addBasePoints(species: Species, choices: Readonly<DepartureChoic
     values.military.basePoints += choices.values.military;
     values.economy.basePoints += choices.values.economy;
   }
+}
+
+/**
+ * Focus of the values points (spine, *Achsen*): base plus inclination points per value; the larger
+ * wins, a tie is `null` and needs the player's choice at the departure 3→4a.
+ */
+export function valuesFocus(species: Readonly<Species>): Values | null {
+  const { military, economy } = species.pointPools.values;
+  const militarySum = military.basePoints + military.inclinationPoints;
+  const economySum = economy.basePoints + economy.inclinationPoints;
+  if (militarySum === economySum) return null;
+  return militarySum > economySum ? 'military' : 'economy';
 }

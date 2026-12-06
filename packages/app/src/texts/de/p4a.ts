@@ -1,0 +1,35 @@
+/** German texts of phase 4a. */
+export const P4A_TEXTS = {
+  phase: 'Phase 4a – All',
+  material: 'Material: {material}',
+  ships: 'Schiffe: {player} / {max} · Antagonist: {antagonist}',
+  queue: 'Im Bau: {queue} (nächstes {progress} %)',
+  buildShip: 'Schiff bauen – {cost} Material ({key})',
+  invade: 'Invasion ({key})',
+  controls: 'Linksklick: Flotte wählen · Rechtsklick auf Welt: verlegen, an fremder Welt Invasion',
+  combat: {
+    won: 'Invasion gewonnen: {attackerShips} gegen {defenderShips} Schiffe.',
+    lost: 'Invasion verloren: {attackerShips} gegen {defenderShips} Schiffe.',
+    defended: 'Angriff abgewehrt: {defenderShips} gegen {attackerShips} Schiffe.',
+    fallen: 'Angriff nicht abgewehrt: {defenderShips} gegen {attackerShips} Schiffe.',
+  },
+  defeat: {
+    title: 'Niederlage',
+    text: 'Der Antagonist hat deine Heimatwelt eingenommen.',
+    mainMenu: 'Zum Hauptmenü',
+  },
+  reasons: {
+    'p4a.ended': 'Die Phase ist vorbei.',
+    'p4a.departure.none': 'Phase 4a ist das Ende dieser Version.',
+    'p4a.buildShip.material': 'Zu wenig Material (ein Schiff kostet {cost}).',
+    'p4a.buildShip.fleetFull': 'Die Flotte ist voll (höchstens {max} Schiffe).',
+    'p4a.moveFleet.unknown': 'Diese Flotte oder Welt gibt es nicht.',
+    'p4a.moveFleet.notOwn': 'Das ist keine eigene Flotte.',
+    'p4a.moveFleet.ships': 'So viele Schiffe hat die Flotte nicht ({ships}).',
+    'p4a.moveFleet.moving': 'Die Flotte ist schon unterwegs.',
+    'p4a.moveFleet.sameWorld': 'Die Flotte steht schon dort.',
+    'p4a.invade.unknown': 'Diese Flotte gibt es nicht mehr.',
+    'p4a.invade.notOwn': 'Das ist keine eigene Flotte.',
+    'p4a.invade.notAtEnemy': 'Keine eigene Flotte steht an einer fremden Welt.',
+  } as Record<string, string>,
+};

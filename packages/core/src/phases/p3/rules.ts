@@ -24,6 +24,9 @@ export interface P3Rules {
   readonly holdTicks: number;
   readonly ageUpPoints: number;
   readonly ages: readonly Age[];
+  readonly departure: {
+    readonly basePoints: { readonly ascensionPath: number; readonly values: number };
+  };
 }
 
 const toTicks = (seconds: number) => Math.round(seconds * TICKS_PER_SECOND);
@@ -51,5 +54,6 @@ export function createP3Rules(content: Readonly<P3Content>): P3Rules {
     holdTicks: toTicks(content.takeover.holdSeconds),
     ageUpPoints: content.ageUp.points,
     ages: [...content.ageUp.ages],
+    departure: { basePoints: { ...content.departure.basePoints } },
   };
 }

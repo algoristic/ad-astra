@@ -1,12 +1,14 @@
 import type { P1Module } from '../phases/p1';
 import type { P2Module } from '../phases/p2';
 import type { P3Module } from '../phases/p3';
+import type { P4aModule } from '../phases/p4a';
 import { createRunWorld } from '../run-world/run-world';
 import type { RngStore } from '../run-world/streams';
 import { uint32Schema } from '../schemas/common';
 import type { P1Content } from '../schemas/content/p1-content';
 import type { P2Content } from '../schemas/content/p2-content';
 import type { P3Content } from '../schemas/content/p3-content';
+import type { P4aContent } from '../schemas/content/p4a-content';
 import type { PartsContent } from '../schemas/content/parts';
 import type { RunWorldContent } from '../schemas/content/run-world-content';
 import type { RunState } from '../schemas/run-state';
@@ -62,11 +64,12 @@ export function createRun(options: CreateRunOptions): Run {
   return { state, parts: options.parts, phase: { id: module.id, module, rules }, next: null };
 }
 
-/** The phase that follows each phase; phase 3 has none until Story 1.3. */
+/** The phase that follows each phase; phase 4a ends the MVP. */
 const FOLLOWS: Readonly<Record<ActivePhase['id'], NextPhase['id'] | null>> = {
   p1: 'p2',
   p2: 'p3',
-  p3: null,
+  p3: 'p4a',
+  p4a: null,
 };
 
 /**
@@ -76,26 +79,37 @@ const FOLLOWS: Readonly<Record<ActivePhase['id'], NextPhase['id'] | null>> = {
  */
 export function prepareDeparture(run: Run, module: P2Module, content: Readonly<P2Content>): void;
 export function prepareDeparture(run: Run, module: P3Module, content: Readonly<P3Content>): void;
+export function prepareDeparture(run: Run, module: P4aModule, content: Readonly<P4aContent>): void;
 export function prepareDeparture(
   run: Run,
-  module: P2Module | P3Module,
-  content: Readonly<P2Content> | Readonly<P3Content>,
+  module: P2Module | P3Module | P4aModule,
+  content: Readonly<P2Content> | Readonly<P3Content> | Readonly<P4aContent>,
 ): void {
   if (FOLLOWS[run.phase.id] !== module.id) {
     throw new Error(`${module.id} does not follow ${run.phase.id}`);
   }
-  run.next =
-    module.id === 'p2'
-      ? { id: 'p2', module, rules: module.createRules(content as P2Content) }
-      : { id: 'p3', module, rules: module.createRules(content as P3Content) };
+  switch (module.id) {
+    case 'p2':
+      run.next = { id: 'p2', module, rules: module.createRules(content as P2Content) };
+      return;
+    case 'p3':
+      run.next = { id: 'p3', module, rules: module.createRules(content as P3Content) };
+      return;
+    case 'p4a':
+      run.next = { id: 'p4a', module, rules: module.createRules(content as P4aContent) };
+      return;
+  }
 }
 
 /**
  * Advances the simulation by one fixed tick (1/60 s of game time). The AI of the phase acts first,
- * through `dispatch` like the player (AD-3).
+ * through `dispatch` like the player, with the issuer of the phase (AD-3).
  */
 export function tick(run: Run): void {
-  for (const command of activePhase(run).ai()) dispatch(run, command, 'rival');
+  const phase = activePhase(run);
+  if (phase.aiIssuer) {
+    for (const command of phase.ai(run.state.species)) dispatch(run, command, phase.aiIssuer);
+  }
   activePhase(run).tick(phaseContext(run.state));
   run.state.tick += 1;
 }

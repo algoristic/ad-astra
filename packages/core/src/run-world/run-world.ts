@@ -1,6 +1,7 @@
 import type { RunWorldContent } from '../schemas/content/run-world-content';
 import { rivalPersonalitySchema } from '../schemas/run-world';
 import type { RunWorld } from '../schemas/run-world';
+import { verbSetSchema } from '../schemas/species';
 import { stream } from './streams';
 import type { RngStore } from './streams';
 
@@ -11,7 +12,8 @@ export interface IdAllocator {
 
 /**
  * Creates the run world from the seed: rivals with personalities (count from content) and
- * exactly one antagonist in the neighbouring system. Draws only from the `run.world` stream.
+ * exactly one antagonist in the neighbouring system with a placeholder verb set. Draws only from
+ * the `run.world` stream; the antagonist draws after the rivals, so their personalities stay.
  */
 export function createRunWorld(
   seed: number,
@@ -24,5 +26,6 @@ export function createRunWorld(
     id: ids.next(),
     personality: random.pick(rivalPersonalitySchema.options),
   }));
-  return { seed, rivals, antagonist: { id: ids.next() } };
+  const antagonist = { id: ids.next(), verbSet: random.pick(verbSetSchema.options) };
+  return { seed, rivals, antagonist };
 }

@@ -151,7 +151,13 @@ export class RunSession {
     this.syncLoop();
   }
 
-  /** Speed 1×/2×/3×; it only applies in phases with selectable speed (phase 3). */
+  /** A press action of the active phase (e.g. build a ship); `null` if the phase has none. */
+  press(action: PressAction): CommandResult | null {
+    if (this.staging) return null;
+    return this.view.press?.(action) ?? null;
+  }
+
+  /** Speed 1×/2×/3×; it only applies in phases with selectable speed (phase 3 and 4a). */
   setSpeed(speed: Speed): void {
     this.speed = speed;
     this.syncLoop();
@@ -230,6 +236,7 @@ export class RunSession {
 
   private tick(): void {
     tick(this.run);
+    if (!this.staging) this.view.afterTick?.();
     if (this.awaitingControl) {
       const { from, clickedAt } = this.awaitingControl;
       this.awaitingControl = null;
@@ -287,6 +294,7 @@ export class RunSession {
         if (this.destroyed || this.run.phase.id !== from) return;
         if (bundle.id === 'p2') prepareDeparture(this.run, bundle.module, bundle.content);
         else if (bundle.id === 'p3') prepareDeparture(this.run, bundle.module, bundle.content);
+        else if (bundle.id === 'p4a') prepareDeparture(this.run, bundle.module, bundle.content);
         else throw new Error(`${bundle.id} cannot follow ${from}`);
         this.next = bundle;
       })

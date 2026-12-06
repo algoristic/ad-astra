@@ -4,13 +4,15 @@ import {
   dispatch,
   p1P2CarryoverSchema,
   p2P3CarryoverSchema,
+  p3P4aCarryoverSchema,
   runStateSchema,
   tick,
 } from '../src/index';
-import type { P1State, P2State, Run } from '../src/index';
+import type { P1State, P2State, P3State, Run } from '../src/index';
 import { p1Module } from '../src/p1';
 import { p2Module } from '../src/p2';
 import { p3Module } from '../src/p3';
+import { p4aModule } from '../src/p4a';
 import {
   conquer,
   deepFreeze,
@@ -18,6 +20,7 @@ import {
   newRun,
   p2Content,
   p3Content,
+  p4aContent,
   prepareNext,
   readyP1,
   toP2,
@@ -141,6 +144,77 @@ describe('transition 2→3 (AD-8)', () => {
     expect(run.state.phase.id).toBe('p3');
     if (run.state.phase.id !== 'p3') return;
     expect(run.state.phase.state.gatherers).toBe(3);
+  });
+});
+
+describe('transition 3→4a (AD-8)', () => {
+  const readyP3 = () => {
+    const run: Run = newRun(11);
+    toP2(run);
+    toP3(run);
+    conquer(run);
+    dispatch(run, { type: 'p3.ageUp', values: { military: 0, economy: 3 } });
+    return run;
+  };
+
+  it('exit locks the values at their focus, assigns the verb set, inputs unchanged', () => {
+    const run = readyP3();
+    const species = deepFreeze(structuredClone(run.state.species));
+    const runWorld = deepFreeze(structuredClone(run.state.runWorld));
+    const state = deepFreeze(structuredClone(run.state.phase.state as P3State));
+    const out = p3Module.exit({
+      species,
+      runWorld,
+      state,
+      choices: deepFreeze({ ascensionPath: { biology: 0, ingenuity: 0 } }),
+      rules: run.phase.rules as never,
+    });
+    expect(out.species.axes.values).toEqual({ value: 'economy', locked: true });
+    expect(out.species.verbSet).toBe('base');
+    expect(out.species.chronicle.map((entry) => entry.category)).toEqual([
+      ...species.chronicle.map((entry) => entry.category),
+      'verbSetFactors',
+      'worldMovesOn',
+    ]);
+    expect(out.runWorld).toStrictEqual(runWorld);
+    expect(p3P4aCarryoverSchema.parse(out.carryover)).toEqual({ material: 0 });
+    expect(species.axes.values).toEqual({ value: null, locked: false });
+    expect(species.verbSet).toBeNull();
+  });
+
+  it('exit takes the values choice on a tie', () => {
+    const run = readyP3();
+    const species = structuredClone(run.state.species);
+    species.pointPools.values.military.inclinationPoints = 3;
+    const out = p3Module.exit({
+      species,
+      runWorld: run.state.runWorld,
+      state: run.state.phase.state as P3State,
+      choices: { ascensionPath: { biology: 0, ingenuity: 0 }, valuesChoice: 'military' },
+      rules: run.phase.rules as never,
+    });
+    expect(out.species.axes.values.value).toBe('military');
+  });
+
+  it('enter of phase 4a takes the carryover from exit and does not change its inputs', () => {
+    const run = readyP3();
+    const out = p3Module.exit({
+      species: run.state.species,
+      runWorld: run.state.runWorld,
+      state: run.state.phase.state as P3State,
+      choices: { ascensionPath: { biology: 0, ingenuity: 0 } },
+      rules: run.phase.rules as never,
+    });
+    const input = deepFreeze({
+      species: out.species,
+      runWorld: out.runWorld,
+      carryover: { material: 40 },
+      rules: p4aModule.createRules(p4aContent),
+    });
+    const state = p4aModule.enter(input, ctxOf(run));
+    expect(state.economy.player.material).toBe(p4aContent.material.start + 40);
+    expect(state.economy.antagonist.material).toBe(p4aContent.material.start);
+    expect(state.antagonistId).toBe(out.runWorld.antagonist.id);
   });
 });
 

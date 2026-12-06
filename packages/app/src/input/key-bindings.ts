@@ -5,8 +5,9 @@ import type { Action } from './actions';
 export type KeyBindings = Record<Action, string[]>;
 
 /**
- * Defaults from the GDD *Controls and Input*: Space pauses, 1/2/3 switch the speed in phase 3.
- * P for pause and B for departure are set here (the GDD names none).
+ * Defaults from the GDD *Controls and Input*: Space pauses, 1/2/3 switch the speed in phase 3 and
+ * 4a. P for pause, B for departure, N for a ship and I for the invasion are set here (the GDD
+ * names none).
  */
 export const DEFAULT_KEY_BINDINGS: KeyBindings = {
   thrust: ['KeyW', 'ArrowUp'],
@@ -14,6 +15,8 @@ export const DEFAULT_KEY_BINDINGS: KeyBindings = {
   turnRight: ['KeyD', 'ArrowRight'],
   spawnOffspring: ['KeyF'],
   depart: ['KeyB'],
+  buildShip: ['KeyN'],
+  invade: ['KeyI'],
   speed1: ['Digit1'],
   speed2: ['Digit2'],
   speed3: ['Digit3'],

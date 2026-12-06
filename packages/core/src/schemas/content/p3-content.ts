@@ -41,6 +41,16 @@ export const p3ContentSchema = z
       /** Ages in order; the phase starts in the first. */
       ages: z.array(ageSchema).min(1),
     }),
+    /**
+     * Grey departure condition 3→4a until E4: the rival taken over and the last age of `ages`
+     * reached; the base points the departure credits.
+     */
+    departure: z.object({
+      basePoints: z.object({
+        ascensionPath: z.number().int().nonnegative(),
+        values: z.number().int().nonnegative(),
+      }),
+    }),
   })
   .refine((c) => c.warrior.range <= c.warrior.engageRange, {
     message: 'range must not exceed engageRange',

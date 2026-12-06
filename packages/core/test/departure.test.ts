@@ -11,11 +11,15 @@ import {
 import type { Run } from '../src/index';
 import { p2Module } from '../src/p2';
 import { p3Module } from '../src/p3';
+import { p4aModule } from '../src/p4a';
 import {
   appearance,
+  conquer,
   newRun,
   p2Content,
   p3Content,
+  p3ContentCity,
+  p4aContent,
   prepareNext,
   readyP1,
   toP2,
@@ -169,14 +173,6 @@ describe('departure 2→3 (R4, R6)', () => {
       dispatch(run, depart({ biology: 0, ingenuity: 2 }, { military: 0, economy: 2 })),
     ).toEqual({ ok: true });
   });
-
-  it('is unavailable in phase 3 until Story 1.3', () => {
-    const run: Run = newRun();
-    toP2(run);
-    toP3(run);
-    expect(snapshot(run).departure).toEqual({ ready: false, reason: 'p3.departure.unavailable' });
-    rejected(run, depart(), 'p3.departure.unavailable');
-  });
 });
 
 describe('prepareDeparture', () => {
@@ -189,18 +185,120 @@ describe('prepareDeparture', () => {
 });
 
 describe('command names', () => {
-  it('cover run, phase 2 and phase 3 with <area>.<verb>', () => {
+  it('cover run, phase 2, phase 3 and phase 4a with <area>.<verb>', () => {
     for (const type of [
       'run.depart',
       'p2.setThrust',
       'p2.setCommunication',
       'p3.moveUnits',
       'p3.ageUp',
+      'p4a.buildShip',
+      'p4a.moveFleet',
+      'p4a.invade',
     ]) {
       expect(COMMAND_TYPES).toContain(type);
     }
     for (const type of COMMAND_TYPES) {
       expect(type).toMatch(/^(p1|p2|p3|p4a|run|editor)\.[a-z][A-Za-z]*$/);
     }
+  });
+});
+
+describe('departure 3→4a (R3, R4)', () => {
+  const inP3 = (p3 = p3Content) => {
+    const run: Run = newRun(11);
+    toP2(run);
+    toP3(run, undefined, p3);
+    return run;
+  };
+  const depart34 = (valuesChoice?: 'military' | 'economy') => ({
+    type: 'run.depart',
+    choices: {
+      ascensionPath: { biology: 0, ingenuity: 0 },
+      ...(valuesChoice ? { valuesChoice } : {}),
+    },
+  });
+  /** Two age-ups to the city with a 4:4 values tie. */
+  const tiedInCity = () => {
+    const run = inP3(p3ContentCity);
+    conquer(run);
+    expect(dispatch(run, { type: 'p3.ageUp', values: { military: 2, economy: 1 } }).ok).toBe(true);
+    expect(dispatch(run, { type: 'p3.ageUp', values: { military: 1, economy: 2 } }).ok).toBe(true);
+    prepareNext(run);
+    return run;
+  };
+
+  it('is refused before the rival is taken over and before the last age', () => {
+    const run = inP3();
+    prepareNext(run);
+    rejected(run, depart34(), 'p3.departure.takeover');
+    conquer(run);
+    expect(snapshot(run).departure).toEqual({
+      ready: false,
+      reason: 'p3.departure.age',
+      params: { age: 'village' },
+    });
+    rejected(run, depart34(), 'p3.departure.age');
+  });
+
+  it('locks the values at their focus without a question and enters phase 4a', () => {
+    const run = inP3();
+    conquer(run);
+    dispatch(run, { type: 'p3.ageUp', values: { military: 0, economy: 3 } });
+    expect(snapshot(run).departure).toEqual({
+      ready: true,
+      basePoints: { ascensionPath: 0, values: 0 },
+      valuesTie: false,
+    });
+    prepareNext(run);
+    rejected(run, depart34('military'), 'run.departure.valuesChoice');
+    expect(dispatch(run, depart34())).toEqual({ ok: true });
+    const { species } = run.state;
+    expect(species.axes.values).toEqual({ value: 'economy', locked: true });
+    expect(species.axes.communication).toEqual({ value: 'acoustic', locked: true });
+    expect(species.axes.bodyPlan).toEqual({ value: 'segmented', locked: true });
+    expect(species.verbSet).toBe('base');
+    expect(run.state.phase.id).toBe('p4a');
+    expect(run.phase.id).toBe('p4a');
+    expect(run.next).toBeNull();
+  });
+
+  it('asks for the values on a tie and locks the choice', () => {
+    const run = tiedInCity();
+    const status = snapshot(run).departure;
+    expect(status.ready && status.valuesTie).toBe(true);
+    rejected(run, depart34(), 'run.departure.valuesChoice');
+    rejected(
+      run,
+      { type: 'run.depart', choices: { ascensionPath: { biology: 1, ingenuity: 0 } } },
+      'run.departure.points',
+    );
+    expect(dispatch(run, depart34('economy'))).toEqual({ ok: true });
+    expect(run.state.species.axes.values).toEqual({ value: 'economy', locked: true });
+    expect(run.state.species.pointPools.values.military.basePoints).toBe(4);
+    expect(run.state.species.pointPools.values.economy.basePoints).toBe(4);
+  });
+
+  it('refuses a values choice at the other departures', () => {
+    const run: Run = newRun();
+    readyP1(run);
+    prepareNext(run);
+    rejected(
+      run,
+      {
+        type: 'run.depart',
+        choices: { ascensionPath: { biology: 2, ingenuity: 0 }, valuesChoice: 'military' },
+      },
+      'run.departure.valuesChoice',
+    );
+  });
+
+  it('prepareDeparture accepts phase 4a only after phase 3', () => {
+    const run: Run = newRun();
+    expect(() => prepareDeparture(run, p4aModule, p4aContent)).toThrow();
+    toP2(run);
+    toP3(run);
+    prepareDeparture(run, p4aModule, p4aContent);
+    expect(run.next?.id).toBe('p4a');
   });
 });

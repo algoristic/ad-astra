@@ -35,6 +35,6 @@ describe('pure reads of a phase', () => {
     const species = deepFreeze(structuredClone(run.state.species));
     if (run.phase.id !== 'p3') throw new Error('not in phase 3');
     expect(p3Module.departure(state as never, species, run.phase.rules).ready).toBe(false);
-    expect(p3Module.ai(state as never, run.phase.rules)).toHaveLength(1);
+    expect(p3Module.ai(state as never, run.phase.rules, species)).toHaveLength(1);
   });
 });

@@ -7,7 +7,8 @@
     ".": "./src/index.ts",
     "./p1": "./src/p1/index.ts",
     "./p2": "./src/p2/index.ts",
-    "./p3": "./src/p3/index.ts"
+    "./p3": "./src/p3/index.ts",
+    "./p4a": "./src/p4a/index.ts"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json"

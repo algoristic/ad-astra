@@ -11,23 +11,32 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import type { CommandResult, Communication, DepartureChoices, Species } from '@ad-astra/core';
+import type {
+  CommandResult,
+  Communication,
+  DepartureChoices,
+  P4aCombat,
+  Species,
+} from '@ad-astra/core';
 import { COMMON_TEXTS, formatText } from '../texts/de/common';
 import { DEPARTURE_TEXTS } from '../texts/de/departure';
 import { P1_TEXTS } from '../texts/de/p1';
 import { P2_TEXTS } from '../texts/de/p2';
 import { P3_TEXTS } from '../texts/de/p3';
+import { P4A_TEXTS } from '../texts/de/p4a';
 import type { Action, PressAction } from '../input/actions';
 import { KeyBindingsService } from '../input/key-bindings-service';
 import { MeasurementLogService } from '../measurement/measurement-log';
 import { AgeUpDialog } from './age-up-dialog';
 import { DefeatView } from './defeat-view';
+import type { DefeatTexts } from './defeat-view';
 import { DepartureDialog } from './departure-dialog';
 import { EditorStub } from './editor-stub';
 import { FpsOverlay } from './fps-overlay';
 import { KeyBindingsView, keyLabel } from './key-bindings-view';
 import type { LoopStats, Speed } from './loop/game-loop';
 import { PauseMenu } from './pause-menu';
+import { RawChronicleView } from './raw-chronicle-view';
 import type { PhaseHud } from './phases/phase-bundle';
 import type { DepartureInfo, RunSession } from './session/run-session';
 
@@ -44,16 +53,45 @@ const REASON_TEXTS: readonly Readonly<Record<string, string>>[] = [
   P1_TEXTS.reasons,
   P2_TEXTS.reasons,
   P3_TEXTS.reasons,
+  P4A_TEXTS.reasons,
   DEPARTURE_TEXTS.reasons,
   COMMON_TEXTS.reasons,
 ];
+
+/** Parameters the core returns as ids and the UI shows in German, e.g. `{ age: 'city' }`. */
+const PARAM_TEXTS: Readonly<Record<string, Readonly<Record<string, string>>>> = {
+  age: P3_TEXTS.ages,
+};
 
 export function reasonText(result: CommandResult): string {
   if (result.ok) return '';
   const template =
     REASON_TEXTS.map((texts) => texts[result.reason]).find((text) => text !== undefined) ??
     COMMON_TEXTS.unknownReason;
-  return formatText(template, result.params);
+  const params = Object.fromEntries(
+    Object.entries(result.params ?? {}).map(([key, value]) => [
+      key,
+      PARAM_TEXTS[key]?.[String(value)] ?? value,
+    ]),
+  );
+  return formatText(template, params);
+}
+
+/** The outcome of an auto-combat from the player's side. */
+function combatText(combat: P4aCombat): string {
+  const own = combat.attacker === 'player';
+  const won = combat.winner === 'player';
+  const template = own
+    ? won
+      ? P4A_TEXTS.combat.won
+      : P4A_TEXTS.combat.lost
+    : won
+      ? P4A_TEXTS.combat.defended
+      : P4A_TEXTS.combat.fallen;
+  return formatText(template, {
+    attackerShips: combat.attackerShips,
+    defenderShips: combat.defenderShips,
+  });
 }
 
 /** Hosts the canvas; the run session runs outside change detection (AD-5). */
@@ -68,6 +106,7 @@ export function reasonText(result: CommandResult): string {
     DepartureDialog,
     AgeUpDialog,
     DefeatView,
+    RawChronicleView,
   ],
   template: `
     <div class="stage" #stage>
@@ -172,6 +211,43 @@ export function reasonText(result: CommandResult): string {
               }
             </div>
           }
+          @case ('p4a') {
+            <div class="hud" data-testid="p4a-hud">
+              <div class="phase">{{ p4aTexts.phase }}</div>
+              <div>{{ materialText(h.material) }}</div>
+              <div>{{ shipsText(h.playerShips, h.maxShips, h.antagonistShips) }}</div>
+              @if (h.queue > 0) {
+                <div>{{ queueText(h.queue, h.buildProgress) }}</div>
+              }
+              @if (h.lastCombat; as combat) {
+                <div data-testid="last-combat">{{ combatText(combat) }}</div>
+              }
+              <div class="muted">{{ speedText() }}</div>
+              <div class="muted">{{ p4aTexts.controls }}</div>
+              <div class="row">
+                <button
+                  type="button"
+                  class="action"
+                  data-testid="build-ship"
+                  [disabled]="!h.canBuild"
+                  (mousedown)="$event.preventDefault()"
+                  (click)="pressPhase('buildShip')"
+                >
+                  {{ buildShipText(h.shipCost) }}
+                </button>
+                <button
+                  type="button"
+                  class="action"
+                  data-testid="invade"
+                  [disabled]="!h.canInvade"
+                  (mousedown)="$event.preventDefault()"
+                  (click)="pressPhase('invade')"
+                >
+                  {{ keyText(p4aTexts.invade, 'invade') }}
+                </button>
+              </div>
+            </div>
+          }
         }
         @if (h.departureReady) {
           <div class="hint" role="status" data-testid="departure-hint">
@@ -220,9 +296,14 @@ export function reasonText(result: CommandResult): string {
           />
         </div>
       }
-      @if (defeated()) {
+      @if (defeated(); as texts) {
         <div class="overlay-center">
-          <app-defeat-view (mainMenu)="exit.emit()" />
+          <app-defeat-view [texts]="texts" (mainMenu)="exit.emit()" />
+        </div>
+      }
+      @if (chronicle(); as species) {
+        <div class="overlay-center">
+          <app-raw-chronicle-view [species]="species" (mainMenu)="exit.emit()" />
         </div>
       }
       @if (menuOpen()) {
@@ -347,6 +428,7 @@ export class GameView {
   protected readonly p1Texts = P1_TEXTS;
   protected readonly p2Texts = P2_TEXTS;
   protected readonly p3Texts = P3_TEXTS;
+  protected readonly p4aTexts = P4A_TEXTS;
   protected readonly departureTexts = DEPARTURE_TEXTS;
   protected readonly communications = COMMUNICATIONS;
   protected readonly showOverlay =
@@ -365,7 +447,10 @@ export class GameView {
   protected readonly ageUp = signal<{ points: number; age: string } | null>(null);
   protected readonly dialogMessage = signal('');
   protected readonly staging = signal(false);
-  protected readonly defeated = signal(false);
+  /** The defeat with its texts (phase 3 or 4a), `null` while the run goes on. */
+  protected readonly defeated = signal<DefeatTexts | null>(null);
+  /** The species after the MVP win, for the raw chronicle (R12). */
+  protected readonly chronicle = signal<Species | null>(null);
   protected readonly speed = signal<Speed>(1);
 
   protected session: RunSession | null = null;
@@ -420,12 +505,23 @@ export class GameView {
 
   private onHud(hud: PhaseHud): void {
     this.hud.set(hud);
-    if (hud.phase === 'p3' && hud.lost && !this.defeated()) {
-      this.departure.set(null);
-      this.ageUp.set(null);
-      this.defeated.set(true);
+    if (this.defeated() || this.chronicle()) return;
+    if ((hud.phase === 'p3' || hud.phase === 'p4a') && hud.lost) {
+      this.closeDialogs();
+      this.defeated.set(hud.phase === 'p3' ? P3_TEXTS.defeat : P4A_TEXTS.defeat);
+      this.syncPause();
+    } else if (hud.phase === 'p4a' && hud.won && this.session) {
+      this.closeDialogs();
+      this.chronicle.set(this.session.species());
       this.syncPause();
     }
+  }
+
+  private closeDialogs(): void {
+    this.departure.set(null);
+    this.ageUp.set(null);
+    this.menuOpen.set(false);
+    this.keyBindingsOpen.set(false);
   }
 
   /** A dialog, the editor, the defeat or the menu is open; the run pauses meanwhile. */
@@ -435,7 +531,8 @@ export class GameView {
       this.editorOpen() ||
       this.departure() !== null ||
       this.ageUp() !== null ||
-      this.defeated()
+      this.defeated() !== null ||
+      this.chronicle() !== null
     );
   }
 
@@ -446,7 +543,7 @@ export class GameView {
         if (this.editorOpen()) this.closeEditor();
         else if (this.departure()) this.closeDeparture();
         else if (this.ageUp()) this.closeAgeUp();
-        else if (!this.defeated()) this.setMenu(!this.menuOpen());
+        else if (!this.defeated() && !this.chronicle()) this.setMenu(!this.menuOpen());
         return;
       case 'pause':
         if (this.overlayOpen()) return;
@@ -458,6 +555,10 @@ export class GameView {
         return;
       case 'depart':
         this.openDeparture();
+        return;
+      case 'buildShip':
+      case 'invade':
+        this.pressPhase(action);
         return;
       case 'speed1':
       case 'speed2':
@@ -530,6 +631,13 @@ export class GameView {
     this.syncPause();
   }
 
+  /** A press action of the active phase, from a key or a HUD button. */
+  protected pressPhase(action: PressAction): void {
+    if (!this.session || this.blocked()) return;
+    const result = this.session.press(action);
+    if (result && !result.ok) this.showMessage(reasonText(result));
+  }
+
   protected setCommunication(communication: Communication): void {
     if (!this.session || this.blocked()) return;
     const result = this.session.dispatch({ type: 'p2.setCommunication', communication });
@@ -560,7 +668,8 @@ export class GameView {
   }
 
   private setSpeed(speed: Speed): void {
-    if (this.hud()?.phase !== 'p3') return;
+    const phase = this.hud()?.phase;
+    if (phase !== 'p3' && phase !== 'p4a') return;
     this.speed.set(speed);
     this.session?.setSpeed(speed);
   }
@@ -593,6 +702,26 @@ export class GameView {
 
   protected unitsText(player: number, rival: number): string {
     return formatText(P3_TEXTS.units, { player, rival });
+  }
+
+  protected materialText(material: number): string {
+    return formatText(P4A_TEXTS.material, { material });
+  }
+
+  protected shipsText(player: number, max: number, antagonist: number): string {
+    return formatText(P4A_TEXTS.ships, { player, max, antagonist });
+  }
+
+  protected queueText(queue: number, progress: number): string {
+    return formatText(P4A_TEXTS.queue, { queue, progress });
+  }
+
+  protected buildShipText(cost: number): string {
+    return formatText(this.keyText(P4A_TEXTS.buildShip, 'buildShip'), { cost });
+  }
+
+  protected combatText(combat: P4aCombat): string {
+    return combatText(combat);
   }
 
   protected speedText(): string {
