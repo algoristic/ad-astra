@@ -66,14 +66,14 @@ Der Entwickler spielt im Browser einen grauen Durchlauf von der Zelle bis zur Na
 
 ## Messwerte
 
-Gemessen auf dem Referenzgerät im Produktions-Build über den Pages-Link (OKR-3 bis OKR-5).
+Gemessen auf dem Referenzgerät im Produktions-Build über den Pages-Link (OKR-3 bis OKR-5). Build und Bedingungen stehen je Zeile. Lokale Werte (localhost, Retro F3) stehen nur zum Vergleich da und belegen nichts.
 
-| Messpunkt | Ziel | Wert | Bedingungen | Story |
+| Messpunkt | Ziel | Wert (Pages) | Bedingungen | Story |
 |---|---|---|---|---|
-| Ladezeit bis Hauptmenü (`loadToMenuMs`) | ≤ 10 s (OKR-3) | 194 ms (Median aus 5; Spanne 171–255 ms; erster Lauf nach Deploy 529 ms) | kalter Cache, frisches Browser-Profil, 50 Mbit/s Download, 10 Mbit/s Upload, 20 ms Latenz | 1.1 |
-| Phasenwechsel (`departToControlMs`) | ≤ 5 s (OKR-4) | 3036 ms (Median aus 7; Spanne 3033–3053 ms; 1→2 Median 3037 ms aus 4, 2→3 Median 3036 ms aus 3), davon 3000 ms Kamera-Rückzug | 4 Durchläufe am 2026-12-06, Aufbruch jeweils nach dem Hinweis (Phasen-Chunk vorgeladen) | 1.2 |
-| Durchlauf Zelle bis Sieg (Summe `playTimeMs` + `departToControlMs`) | ≤ 10 min | 7:46 min (Seed 1896238172: p1 29 s, p2 26 s, p3 38 s, p4a 365 s, 3 Phasenwechsel 9 s); zweiter Durchlauf bis 4a 3:14 min (Seed 2846600266, p4a 106 s) | 2 Durchläufe am 2026-12-06; das Protokoll erfasst nicht, ob der Lauf gewonnen oder verloren wurde, der längere Wert gilt; 3→4a `departToControlMs` 3033 und 3027 ms | 1.3 |
-| Fortsetzen (`resumeToControlMs`) | ≤ 2 s (OKR-5) | 67 ms (Median aus 4; Spanne 46–76 ms) | 2 Durchläufe am 2026-12-06 (Seeds 2621066309 und 1892579583), jeweils Speichern & Beenden, Neuladen, Fortsetzen | 1.4 |
+| Ladezeit bis Hauptmenü (`loadToMenuMs`) | ≤ 10 s (OKR-3) | 194 ms (Median aus 5; Spanne 171–255 ms; erster Lauf nach Deploy 529 ms) | Pages, Stand 1.1; kalter Cache, frisches Browser-Profil, 50 Mbit/s Download, 10 Mbit/s Upload, 20 ms Latenz. Zusätzlich 513 ms am 2026-12-06 um 05:32:06Z auf Pages, Build `5dc03f5`, ungedrosselt, Cache-Zustand nicht protokolliert | 1.1 |
+| Phasenwechsel (`departToControlMs`) | ≤ 5 s (OKR-4) | 3045 ms (Median aus 3; Spanne 3040–3045 ms; 1→2 3045, 2→3 3040, 3→4a 3045 ms), davon 3000 ms Kamera-Rückzug | Pages, Build `5dc03f5` (CI-Lauf 47613244425, Deploy 05:32:00Z); 1 Durchlauf am 2026-12-06 (Seed 2446917440), ungedrosselt. Lokal zum Vergleich: 3036 ms (Median aus 7) | 1.2 |
+| Durchlauf Zelle bis Sieg (Summe `playTimeMs` + `departToControlMs`) | ≤ 10 min | 4:48 min (Seed 2446917440: p1 58 s, p2 14 s, p3 39 s, p4a 167 s, 3 Phasenwechsel 9 s); Sieg vom Nutzer bestätigt | Pages, Build `5dc03f5`; Start 05:32:17Z am 2026-12-06, ungedrosselt. Lokal zum Vergleich: 7:46 min (Seed 1896238172, Sieg) | 1.3 |
+| Fortsetzen (`resumeToControlMs`) | ≤ 2 s (OKR-5) | 222 ms (1 Messung, 2026-12-06 um 05:35:02Z) | Pages, Build `5dc03f5`; Speichern & Beenden, Neuladen, Fortsetzen im Durchlauf mit Seed 2446917440. Lokal zum Vergleich: 67 ms (Median aus 4) | 1.4 |
 
 ## Notes
 
@@ -85,3 +85,4 @@ Gemessen auf dem Referenzgerät im Produktions-Build über den Pages-Link (OKR-3
 - Decision: 2026-12-05 — E1 liefert das Verb-Set des Antagonisten als Platzhalter per Seed im Weltmodell (R8, Story 3), weil E5 es laut seinem `after` von E1 erwartet (Spine AD-9).
 - Decision: 2026-12-05 — Alle vier Stories werden jetzt als Refined Stories ausgearbeitet; nur Story 1 bekommt `plan_checkpoint` (Angular-Probe, Vertragsfelder, Werkzeuge).
 - Decision: 2026-12-05 — Das Referenzgerät ist festgelegt (Modell, Grafik, Browser, Version). Weil das Repository öffentlich ist, stehen die Gerätedaten nur beim Entwickler lokal in `_bmad-output/initiative-ad-astra-mvp/reference-device.local.md`, das per `.git/info/exclude` nie committet wird.
+- Decision: 2026-12-06 — Die Messwerte-Tabelle zeigt jetzt die Pages-Reihe nach dem Deploy von `5dc03f5` (Retro A2, F3). Origin ist Pages (Angabe des Nutzers). Dass der Build `5dc03f5` ist, zeigt der Zeitpunkt: Das Deploy endete um 05:32:00Z, die Ladung war um 05:32:06Z, und seitdem hat sich am Spielcode nichts geändert. Die früheren Werte von 1.2–1.4 liefen lokal und stehen nur noch zum Vergleich da.
