@@ -3,7 +3,7 @@ title: 'Story 1.4 – Speichern & Beenden und Neustart ab Phasenbeginn'
 type: feature
 ticket: '4'
 created: '2026-12-06'
-status: built
+status: done
 baseline_revision: '9aa923743910b3d7eff14af5fb9c51fef7cec37c'
 route: full
 route_source: auto
