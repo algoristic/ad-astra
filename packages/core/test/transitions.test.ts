@@ -233,15 +233,17 @@ describe('a run from phase 1 to the conquest', () => {
     let broken: number | null = null;
     const run = journey(11, (r) => {
       steps += 1;
-      // Object.is semantics as in toStrictEqual (−0 ≠ 0), but fast enough for every step.
-      const back: unknown = JSON.parse(JSON.stringify(r.state));
-      if (broken === null && !isDeepStrictEqual(r.state, back)) broken = r.state.tick;
+      // Object.is semantics as in toStrictEqual (−0 ≠ 0). The append-only command log grows with
+      // every step, so it is checked once at the end; per step the rest of the state.
+      const state = { ...r.state, commandLog: [] };
+      const back: unknown = JSON.parse(JSON.stringify(state));
+      if (broken === null && !isDeepStrictEqual(state, back)) broken = r.state.tick;
     });
     expect(broken).toBeNull();
     expect(run.state).toStrictEqual(JSON.parse(JSON.stringify(run.state)) as unknown);
     expect(runStateSchema.parse(run.state)).toStrictEqual(run.state);
     expect(steps).toBeGreaterThan(9000);
-  });
+  }, 30_000);
 
   it('replays the player commands with the seed to the same end state (AD-3)', () => {
     const original = journey(11);
