@@ -1,0 +1,37 @@
+{
+  "axes": {
+    "bodyPlan": {
+      "segmented": {
+        "unlocks": ["options.bodyPlan.segmented.armour", "options.bodyPlan.segmented.legs"]
+      },
+      "vertebrate": {
+        "unlocks": ["options.bodyPlan.vertebrate.skeleton", "options.bodyPlan.vertebrate.size"]
+      }
+    },
+    "communication": {
+      "acoustic": {
+        "unlocks": ["options.communication.acoustic.calls", "options.communication.acoustic.range"]
+      },
+      "telepathic": {
+        "unlocks": [
+          "options.communication.telepathic.sharedVision",
+          "options.communication.telepathic.silent"
+        ]
+      }
+    },
+    "values": {
+      "military": { "unlocks": ["options.values.military.warriors"] },
+      "economy": { "unlocks": ["options.values.economy.trade"] }
+    }
+  },
+  "ascensionPath": {
+    "biology": { "unlocks": ["options.ascensionPath.biology.bioforms"] },
+    "ingenuity": { "unlocks": ["options.ascensionPath.ingenuity.tools"] }
+  },
+  "phases": {
+    "p2": { "unlocks": ["options.phase.p2.land", "options.phase.p2.group"] },
+    "p3": {
+      "unlocks": ["options.phase.p3.settlement", "options.phase.p3.units", "options.phase.p3.ageUp"]
+    }
+  }
+}

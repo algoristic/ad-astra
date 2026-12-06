@@ -38,6 +38,10 @@ export interface P1Rules {
   readonly thrustEnergyPerTick: number;
   readonly offspringThreshold: number;
   readonly offspringEnergy: number;
+  readonly departure: {
+    readonly minComplexity: number;
+    readonly basePoints: { readonly ascensionPath: number };
+  };
 }
 
 const perTick = (range: Range): Range => ({
@@ -69,5 +73,9 @@ export function createP1Rules(content: Readonly<P1Content>): P1Rules {
     thrustEnergyPerTick: content.energy.thrustPerSecond * dt,
     offspringThreshold: content.offspring.energyThreshold,
     offspringEnergy: content.offspring.offspringEnergy,
+    departure: {
+      minComplexity: content.departure.minComplexity,
+      basePoints: { ...content.departure.basePoints },
+    },
   };
 }

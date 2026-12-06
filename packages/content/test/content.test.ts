@@ -4,7 +4,10 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import {
   kebabIdSchema,
+  optionsContentSchema,
   p1ContentSchema,
+  p2ContentSchema,
+  p3ContentSchema,
   partsContentSchema,
   runWorldContentSchema,
 } from '@ad-astra/core';
@@ -14,8 +17,11 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 /** Every content file and the schema it must satisfy. */
 const schemas: Record<string, { safeParse(data: unknown): { error?: unknown } }> = {
   'run-world.json': runWorldContentSchema,
+  'options.json': optionsContentSchema,
   'p1/p1-start-values.json': p1ContentSchema,
   'p1/parts.json': partsContentSchema,
+  'p2/p2-start-values.json': p2ContentSchema,
+  'p3/p3-start-values.json': p3ContentSchema,
 };
 
 function jsonFiles(dir: string): string[] {
@@ -64,5 +70,28 @@ describe('content', () => {
     const p1 = read('p1/p1-start-values.json') as { movement: Record<string, unknown> };
     delete p1.movement['drag'];
     expect(p1ContentSchema.safeParse(p1).success).toBe(false);
+  });
+
+  it('the start body needs one editor level to meet the grey departure condition of phase 1', () => {
+    const p1 = p1ContentSchema.parse(read('p1/p1-start-values.json'));
+    const complexity = p1.startBody.reduce((sum, part) => sum + part.level, 0);
+    expect(p1.departure.minComplexity).toBe(complexity + 1);
+  });
+
+  it('phase 3 has a rival in the run world and more than one age', () => {
+    const runWorld = runWorldContentSchema.parse(read('run-world.json'));
+    const p3 = p3ContentSchema.parse(read('p3/p3-start-values.json'));
+    expect(runWorld.rivalCount).toBeGreaterThanOrEqual(1);
+    expect(p3.ageUp.ages.length).toBeGreaterThan(1);
+  });
+
+  it('options list unlocks for phases 2 and 3 as text keys', () => {
+    const options = optionsContentSchema.parse(read('options.json'));
+    expect(options.phases.p2?.unlocks.length).toBeGreaterThan(0);
+    expect(options.phases.p3?.unlocks.length).toBeGreaterThan(0);
+    expect(
+      optionsContentSchema.safeParse({ ...options, phases: { p2: { unlocks: ['Land!'] } } })
+        .success,
+    ).toBe(false);
   });
 });

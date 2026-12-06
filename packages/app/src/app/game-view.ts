@@ -11,85 +11,180 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import type { CommandResult, Species } from '@ad-astra/core';
+import type { CommandResult, Communication, DepartureChoices, Species } from '@ad-astra/core';
 import { COMMON_TEXTS, formatText } from '../texts/de/common';
+import { DEPARTURE_TEXTS } from '../texts/de/departure';
 import { P1_TEXTS } from '../texts/de/p1';
+import { P2_TEXTS } from '../texts/de/p2';
+import { P3_TEXTS } from '../texts/de/p3';
+import type { Action, PressAction } from '../input/actions';
+import { KeyBindingsService } from '../input/key-bindings-service';
+import { MeasurementLogService } from '../measurement/measurement-log';
+import { AgeUpDialog } from './age-up-dialog';
+import { DefeatView } from './defeat-view';
+import { DepartureDialog } from './departure-dialog';
 import { EditorStub } from './editor-stub';
 import { FpsOverlay } from './fps-overlay';
-import type { PressAction } from '../input/actions';
-import { KeyBindingsService } from '../input/key-bindings-service';
 import { KeyBindingsView, keyLabel } from './key-bindings-view';
-import type { LoopStats } from './loop/game-loop';
-import { MeasurementLogService } from '../measurement/measurement-log';
+import type { LoopStats, Speed } from './loop/game-loop';
 import { PauseMenu } from './pause-menu';
-import type { P1Hud, P1Session } from './phases/p1/p1-session';
+import type { PhaseHud } from './phases/phase-bundle';
+import type { DepartureInfo, RunSession } from './session/run-session';
 
 const MESSAGE_MS = 2500;
+const SPEED_ACTIONS: Partial<Record<PressAction, Speed>> = { speed1: 1, speed2: 2, speed3: 3 };
+const COMMUNICATIONS: readonly Communication[] = ['acoustic', 'telepathic'];
 
-function sameHud(a: P1Hud | null, b: P1Hud | null): boolean {
-  return (
-    a === b ||
-    (a !== null &&
-      b !== null &&
-      a.energy === b.energy &&
-      a.energyMax === b.energyMax &&
-      a.generation === b.generation &&
-      a.canSpawnOffspring === b.canSpawnOffspring)
-  );
+/** HUD values change only when a value changes (AD-5). */
+function sameHud(a: PhaseHud | null, b: PhaseHud | null): boolean {
+  return a === b || (a !== null && b !== null && JSON.stringify(a) === JSON.stringify(b));
 }
+
+const REASON_TEXTS: readonly Readonly<Record<string, string>>[] = [
+  P1_TEXTS.reasons,
+  P2_TEXTS.reasons,
+  P3_TEXTS.reasons,
+  DEPARTURE_TEXTS.reasons,
+  COMMON_TEXTS.reasons,
+];
 
 export function reasonText(result: CommandResult): string {
   if (result.ok) return '';
   const template =
-    P1_TEXTS.reasons[result.reason] ??
-    COMMON_TEXTS.reasons[result.reason] ??
+    REASON_TEXTS.map((texts) => texts[result.reason]).find((text) => text !== undefined) ??
     COMMON_TEXTS.unknownReason;
   return formatText(template, result.params);
 }
 
-/** Hosts the canvas; the phase session runs outside change detection (AD-5). */
+/** Hosts the canvas; the run session runs outside change detection (AD-5). */
 @Component({
   selector: 'app-game-view',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [EditorStub, PauseMenu, KeyBindingsView, FpsOverlay],
+  imports: [
+    EditorStub,
+    PauseMenu,
+    KeyBindingsView,
+    FpsOverlay,
+    DepartureDialog,
+    AgeUpDialog,
+    DefeatView,
+  ],
   template: `
     <div class="stage" #stage>
       <canvas #canvas data-testid="game-canvas"></canvas>
-      @if (hud(); as h) {
-        <div class="hud" data-testid="p1-hud">
-          <div class="phase">{{ p1Texts.phase }}</div>
-          <div>{{ generationText(h.generation) }}</div>
-          <div class="energy">
-            <span>{{ p1Texts.energy }}</span>
-            <div
-              class="bar"
-              role="meter"
-              [attr.aria-valuenow]="h.energy"
-              aria-valuemin="0"
-              [attr.aria-valuemax]="h.energyMax"
-            >
-              <div class="fill" [style.width.%]="(100 * h.energy) / h.energyMax"></div>
+      @if (staging()) {
+        <!-- The departure staging shows only the camera pull-back. -->
+      } @else if (hud(); as h) {
+        @switch (h.phase) {
+          @case ('p1') {
+            <div class="hud" data-testid="p1-hud">
+              <div class="phase">{{ p1Texts.phase }}</div>
+              <div>{{ generationText(h.generation) }}</div>
+              <div class="energy">
+                <span>{{ p1Texts.energy }}</span>
+                <div
+                  class="bar"
+                  role="meter"
+                  [attr.aria-valuenow]="h.energy"
+                  aria-valuemin="0"
+                  [attr.aria-valuemax]="h.energyMax"
+                >
+                  <div class="fill" [style.width.%]="(100 * h.energy) / h.energyMax"></div>
+                </div>
+                <span>{{ h.energy }}</span>
+              </div>
+              <button
+                type="button"
+                class="action"
+                data-testid="spawn-offspring"
+                [disabled]="!h.canSpawnOffspring"
+                (mousedown)="$event.preventDefault()"
+                (click)="spawnOffspring()"
+              >
+                {{ offspringText() }}
+              </button>
+              <button
+                type="button"
+                class="action"
+                data-testid="depart"
+                (mousedown)="$event.preventDefault()"
+                (click)="openDeparture()"
+              >
+                {{ keyText(departureTexts.button, 'depart') }}
+              </button>
             </div>
-            <span>{{ h.energy }}</span>
+          }
+          @case ('p2') {
+            <div class="hud" data-testid="p2-hud">
+              <div class="phase">{{ p2Texts.phase }}</div>
+              <div>{{ groupText(h.groupSize, h.minGroupSize) }}</div>
+              @if (h.groupSize < h.minGroupSize) {
+                <div class="muted">{{ p2Texts.groupHint }}</div>
+              }
+              <div class="muted">{{ p2Texts.communication }}</div>
+              <div class="row">
+                @for (organ of communications; track organ) {
+                  <button
+                    type="button"
+                    class="action"
+                    [attr.aria-pressed]="h.communication === organ"
+                    [attr.data-testid]="'communication-' + organ"
+                    (mousedown)="$event.preventDefault()"
+                    (click)="setCommunication(organ)"
+                  >
+                    {{ p2Texts.communications[organ] }}
+                  </button>
+                }
+              </div>
+              <button
+                type="button"
+                class="action"
+                data-testid="depart"
+                (mousedown)="$event.preventDefault()"
+                (click)="openDeparture()"
+              >
+                {{ keyText(departureTexts.button, 'depart') }}
+              </button>
+            </div>
+          }
+          @case ('p3') {
+            <div class="hud" data-testid="p3-hud">
+              <div class="phase">{{ p3Texts.phase }}</div>
+              <div>{{ ageText(h.age) }}</div>
+              <div>{{ gatherersText(h.gatherers) }}</div>
+              <div>{{ unitsText(h.playerUnits, h.rivalUnits) }}</div>
+              @if (h.rivalTakenOver) {
+                <div data-testid="rival-taken-over">{{ p3Texts.rivalTakenOver }}</div>
+              }
+              <div class="muted">{{ speedText() }}</div>
+              <div class="muted">{{ p3Texts.controls }}</div>
+              @if (h.nextAge; as nextAge) {
+                <button
+                  type="button"
+                  class="action"
+                  data-testid="age-up"
+                  [disabled]="h.lost"
+                  (mousedown)="$event.preventDefault()"
+                  (click)="openAgeUp()"
+                >
+                  {{ ageUpText(nextAge) }}
+                </button>
+              }
+            </div>
+          }
+        }
+        @if (h.departureReady) {
+          <div class="hint" role="status" data-testid="departure-hint">
+            {{ keyText(departureTexts.hint, 'depart') }}
           </div>
-          <button
-            type="button"
-            class="offspring"
-            data-testid="spawn-offspring"
-            [disabled]="!h.canSpawnOffspring"
-            (mousedown)="$event.preventDefault()"
-            (click)="spawnOffspring()"
-          >
-            {{ offspringText() }}
-          </button>
-        </div>
+        }
       } @else {
         <div class="overlay-center">{{ texts.loading }}</div>
       }
       @if (message()) {
         <div class="message" role="status">{{ message() }}</div>
       }
-      @if (paused() && !menuOpen() && !editorOpen()) {
+      @if (paused() && !overlayOpen()) {
         <div class="paused">{{ pausedText() }}</div>
       }
       @if (editorOpen() && editorSpecies(); as species) {
@@ -102,6 +197,32 @@ export function reasonText(result: CommandResult): string {
             (addPart)="editorCommand(session?.addPart($event))"
             (done)="closeEditor()"
           />
+        </div>
+      }
+      @if (departure(); as info) {
+        <div class="overlay-center">
+          <app-departure-dialog
+            [info]="info"
+            [message]="dialogMessage()"
+            (confirm)="confirmDeparture($event)"
+            (cancel)="closeDeparture()"
+          />
+        </div>
+      }
+      @if (ageUp(); as up) {
+        <div class="overlay-center">
+          <app-age-up-dialog
+            [points]="up.points"
+            [age]="up.age"
+            [message]="dialogMessage()"
+            (confirm)="confirmAgeUp($event)"
+            (cancel)="closeAgeUp()"
+          />
+        </div>
+      }
+      @if (defeated()) {
+        <div class="overlay-center">
+          <app-defeat-view (mainMenu)="exit.emit()" />
         </div>
       }
       @if (menuOpen()) {
@@ -146,10 +267,16 @@ export function reasonText(result: CommandResult): string {
       padding: 0.6rem 0.8rem;
       border-radius: 4px;
       pointer-events: none;
+      max-width: 20rem;
     }
-    .phase {
+    .phase,
+    .muted {
       color: var(--muted);
       font-size: 0.85em;
+    }
+    .row {
+      display: flex;
+      gap: 0.4rem;
     }
     .energy {
       display: flex;
@@ -167,15 +294,26 @@ export function reasonText(result: CommandResult): string {
       height: 100%;
       background: var(--accent);
     }
-    .offspring {
+    .action {
       pointer-events: auto;
       align-self: flex-start;
       margin-top: 0.2rem;
     }
-    .offspring:disabled {
+    .action:disabled {
       opacity: 0.5;
       cursor: default;
       border-color: var(--panel-edge);
+    }
+    .hint {
+      position: absolute;
+      top: 0.75rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgb(0 0 0 / 65%);
+      border: 1px solid var(--accent);
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      pointer-events: none;
     }
     .message {
       position: absolute;
@@ -207,10 +345,14 @@ export class GameView {
 
   protected readonly texts = COMMON_TEXTS;
   protected readonly p1Texts = P1_TEXTS;
+  protected readonly p2Texts = P2_TEXTS;
+  protected readonly p3Texts = P3_TEXTS;
+  protected readonly departureTexts = DEPARTURE_TEXTS;
+  protected readonly communications = COMMUNICATIONS;
   protected readonly showOverlay =
     isDevMode() || new URLSearchParams(location.search).get('overlay') === '1';
 
-  protected readonly hud = signal<P1Hud | null>(null, { equal: sameHud });
+  protected readonly hud = signal<PhaseHud | null>(null, { equal: sameHud });
   protected readonly stats = signal<LoopStats | null>(null);
   protected readonly message = signal('');
   protected readonly paused = signal(false);
@@ -219,8 +361,14 @@ export class GameView {
   protected readonly editorOpen = signal(false);
   protected readonly editorSpecies = signal<Species | null>(null);
   protected readonly editorMessage = signal('');
+  protected readonly departure = signal<DepartureInfo | null>(null);
+  protected readonly ageUp = signal<{ points: number; age: string } | null>(null);
+  protected readonly dialogMessage = signal('');
+  protected readonly staging = signal(false);
+  protected readonly defeated = signal(false);
+  protected readonly speed = signal<Speed>(1);
 
-  protected session: P1Session | null = null;
+  protected session: RunSession | null = null;
   private destroyed = false;
   private resizeObserver: ResizeObserver | null = null;
   private messageTimer: ReturnType<typeof setTimeout> | null = null;
@@ -238,22 +386,25 @@ export class GameView {
   }
 
   private async startSession(): Promise<void> {
-    const { P1Session } = await import('./phases/p1/p1-session');
+    const { RunSession } = await import('./session/run-session');
     if (this.destroyed) return;
     const canvas = this.canvas().nativeElement;
     const stage = this.stage().nativeElement;
-    const session = await P1Session.create({
+    const session = await RunSession.create({
       seed: this.seed(),
       canvas,
       width: stage.clientWidth,
       height: stage.clientHeight,
       bindings: () => this.keyBindings.bindings(),
       onPress: (action) => this.onPress(action),
-      onHud: (hud) => this.hud.set(hud),
+      onHud: (hud) => this.onHud(hud),
       onStats: (stats) => {
         if (this.showOverlay) this.stats.set(stats);
       },
-      onPlayTime: (ms) => this.measurement.addPlayTime('p1', ms),
+      onPlayTime: (phase, ms) => this.measurement.addPlayTime(phase, ms),
+      onStaging: (staging) => this.staging.set(staging),
+      onPhaseChange: ({ from, to, departToControlMs }) =>
+        void this.measurement.recordPhaseChange(from, to, departToControlMs),
     });
     if (this.destroyed) {
       session.destroy();
@@ -267,26 +418,61 @@ export class GameView {
     this.syncPause();
   }
 
+  private onHud(hud: PhaseHud): void {
+    this.hud.set(hud);
+    if (hud.phase === 'p3' && hud.lost && !this.defeated()) {
+      this.departure.set(null);
+      this.ageUp.set(null);
+      this.defeated.set(true);
+      this.syncPause();
+    }
+  }
+
+  /** A dialog, the editor, the defeat or the menu is open; the run pauses meanwhile. */
+  protected overlayOpen(): boolean {
+    return (
+      this.menuOpen() ||
+      this.editorOpen() ||
+      this.departure() !== null ||
+      this.ageUp() !== null ||
+      this.defeated()
+    );
+  }
+
   private onPress(action: PressAction): void {
-    if (this.keyBindingsOpen()) return;
+    if (this.keyBindingsOpen() || this.staging()) return;
     switch (action) {
       case 'menu':
         if (this.editorOpen()) this.closeEditor();
-        else this.setMenu(!this.menuOpen());
+        else if (this.departure()) this.closeDeparture();
+        else if (this.ageUp()) this.closeAgeUp();
+        else if (!this.defeated()) this.setMenu(!this.menuOpen());
         return;
       case 'pause':
-        if (this.menuOpen() || this.editorOpen()) return;
+        if (this.overlayOpen()) return;
         this.paused.update((paused) => !paused);
         this.syncPause();
         return;
       case 'spawnOffspring':
-        this.spawnOffspring();
+        if (this.hud()?.phase === 'p1') this.spawnOffspring();
+        return;
+      case 'depart':
+        this.openDeparture();
+        return;
+      case 'speed1':
+      case 'speed2':
+      case 'speed3':
+        this.setSpeed(SPEED_ACTIONS[action] ?? 1);
         return;
     }
   }
 
+  private blocked(): boolean {
+    return !this.session || this.paused() || this.overlayOpen() || this.staging();
+  }
+
   protected spawnOffspring(): void {
-    if (!this.session || this.paused() || this.menuOpen() || this.editorOpen()) return;
+    if (!this.session || this.blocked()) return;
     const result = this.session.dispatch({ type: 'p1.spawnOffspring' });
     if (!result.ok) {
       this.showMessage(reasonText(result));
@@ -309,6 +495,76 @@ export class GameView {
     this.syncPause();
   }
 
+  /** Opens the departure dialog, or says why the departure is not possible yet (R2, R3). */
+  protected openDeparture(): void {
+    if (!this.session || this.blocked()) return;
+    const info = this.session.departureInfo();
+    if (!info.status.ready) {
+      this.showMessage(reasonText({ ok: false, ...info.status }));
+      return;
+    }
+    if (!info.prepared) {
+      this.showMessage(reasonText({ ok: false, reason: 'run.departure.notPrepared' }));
+      return;
+    }
+    this.dialogMessage.set('');
+    this.departure.set(info);
+    this.syncPause();
+  }
+
+  protected confirmDeparture(choices: DepartureChoices): void {
+    if (!this.session) return;
+    const result = this.session.depart(choices, performance.now());
+    if (!result.ok) {
+      this.dialogMessage.set(reasonText(result));
+      return;
+    }
+    this.departure.set(null);
+    this.speed.set(1);
+    this.session.setSpeed(1);
+    this.syncPause();
+  }
+
+  protected closeDeparture(): void {
+    this.departure.set(null);
+    this.syncPause();
+  }
+
+  protected setCommunication(communication: Communication): void {
+    if (!this.session || this.blocked()) return;
+    const result = this.session.dispatch({ type: 'p2.setCommunication', communication });
+    if (!result.ok) this.showMessage(reasonText(result));
+  }
+
+  protected openAgeUp(): void {
+    const hud = this.hud();
+    if (!this.session || this.blocked() || hud?.phase !== 'p3' || !hud.nextAge) return;
+    this.dialogMessage.set('');
+    this.ageUp.set({ points: hud.ageUpPoints, age: hud.nextAge });
+    this.syncPause();
+  }
+
+  protected confirmAgeUp(values: { military: number; economy: number }): void {
+    if (!this.session) return;
+    const result = this.session.dispatch({ type: 'p3.ageUp', values });
+    if (!result.ok) {
+      this.dialogMessage.set(reasonText(result));
+      return;
+    }
+    this.closeAgeUp();
+  }
+
+  protected closeAgeUp(): void {
+    this.ageUp.set(null);
+    this.syncPause();
+  }
+
+  private setSpeed(speed: Speed): void {
+    if (this.hud()?.phase !== 'p3') return;
+    this.speed.set(speed);
+    this.session?.setSpeed(speed);
+  }
+
   protected setMenu(open: boolean): void {
     this.menuOpen.set(open);
     if (!open) this.keyBindingsOpen.set(false);
@@ -319,18 +575,52 @@ export class GameView {
     return formatText(P1_TEXTS.generation, { generation });
   }
 
+  protected groupText(size: number, required: number): string {
+    return formatText(P2_TEXTS.group, { size, required });
+  }
+
+  protected ageText(age: string): string {
+    return formatText(P3_TEXTS.age, { age: P3_TEXTS.ages[age] ?? age });
+  }
+
+  protected ageUpText(age: string): string {
+    return formatText(P3_TEXTS.ageUp, { age: P3_TEXTS.ages[age] ?? age });
+  }
+
+  protected gatherersText(count: number): string {
+    return formatText(P3_TEXTS.gatherers, { count });
+  }
+
+  protected unitsText(player: number, rival: number): string {
+    return formatText(P3_TEXTS.units, { player, rival });
+  }
+
+  protected speedText(): string {
+    const keys = (['speed1', 'speed2', 'speed3'] as const)
+      .map((action) => {
+        const key = this.keyBindings.bindings()[action][0];
+        return key ? keyLabel(key) : '–';
+      })
+      .join('/');
+    return formatText(P3_TEXTS.speed, { speed: this.speed(), keys });
+  }
+
   protected offspringText(): string {
-    const key = this.keyBindings.bindings().spawnOffspring[0];
-    return formatText(P1_TEXTS.spawnOffspring, { key: key ? keyLabel(key) : '–' });
+    return this.keyText(P1_TEXTS.spawnOffspring, 'spawnOffspring');
+  }
+
+  /** A text with the first key bound to `action` as `{key}`. */
+  protected keyText(template: string, action: Action): string {
+    const key = this.keyBindings.bindings()[action][0];
+    return formatText(template, { key: key ? keyLabel(key) : '–' });
   }
 
   protected pausedText(): string {
-    const key = this.keyBindings.bindings().pause[0];
-    return formatText(COMMON_TEXTS.paused, { key: key ? keyLabel(key) : '–' });
+    return this.keyText(COMMON_TEXTS.paused, 'pause');
   }
 
   private syncPause(): void {
-    this.session?.setPaused(this.paused() || this.menuOpen() || this.editorOpen());
+    this.session?.setPaused(this.paused() || this.overlayOpen());
   }
 
   private showMessage(text: string): void {

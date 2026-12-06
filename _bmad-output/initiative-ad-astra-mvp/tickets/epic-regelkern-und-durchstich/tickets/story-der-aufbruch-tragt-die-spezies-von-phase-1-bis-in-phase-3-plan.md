@@ -3,15 +3,15 @@ title: 'Story 1.2 – Der Aufbruch trägt die Spezies von Phase 1 bis in Phase 3
 type: feature
 ticket: '2'
 created: '2026-12-05'
-status: ready-for-dev
-baseline_revision: ''
+status: built
+baseline_revision: '7a0d5c4ce861fae7c9df71eb28675b481065cf59'
 route: full
 route_source: auto
 risk: medium
-review: ''
-review_source: ''
-lenses_ran: []
-review_loop_iteration: 0
+review: quick
+review_source: pinned
+lenses_ran: [quick]
+review_loop_iteration: 1
 context:
   - '{project-root}/_bmad-output/initiative-ad-astra-mvp/arch-spine-ad-astra/arch-spine-ad-astra.md'
 ---
@@ -64,25 +64,27 @@ context:
 - `packages/app/src/measurement/measurement-log.ts` -- `addPlayTime(phase)` gibt es; neu `recordPhaseChange`.
 - `eslint.config.js` -- Phasenregeln greifen bereits für `p2`/`p3` in `core/src/phases`, `render/src`, `app/src/app/phases`; `transitions/` ist für Phasen erlaubt.
 - `packages/core/test/fixtures.ts` -- eigene Testinhalte, um p2/p3 erweitern.
+- `packages/core/src/schemas/commands.ts` -- `commandLogEntrySchema` ist `{ tick, command }`; bekommt `issuer` (siehe Design Notes „Rivalen-KI über Befehle“).
+- `packages/core/src/sim/commands.ts` -- `dispatch(run, command)` protokolliert angenommene Befehle; bekommt den Absender als dritten Parameter.
 
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] `packages/core/src/schemas/content/{p1-content,p2-content,p3-content,options}.ts` -- p1 um `departure { minComplexity, basePoints { ascensionPath } }`; p2/p3-Inhalte; Optionen mit Freischaltungen als Textschlüssel -- AD-11, Contract index
-- [ ] `packages/core/src/transitions/{p1-p2,p2-p3}.ts`, `packages/core/src/schemas/{departure,p2-state,p3-state,commands,run-state}.ts` -- Übertrag-Schemas, `departureChoices`, Zustände, Befehle `run.depart`, `p2.*`, `p3.*` -- AD-8
-- [ ] `packages/core/src/species/species.ts`, `packages/core/src/phases/phase-module.ts` -- `lockAxis`, `addBasePoints`, `setCommunication`; Schnittstelle mit `departure` und `exit`
-- [ ] `packages/core/src/phases/p1/{departure,exit,index}.ts` -- Bedingung (Komplexität ≥ Inhaltswert, Körperbauplan gewählt), `exit` schreibt Körperbau fest, Punkte gut, Übertrag `{ bonusPartLevels: 0 }` -- R2, R4
-- [ ] `packages/core/src/phases/p2/*`, `packages/core/src/p2.ts` -- Phase 2 grau: Bewegung, Anschluss im Radius, Gruppe folgt, `p2.setCommunication`, Bedingung, `exit` mit `{ gatherers }` -- R6, R4
-- [ ] `packages/core/src/phases/p3/*`, `packages/core/src/p3.ts` -- Phase 3 grau: Einheiten, Bewegen, Nahkampf, Rivale greift nach Inhaltszeit an, Eroberung und Verlust per Halten, `p3.ageUp` -- R7
-- [ ] `packages/core/src/sim/{run,commands,snapshot}.ts`, `packages/core/src/index.ts`, `packages/core/package.json` -- `prepareDeparture`, `run.depart`, Snapshot-Union, Einstiegspunkte `./p2`, `./p3` -- AD-8
-- [ ] `packages/core/test/{departure,p2,p3,transitions}.test.ts`, `fixtures.ts` -- Matrix oben; je Übergang: `enter` übernimmt den Übertrag aus `exit`; `exit` verändert die Eingaben nicht; JSON-Rundlauf in p2/p3; Befehls-Namensmuster -- AC1, AC4–AC7
-- [ ] `packages/content/{p1/p1-start-values,p2/p2-start-values,p3/p3-start-values,options}.json`, `package.json`, `test/content.test.ts` -- Werte siehe Design Notes, Schema-Prüfung
-- [ ] `packages/render/src/render-module.ts`, `p1/p1-render-module.ts`, `p2/*`, `p3/*`, `package.json` -- `pullBack`, `worldToScreen`; p2 Draufsicht grau; p3 isometrisch grau mit Auswahlrahmen -- AC2, AD-13
-- [ ] `packages/app/src/app/session/run-session.ts`, `packages/app/src/app/phases/{phase-bundle,phase-loader}.ts`, `phases/{p1,p2,p3}/*-phase.ts` -- Sitzung über Phasen; Vorladen beim ersten „bereit“; Inszenierung 3 s ohne Ticks, dann Modulwechsel -- AC2, OKR-4
-- [ ] `packages/app/src/app/{game-view,departure-dialog,age-up-dialog,defeat-view}.ts`, `packages/app/src/texts/de/{common,departure,p2,p3}.ts` -- HUD je Phase, Hinweis, Dialog mit Punkteverteilung und ausgegrauten Abzweigungen, Niederlage → Hauptmenü -- AC1, AC3, AC5–AC7
-- [ ] `packages/app/src/input/*`, `packages/app/src/app/loop/game-loop.ts`, `packages/app/test/{game-loop,key-bindings,input-prefix}.test.ts` -- Aktionen `depart` (B), `speed1/2/3` (Digit1–3), Leertaste zusätzlich Pause; Tempo; Belegung ergänzen -- AC8
-- [ ] `packages/app/src/measurement/measurement-log.ts` -- `phaseChanges[{ from, to, departToControlMs }]`, Spielzeit je Phase -- AC9
-- [ ] `e2e/smoke.spec.ts` -- unverändert grün; kein neuer E2E-Test (Aufbruch braucht Minuten Spielzeit)
+- [x] `packages/core/src/schemas/content/{p1-content,p2-content,p3-content,options}.ts` -- p1 um `departure { minComplexity, basePoints { ascensionPath } }`; p2/p3-Inhalte; Optionen mit Freischaltungen als Textschlüssel -- AD-11, Contract index
+- [x] `packages/core/src/transitions/{p1-p2,p2-p3}.ts`, `packages/core/src/schemas/{departure,p2-state,p3-state,commands,run-state}.ts` -- Übertrag-Schemas, `departureChoices`, Zustände, Befehle `run.depart`, `p2.*`, `p3.*` -- AD-8
+- [x] `packages/core/src/species/species.ts`, `packages/core/src/phases/phase-module.ts` -- `lockAxis`, `addBasePoints`, `setCommunication`; Schnittstelle mit `departure` und `exit`
+- [x] `packages/core/src/phases/p1/{departure,exit,index}.ts` -- Bedingung (Komplexität ≥ Inhaltswert, Körperbauplan gewählt), `exit` schreibt Körperbau fest, Punkte gut, Übertrag `{ bonusPartLevels: 0 }` -- R2, R4
+- [x] `packages/core/src/phases/p2/*`, `packages/core/src/p2.ts` -- Phase 2 grau: Bewegung, Anschluss im Radius, Gruppe folgt, `p2.setCommunication`, Bedingung, `exit` mit `{ gatherers }` -- R6, R4
+- [x] `packages/core/src/phases/p3/*`, `packages/core/src/p3.ts` -- Phase 3 grau: Einheiten, Bewegen, Nahkampf, Rivale greift nach Inhaltszeit an, Eroberung und Verlust per Halten, `p3.ageUp` -- R7
+- [x] `packages/core/src/sim/{run,commands,snapshot}.ts`, `packages/core/src/index.ts`, `packages/core/package.json` -- `prepareDeparture`, `run.depart`, Snapshot-Union, Einstiegspunkte `./p2`, `./p3` -- AD-8
+- [x] `packages/core/test/{departure,p2,p3,transitions}.test.ts`, `fixtures.ts` -- Matrix oben; je Übergang: `enter` übernimmt den Übertrag aus `exit`; `exit` verändert die Eingaben nicht; JSON-Rundlauf in p2/p3; Befehls-Namensmuster -- AC1, AC4–AC7
+- [x] `packages/content/{p1/p1-start-values,p2/p2-start-values,p3/p3-start-values,options}.json`, `package.json`, `test/content.test.ts` -- Werte siehe Design Notes, Schema-Prüfung
+- [x] `packages/render/src/render-module.ts`, `p1/p1-render-module.ts`, `p2/*`, `p3/*`, `package.json` -- `pullBack`, `worldToScreen`; p2 Draufsicht grau; p3 isometrisch grau mit Auswahlrahmen -- AC2, AD-13
+- [x] `packages/app/src/app/session/run-session.ts`, `packages/app/src/app/phases/{phase-bundle,phase-loader}.ts`, `phases/{p1,p2,p3}/*-phase.ts` -- Sitzung über Phasen; Vorladen beim ersten „bereit“; Inszenierung 3 s ohne Ticks, dann Modulwechsel -- AC2, OKR-4
+- [x] `packages/app/src/app/{game-view,departure-dialog,age-up-dialog,defeat-view}.ts`, `packages/app/src/texts/de/{common,departure,p2,p3}.ts` -- HUD je Phase, Hinweis, Dialog mit Punkteverteilung und ausgegrauten Abzweigungen, Niederlage → Hauptmenü -- AC1, AC3, AC5–AC7
+- [x] `packages/app/src/input/*`, `packages/app/src/app/loop/game-loop.ts`, `packages/app/test/{game-loop,key-bindings,input-prefix}.test.ts` -- Aktionen `depart` (B), `speed1/2/3` (Digit1–3), Leertaste zusätzlich Pause; Tempo; Belegung ergänzen -- AC8
+- [x] `packages/app/src/measurement/measurement-log.ts` -- `phaseChanges[{ from, to, departToControlMs }]`, Spielzeit je Phase -- AC9
+- [x] `e2e/smoke.spec.ts` -- unverändert grün; kein neuer E2E-Test (Aufbruch braucht Minuten Spielzeit)
 
 **Acceptance Criteria:** Story-AC1–AC9 gelten unverändert. Zusätzlich:
 - Given ein Durchlauf von Phase 1 bis zur Eroberung in Phase 3, when die JSON-Rundlauf-Prüfung nach jedem Schritt läuft, then ist der Zustand JSON-gleich.
@@ -90,9 +92,77 @@ context:
 
 ## Implementation Notes
 
+- Rivalen-KI nach Change 1: `PhaseModule.ai` (rein), `tick` gibt jeden KI-Befehl über `dispatch(run, command, 'rival')` ab; Protokoll `{ tick, issuer, command }`. Der Absender `rival` darf keine `run.*`/`editor.*`-Befehle senden (`command.wrongIssuer`) und nicht aufsteigen (`p3.ageUp.notOwn`).
+- Zusätzliche Ablehnungsgründe in Phase 3: `p3.moveUnits.unknown`, `p3.moveUnits.outsideMap`.
+- Kern: `sim/active-phase.ts` bindet Modul, Regeln und Zustand der aktiven Phase; `sim/context.ts` (`phaseContext` mit `species`), `sim/departure.ts` (`run.depart`), `sim/clone.ts` (`cloneJson`).
+- `options.phases` ist `z.partialRecord` (nur Phasen mit Freischaltungen).
+- JSON-Rundlauf nach jedem Schritt im Gesamtlauf über `isDeepStrictEqual` (Object.is wie `toStrictEqual`), sonst Zeitüberschreitung.
+- Manuell im Produktions-Build (Playwright-Skript, mit vorübergehend erhöhter Startenergie und 300 Wildtieren, danach zurückgesetzt): beide Aufbrüche, Dialog, Inszenierung, Aufstieg, Tempo 3×, Eroberung, Niederlage → Hauptmenü; `phaseChanges` je ca. 3,1 s (headless, nicht das Referenzgerät).
+- Beobachtung: Mit den grauen Startwerten verliert eine untätige Verteidigung (6 Krieger gegen 4 Angreifer) in 3 von 10 Seeds, weil Krieger außerhalb der Eingreifreichweite einzeln nachrücken. Balance gehört E4.
+
 ## Plan Change Log
 
+### Change 1 – 2026-12-05 (Review-Schleife 1)
+
+- **Auslöser:**
+  - Review-Befund 2: Die Rivalen-KI rief `orderMove` direkt im Tick auf, am Befehlsweg vorbei, und nichts landete im Befehlsprotokoll. Das verstößt gegen AD-3 („KI-Gegner handeln ausschließlich über dieselben Befehle wie der Spieler“).
+  - Mitgenommen: Patch-Befund 3, die Leertaste löste fokussierte Dialog-Schaltflächen nicht aus.
+- **Geändert:**
+  - Design Notes: „Rivalen-KI über Befehle (AD-3)“ und „Tasten auf Schaltflächen“ neu.
+  - Code Map: Einträge für `commands.ts` (Schema und `dispatch`) ergänzt.
+  - Aufgaben wieder offen; Implementation Notes geleert, weil der Code verworfen wurde.
+- **Vermiedener Zustand:**
+  - KI-Logik, die Spielzustand direkt ändert oder einen eigenen Merker setzt (`attackLaunched` per KI).
+  - KI-Befehle ohne Protokolleintrag, eine Wiederholung, die KI-Befehle doppelt einspielt, und Befehle mit Fraktionsfeld, mit denen der Spieler Rivalen-Einheiten steuern könnte.
+- **Entscheidung des Menschen (bleibt gültig):** Matrixzeile „Achse gesperrt“: Über `dispatch` antworten `editor.setBodyPlan` und `p2.setCommunication` nach dem Aufbruch mit `command.wrongPhase`. Die Gründe `editor.bodyPlan.locked` / `p2.communication.locked` liefert die Speziesregel; Tests prüfen beides.
+- **KEEP (aus Durchlauf 1 bewährt, beim Neuableiten erhalten):**
+  - *Regelkern-Grundlagen:*
+    - `PhaseContext` trägt `species`: `p2.setCommunication` und `p3.ageUp` schreiben sofort ins Speziesmodell.
+    - `exit` klont Spezies und Laufwelt (`cloneJson`) und ändert seine Eingaben nicht.
+    - `run.depart` prüft in dieser Reihenfolge: Bedingung der Phase → `run.departure.notPrepared` → `run.departure.points`. Der Übertrag wird gegen sein Schema in `transitions/` geprüft.
+    - `DepartureStatus` bei `ready` liefert die Grundpunkte `{ ascensionPath, values }`. `ActivePhase`, `Snapshot` und `departureStatus` sind Unions, die über `id` zusammenhängen. `prepareDeparture` wirft bei einem Modul, das nicht folgt.
+  - *Phase 3 – Inhalt und Regeln:*
+    - Inhaltsfelder über die Design Notes hinaus:
+      - `warrior.engageRange` (3 Kacheln): Stehende Einheiten gehen auf den nächsten Gegner in Reichweite zu. Ohne das kämpfen Verteidiger nie, und die Eroberung bleibt hängen.
+      - Siedlungen: Heimat 4/4, Rivale 20/20.
+      - `spawnRadius` 1,5 und `ageUp.ages` `['tribe','village']`.
+    - Nahkampf: Schaden aller Einheiten erst sammeln, dann gleichzeitig anwenden.
+    - Phase 3 hat noch kein `exit`; `departure` antwortet `p3.departure.unavailable`.
+  - *Inhalte und Texte:* `options.json` enthält die Freischaltungen je Achse, Pfad und Folgephase als Textschlüssel; die deutschen Texte stehen in `app/src/texts/de/departure.ts`.
+  - *Darstellung:* Render-Schnittstelle mit `pullBack` (`pullBackZoom`/`easeInOut`) und `worldToScreen`. Die Inszenierung zeichnet eine `structuredClone`-Kopie der letzten Momentaufnahme 3 s lang mit dem alten Render-Modul.
+  - *App – Sitzung und Phasen:*
+    - `RunSession` mit Phasenpaketen und `phase-loader.ts`.
+    - Lazy-Chunks `p1-phase`/`p2-phase`/`p3-phase`.
+    - Vorladen beim ersten „bereit“.
+    - `departToControlMs` misst vom Klick bis zum ersten Frame mit Ticks.
+  - *App – Eingabe:*
+    - Eingabe-Controller mit `setPhase(phase, pointerHandler)`, `movement-commands.ts` und eigenem Zeiger-Handler für p3 (Rahmenauswahl, Rechtsklick).
+    - Tastenbelegung: Pause-Standard `KeyP` + `Space`, Aktionen `depart` (B) und `speed1/2/3`.
+    - `mergeStoredBindings` (eigene Tasten bleiben; neue Aktionen bekommen Standardtasten ohne bereits belegte). Im Rebind-Test Slot 2 statt Slot 1.
+  - *App – Tempo und Messung:*
+    - `speedIn(phase, speed)` in `game-loop.ts`: Tempo nur in p3/p4a, sonst 1×; mit Test.
+    - `recordPhaseChange` im Messprotokoll.
+  - *Tests:*
+    - Ganzer Lauf p1 → Eroberung mit JSON-Rundlauf nach jedem Schritt und Wiederholung.
+    - `freeze`-Tests, dass `exit`/`enter` ihre Eingaben nicht ändern.
+    - Befehls-Namensmuster.
+    - Bestehende Core-Tests nur typseitig angepasst (`viewOf`, `P1Run`).
+
 ## Review Triage Log
+
+| # | Fundstelle | Befund | Urteil | Beleg | Route |
+|---|---|---|---|---|---|
+| 1 | Story AC9 | Phasenwechsel nicht auf dem Referenzgerät gemessen | false | Kein Codefehler: Der Plan führt die Messung unter Verification als Entwicklerschritt (hitl); der Messweg (`recordPhaseChange`) ist gebaut. Bleibt als offener hitl-Schritt. | abgelehnt |
+| 2 | `core/src/phases/p3/settlements.ts` `rivalAi` | Rivalen-KI handelt am Befehlsweg vorbei | medium | AD-3: „Jede Eingabe von … KI-Gegner … ist ein Befehl“, „ausschließlich über dieselben Befehle wie der Spieler“; `rivalAi` ruft `orderMove` direkt im Tick, nichts im `commandLog`. Die Kommunikationsregeln aus E4 (prüft der Befehls-Handler) würden die KI so nie treffen. Die Korrektur braucht einen Befehl mit Absender/Fraktion und eine Stelle, die KI-Befehle zwischen Ticks abgibt – das legt der Plan nicht fest. | bad_plan |
+| 3 | `app/src/input/input-controller.ts:131` | Leertaste löst fokussierte Dialog-Schaltflächen nicht mehr aus | medium | `onKeyDown` ruft `preventDefault` für jede belegte Taste außer in `<input>`; Space ist jetzt belegt, Pause ist bei offenem Overlay gesperrt → Taste wirkungslos auf Schaltflächen (Niederlage-Ansicht hat `autofocus`). | patch |
+| 4 | `app/src/input/key-bindings.ts` `mergeStoredBindings` | Gespeicherte 1.1-Belegung bekommt Space nicht für Pause | low | Stimmt, aber das Plan-AC verlangt Standardtasten nur für neue Aktionen; nur Entwickler-Belegungen aus 1.1 betroffen; Abhilfe bräuchte einen Sonderfall. | abgelehnt |
+| 5 | `app/src/app/session/run-session.ts` `preloadNext` | Fehlgeschlagenes Laden wird alle 100 ms wiederholt | low | Stimmt, nur bei dauerhaftem Ladefehler (Konsolen-Spam, Spieler sieht „lädt noch“); Abhilfe bräuchte zusätzlichen Zustand (Backoff). | abgelehnt |
+| 6 | `core/src/sim/departure.ts` `depart` | Halb geänderter Zustand, wenn `enter` wirft | low | `enter` wirft nur bei kaputtem Inhalt (`rivalCount` 0, keine Zeitalter) – laut, nicht still; `enter` verändert über Ids/RNG ohnehin den Zustand, eine Umordnung allein macht es nicht atomar. | abgelehnt |
+| 7 | `app/src/input/input-controller.ts:132` | Escape wirkt nicht, solange eine Schaltfläche den Fokus hat | medium | `onKeyDown` übergeht jede Taste auf `<button>`; Dialog- und Menü-Schaltflächen behalten nach Klick bzw. `autofocus` den Fokus → `menu` erreicht `onPress` nicht. Ursache war die zu weite Design Note; Abhilfe: nur Leertaste/Enter übergehen. | patch |
+| 8 | `core/src/phases/p3/combat.ts` `fight` | Kampfergebnis hängt von der Listenreihenfolge ab | medium | Bewegung geschieht in derselben Schleife wie die Reichweitenprüfung; spätere Einheiten (Rivale nach Spieler) sehen bereits bewegte Positionen. | patch |
+| 9 | `core/src/phases/phase-module.ts` `ai?`, `departure` | Reinheit von KI und Aufbruch-Prüfung weder per Lint noch per Test gesichert | low | Flaches `Readonly`; Spine *Durchsetzung* verlangt Regel oder Test. Abhilfe ist ein Freeze-Test. | patch |
+| 10 | Spine-Glossar | Neue Begriffe (`issuer`, `leader`, `animal`, `outcome`, `staging` …) fehlen im Glossar | low | Plan „Always: Glossar“; der Spine wird nicht berührt. Abhilfe ändert den Spine (Agent-Kontext, als final markiert). | defer |
+| 11 | `app/src/texts/de/p3.ts` `speed` | Tempo-Tasten 1/2/3 fest im Text | low | Alle anderen Tastenhinweise laufen über die Belegung; `speed1–3` sind umbelegbar und können leer sein. | patch |
 
 ## Design Notes
 
@@ -114,6 +184,19 @@ exit?(input: { species; runWorld; state; choices: DepartureChoices; rules }): { 
 **Eingabe:** Phase 1/2 teilen Aktionen und Maussteuerung; der Controller sendet `<phase>.setThrust` usw. Phase 3: Linksklick oder Rahmen wählt eigene Einheiten (Auswahl ist App-Zustand, über `worldToScreen`), Rechtsklick sendet `p3.moveUnits { unitIds, target }` über `screenToWorld`. Tempo ist App-Zustand der Schleife, nicht im Regelkern.
 
 **Phasenpakete:** Jede Phase hat in `app/phases/pX/` ein Paket `{ module, content, createRenderModule, hud(snapshot) }`; `phase-loader.ts` (außerhalb der Phasenordner) bildet `PhaseId` → `import()`. Neue Paketeinträge `@ad-astra/core/p2|p3`, `@ad-astra/render/p2|p3` und `prebundle.exclude` bleiben gleich.
+
+**Rivalen-KI über Befehle (AD-3):** KI-Gegner handeln ausschließlich über dieselben Befehle wie der Spieler und landen im Befehlsprotokoll.
+- `dispatch(run, command, issuer: Issuer = 'player')`, `Issuer = 'player' | 'rival'` (Schema in `schemas/commands.ts`). Der Protokolleintrag wird `{ tick, issuer, command }`. Der Befehl selbst trägt keine Fraktion.
+- `p3.moveUnits` bewegt nur Einheiten der Fraktion des Absenders, sonst `p3.moveUnits.notOwn`. Spieler und MCP-Agent können also keine Rivalen-Einheiten befehligen und umgekehrt.
+- Die KI ist eine reine Funktion der Phase, `ai?(state, rules): Command[]` am `PhaseModule`. Sie liest nur den Zustand und ändert ihn nie. `tick(run)` im Regelkern ruft sie vor dem Phasen-Tick auf und gibt jeden Befehl über `dispatch(run, command, 'rival')` ab.
+- Was die KI sich merken müsste, folgt aus dem Zustand. Beispiel: Der Angriffsbefehl geht in dem Tick hinaus, in dem die Phasen-Ticks die Angriffszeit erreichen; kein Merker, den die KI selbst setzt.
+- Wiederholung spielt nur Einträge mit `issuer: 'player'` erneut ein; KI-Befehle entstehen in `tick` von selbst wieder.
+- Tests:
+  - Nach der Angriffszeit steht ein `p3.moveUnits` mit `issuer: 'rival'` im Protokoll.
+  - Ein Rivalen-Befehl an Spielereinheiten wird abgelehnt.
+  - Der Lauf bis zur Eroberung lässt sich wiederholen und endet im gleichen Zustand.
+
+**Tasten auf Schaltflächen:** `onKeyDown` im Eingabe-Controller übergeht Tasten in einem `<input>` sowie Leertaste und Enter auf einem `<button>` (kein `preventDefault`, keine Aktion). So lösen Leertaste und Enter fokussierte Dialog-Schaltflächen weiter aus, obwohl die Leertaste jetzt Pause ist; Escape und alle anderen belegten Tasten wirken auch dann (Review-Befund 7).
 
 ## Verification
 

@@ -1,0 +1,19 @@
+{
+  "map": { "width": 24, "height": 24 },
+  "warrior": {
+    "speed": 1.5,
+    "hitPoints": 100,
+    "damagePerSecond": 10,
+    "range": 1,
+    "engageRange": 3
+  },
+  "settlements": {
+    "home": { "x": 4, "y": 4 },
+    "rival": { "x": 20, "y": 20 },
+    "spawnRadius": 1.5
+  },
+  "player": { "warriors": 6 },
+  "rival": { "defenders": 3, "attackers": 4, "attackAfterSeconds": 120 },
+  "takeover": { "radius": 2, "holdSeconds": 5 },
+  "ageUp": { "points": 3, "ages": ["tribe", "village"] }
+}

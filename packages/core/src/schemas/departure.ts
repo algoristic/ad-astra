@@ -1,0 +1,31 @@
+import { z } from 'zod';
+
+const points = z.number().int();
+
+/**
+ * Departure choices of the player (AD-8): the distribution of the transition's base points. The
+ * core rejects negative values and wrong sums with `run.departure.points`.
+ */
+export const departureChoicesSchema = z.object({
+  ascensionPath: z.object({ biology: points, ingenuity: points }),
+  values: z.object({ military: points, economy: points }).optional(),
+});
+export type DepartureChoices = z.infer<typeof departureChoicesSchema>;
+
+/** Base points a transition credits, per point system. */
+export const transitionBasePointsSchema = z.object({
+  ascensionPath: z.number().int().nonnegative(),
+  values: z.number().int().nonnegative(),
+});
+export type TransitionBasePoints = z.infer<typeof transitionBasePointsSchema>;
+
+/** Answer of a phase to "departure possible?"; a refusal carries a text key, never display text. */
+export const departureStatusSchema = z.discriminatedUnion('ready', [
+  z.object({ ready: z.literal(true), basePoints: transitionBasePointsSchema }),
+  z.object({
+    ready: z.literal(false),
+    reason: z.string(),
+    params: z.record(z.string(), z.union([z.string(), z.number()])).optional(),
+  }),
+]);
+export type DepartureStatus = z.infer<typeof departureStatusSchema>;

@@ -33,6 +33,10 @@
     "cost": 60,
     "offspringEnergy": 40
   },
+  "departure": {
+    "minComplexity": 3,
+    "basePoints": { "ascensionPath": 2 }
+  },
   "startBody": [
     { "partId": "flagellum", "level": 1 },
     { "partId": "mouth-filter", "level": 1 }

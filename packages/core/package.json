@@ -5,7 +5,9 @@
   "sideEffects": false,
   "exports": {
     ".": "./src/index.ts",
-    "./p1": "./src/p1.ts"
+    "./p1": "./src/p1.ts",
+    "./p2": "./src/p2.ts",
+    "./p3": "./src/p3.ts"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.test.json"

@@ -4,6 +4,10 @@ export const ACTIONS = [
   'turnLeft',
   'turnRight',
   'spawnOffspring',
+  'depart',
+  'speed1',
+  'speed2',
+  'speed3',
   'menu',
   'pause',
 ] as const;
@@ -13,7 +17,15 @@ export type Action = (typeof ACTIONS)[number];
 export const HELD_ACTIONS = ['thrust', 'turnLeft', 'turnRight'] as const;
 
 /** Actions that fire once per key press. */
-export const PRESS_ACTIONS = ['spawnOffspring', 'menu', 'pause'] as const;
+export const PRESS_ACTIONS = [
+  'spawnOffspring',
+  'depart',
+  'speed1',
+  'speed2',
+  'speed3',
+  'menu',
+  'pause',
+] as const;
 export type PressAction = (typeof PRESS_ACTIONS)[number];
 
 export function isPressAction(action: Action): action is PressAction {

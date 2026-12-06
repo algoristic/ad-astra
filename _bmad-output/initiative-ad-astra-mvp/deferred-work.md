@@ -1,0 +1,3 @@
+- source_plan: `_bmad-output/initiative-ad-astra-mvp/tickets/epic-regelkern-und-durchstich/tickets/story-der-aufbruch-tragt-die-spezies-von-phase-1-bis-in-phase-3-plan.md`
+  summary: Add the domain terms Story 1.2 introduced (`issuer`, `leader`, `animal`/`wildlife`, `outcome`/`lost`, `holdTicks`, `attackerIds`, `staging`) to the spine glossary.
+  evidence: The spine requires that the epic introducing new terms adds them to the glossary, and the plan lists "Glossar" under Always. The diff does not touch the spine, which is marked final and serves as agent context, so the edit needs the developer's decision.

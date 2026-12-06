@@ -1,7 +1,7 @@
 import { Injectable, signal } from '@angular/core';
 import { openAdAstraDb } from '../app/storage/db';
 import type { Action } from './actions';
-import { cloneBindings, DEFAULT_KEY_BINDINGS, isKeyBindings, rebind } from './key-bindings';
+import { cloneBindings, DEFAULT_KEY_BINDINGS, mergeStoredBindings, rebind } from './key-bindings';
 import type { KeyBindings } from './key-bindings';
 
 const STORAGE_KEY = 'current';
@@ -13,8 +13,9 @@ export class KeyBindingsService {
 
   async load(): Promise<void> {
     try {
-      const stored = await (await openAdAstraDb()).get('keyBindings', STORAGE_KEY);
-      if (isKeyBindings(stored)) this.bindings.set(cloneBindings(stored));
+      const stored: unknown = await (await openAdAstraDb()).get('keyBindings', STORAGE_KEY);
+      const bindings = mergeStoredBindings(stored);
+      if (bindings) this.bindings.set(bindings);
     } catch (error) {
       console.warn('key bindings not loaded', error);
     }

@@ -1,4 +1,5 @@
 import { TICKS_PER_SECOND } from '@ad-astra/core';
+import type { PhaseId } from '@ad-astra/core';
 
 /**
  * At most N ticks per frame (AD-13). At 3× speed and 30 FPS six ticks are due, at 1× and 60 FPS
@@ -8,6 +9,18 @@ export const MAX_TICKS_PER_FRAME = 8;
 export const TICK_MS = 1000 / TICKS_PER_SECOND;
 /** Throttle for UI signals and stats: at most 10 Hz (AD-5). */
 export const PUBLISH_INTERVAL_MS = 100;
+/** Game speeds the player can choose with 1/2/3 (GDD *Controls and Input*). */
+export const SPEEDS = [1, 2, 3] as const;
+export type Speed = (typeof SPEEDS)[number];
+
+/** Phases with selectable speed (AD-3); elsewhere game time always runs at 1×. */
+const SPEED_PHASES: readonly PhaseId[] = ['p3', 'p4a'];
+
+/** The speed that applies in `phase` when the player chose `speed`. */
+export function speedIn(phase: PhaseId, speed: Speed): Speed {
+  return SPEED_PHASES.includes(phase) ? speed : 1;
+}
+
 /** Tolerance so that a frame of exactly one tick is not lost to floating point error. */
 const EPSILON = 1e-9;
 
@@ -43,12 +56,14 @@ export const browserLoopHost: LoopHost = {
 };
 
 /**
- * The only game loop (AD-13): collects game time, runs the due ticks (at most
+ * The only game loop (AD-13): collects game time (real time × speed), runs the due ticks (at most
  * `MAX_TICKS_PER_FRAME`, the rest is dropped and never caught up), then renders with `alpha`.
  * Paused or with a hidden tab no ticks run.
  */
 export class GameLoop {
   paused = false;
+  /** Game time per real time; multiplies the collected time, the tick cap stays (AD-13). */
+  speed: Speed = 1;
   private last: number | null = null;
   private accumulator = 0;
   private alpha = 0;
@@ -85,7 +100,7 @@ export class GameLoop {
     let ticks = 0;
     if (running) {
       this.callbacks.beforeTicks();
-      this.accumulator += elapsed;
+      this.accumulator += elapsed * this.speed;
       const due = Math.floor(this.accumulator / TICK_MS + EPSILON);
       ticks = Math.min(due, MAX_TICKS_PER_FRAME);
       const started = this.host.now();

@@ -1,5 +1,6 @@
 import type { DeepReadonly, P1Zone, Part, Snapshot, Vec2 } from '@ad-astra/core';
 import { Container, Graphics } from 'pixi.js';
+import { pullBackZoom } from '../render-module';
 import type { RenderModule } from '../render-module';
 import type { RenderSurface } from '../renderer';
 
@@ -96,7 +97,7 @@ export function createP1RenderModule(): RenderModule<Snapshot> {
     },
 
     draw(view, alpha) {
-      if (!surface) return;
+      if (!surface || view.phaseId !== 'p1') return;
       const p1 = view.p1;
       if (drawnZones !== p1.zones) {
         drawZones(zones, p1.zones, { x: p1.mapSize.width, y: p1.mapSize.height });
@@ -134,11 +135,23 @@ export function createP1RenderModule(): RenderModule<Snapshot> {
       );
     },
 
+    pullBack(progress) {
+      camera.zoom = pullBackZoom(progress);
+    },
+
     screenToWorld(point) {
       if (!surface) return { x: point.x, y: point.y };
       return {
         x: (point.x - surface.width / 2) / camera.zoom + camera.x,
         y: (point.y - surface.height / 2) / camera.zoom + camera.y,
+      };
+    },
+
+    worldToScreen(point) {
+      if (!surface) return { x: point.x, y: point.y };
+      return {
+        x: (point.x - camera.x) * camera.zoom + surface.width / 2,
+        y: (point.y - camera.y) * camera.zoom + surface.height / 2,
       };
     },
 

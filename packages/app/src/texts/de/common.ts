@@ -18,13 +18,18 @@ export const COMMON_TEXTS = {
     pressKey: 'Taste drücken …',
     reset: 'Standard wiederherstellen',
     close: 'Schließen',
-    mouseHint: 'Linke Maustaste halten: Schub Richtung Mauszeiger',
+    mouseHint:
+      'Phase 1 und 2: linke Maustaste halten für Schub Richtung Mauszeiger. Phase 3: Linksklick oder Rahmen wählt Einheiten, Rechtsklick schickt sie los.',
   },
   actions: {
     thrust: 'Schub',
     turnLeft: 'Links drehen',
     turnRight: 'Rechts drehen',
     spawnOffspring: 'Nachwuchs',
+    depart: 'Aufbrechen',
+    speed1: 'Tempo 1× (Phase 3)',
+    speed2: 'Tempo 2× (Phase 3)',
+    speed3: 'Tempo 3× (Phase 3)',
     menu: 'Menü',
     pause: 'Pause',
   },
@@ -35,6 +40,7 @@ export const COMMON_TEXTS = {
   reasons: {
     'command.invalid': 'Ungültiger Befehl.',
     'command.wrongPhase': 'Das geht in dieser Phase nicht.',
+    'command.wrongIssuer': 'Dieser Befehl ist dem Spieler vorbehalten.',
     'editor.part.unknown': 'Unbekanntes Bauteil.',
     'editor.part.maxLevel': 'Höchste Stufe erreicht ({maxLevel}).',
     'editor.bodyPlan.locked': 'Der Körperbauplan ist festgeschrieben.',

@@ -7,6 +7,15 @@ export interface RunMeasurement {
   startedAt: string;
   /** Real play time per phase in ms; paused, menu, editor and hidden tab do not count. */
   phases: Partial<Record<PhaseId, { playTimeMs: number }>>;
+  /** Each departure: real time from the confirming click until the new phase is controllable. */
+  phaseChanges?: PhaseChange[];
+}
+
+/** A phase change (OKR-4): from the click on "depart" to the first frame with ticks. */
+export interface PhaseChange {
+  from: PhaseId;
+  to: PhaseId;
+  departToControlMs: number;
 }
 
 /** Measurement log for the test guide (E6), outside the simulation state (AD-3). */
@@ -81,6 +90,18 @@ export class MeasurementLogService {
     this.dirty = true;
   }
 
+  /** Logs a phase change and writes the log at once, so the measurement is not lost. */
+  async recordPhaseChange(from: PhaseId, to: PhaseId, departToControlMs: number): Promise<void> {
+    if (!this.current) return;
+    (this.current.phaseChanges ??= []).push({
+      from,
+      to,
+      departToControlMs: Math.round(departToControlMs),
+    });
+    this.dirty = true;
+    await this.flush();
+  }
+
   async endRun(): Promise<void> {
     await this.flush();
     this.current = null;
@@ -94,6 +115,7 @@ export class MeasurementLogService {
     const snapshot: MeasurementLog = {
       runs: this.log.runs.map((run) => ({
         ...run,
+        ...(run.phaseChanges ? { phaseChanges: run.phaseChanges.map((c) => ({ ...c })) } : {}),
         phases: Object.fromEntries(
           Object.entries(run.phases).map(([phase, value]) => [
             phase,

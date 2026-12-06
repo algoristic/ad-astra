@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { COMMAND_TYPES, dispatch, runStateSchema, snapshot, tick } from '../src/index';
 import type { Run } from '../src/index';
-import { appearance, newRun, ticks } from './fixtures';
+import { appearance, newRun, ticks, viewOf } from './fixtures';
 
 const unchanged = (run: Run, command: unknown, reason: string) => {
   const before = structuredClone(run.state);
@@ -43,7 +43,7 @@ describe('commands', () => {
     ticks(run, 3, tick);
     dispatch(run, { type: 'p1.setThrust', thrust: 0.5, extra: 'dropped' });
     expect(run.state.commandLog).toEqual([
-      { tick: 3, command: { type: 'p1.setThrust', thrust: 0.5 } },
+      { tick: 3, issuer: 'player', command: { type: 'p1.setThrust', thrust: 0.5 } },
     ]);
   });
 
@@ -61,7 +61,7 @@ describe('commands', () => {
       tick(original);
     }
     const replay = newRun(99);
-    const log = [...original.state.commandLog];
+    const log = original.state.commandLog.filter((entry) => entry.issuer === 'player');
     for (let t = 0; t < 300; t += 1) {
       for (const entry of log) if (entry.tick === t) dispatch(replay, entry.command);
       tick(replay);
@@ -92,7 +92,7 @@ describe('state is JSON only', () => {
 describe('snapshot', () => {
   it('is a read-only view of the state, not a copy', () => {
     const run = newRun();
-    const view = snapshot(run);
+    const view = viewOf(snapshot(run), 'p1');
     expect(view.p1.cell).toBe(run.state.phase.state.cell);
     expect(view.phaseId).toBe('p1');
     expect(view.p1.mapSize).toEqual({ width: 4000, height: 4000 });
@@ -100,7 +100,7 @@ describe('snapshot', () => {
   });
 
   it('is typed deeply read-only', () => {
-    const view = snapshot(newRun());
+    const view = viewOf(snapshot(newRun()), 'p1');
     const write = () => {
       // @ts-expect-error the snapshot is read-only (AD-7)
       view.p1.cell.position.x = 1;

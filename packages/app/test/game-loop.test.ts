@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { GameLoop, MAX_TICKS_PER_FRAME, TICK_MS } from '../src/app/loop/game-loop';
+import { GameLoop, MAX_TICKS_PER_FRAME, speedIn, TICK_MS } from '../src/app/loop/game-loop';
 import type { LoopHost } from '../src/app/loop/game-loop';
 
 function setup() {
@@ -77,5 +77,30 @@ describe('game loop (AD-13)', () => {
     expect(loop.frame(60_000)).toBe(0);
     expect(loop.frame(60_000 + TICK_MS)).toBe(1);
     expect(counts.playTime).toBeCloseTo(TICK_MS, 10);
+  });
+
+  it.each([1, 2, 3] as const)('runs %i× the ticks per second of game time at speed %i', (speed) => {
+    const { loop, counts } = setup();
+    loop.speed = speed;
+    loop.frame(0);
+    for (let i = 1; i <= 60; i += 1) loop.frame(i * TICK_MS);
+    expect(counts.ticks).toBe(60 * speed);
+    expect(counts.playTime).toBeCloseTo(60 * TICK_MS, 6);
+  });
+
+  it('keeps the cap of 8 ticks per frame at speed 3', () => {
+    const { loop } = setup();
+    loop.speed = 3;
+    loop.frame(0);
+    expect(loop.frame(4 * TICK_MS)).toBe(MAX_TICKS_PER_FRAME);
+  });
+});
+
+describe('speedIn', () => {
+  it('applies the chosen speed only in phase 3 and 4a', () => {
+    expect(speedIn('p1', 3)).toBe(1);
+    expect(speedIn('p2', 2)).toBe(1);
+    expect(speedIn('p3', 3)).toBe(3);
+    expect(speedIn('p4a', 2)).toBe(2);
   });
 });

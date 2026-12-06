@@ -43,6 +43,11 @@ export const p1ContentSchema = z.object({
     cost: z.number().nonnegative(),
     offspringEnergy: z.number().nonnegative(),
   }),
+  /** Grey departure condition until E2: complexity and a chosen body plan. */
+  departure: z.object({
+    minComplexity: z.number().int().nonnegative(),
+    basePoints: z.object({ ascensionPath: z.number().int().nonnegative() }),
+  }),
   startBody: z.array(
     z.object({
       partId: kebabIdSchema,

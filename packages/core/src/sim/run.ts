@@ -1,31 +1,34 @@
-import type { P1Module, P1Rules } from '../phases/p1';
-import type { PhaseContext } from '../phases/phase-module';
+import type { P1Module } from '../phases/p1';
+import type { P2Module } from '../phases/p2';
+import type { P3Module } from '../phases/p3';
 import { createRunWorld } from '../run-world/run-world';
-import type { IdAllocator } from '../run-world/run-world';
-import { stream } from '../run-world/streams';
 import type { RngStore } from '../run-world/streams';
 import { uint32Schema } from '../schemas/common';
 import type { P1Content } from '../schemas/content/p1-content';
+import type { P2Content } from '../schemas/content/p2-content';
+import type { P3Content } from '../schemas/content/p3-content';
 import type { PartsContent } from '../schemas/content/parts';
 import type { RunWorldContent } from '../schemas/content/run-world-content';
 import type { RunState } from '../schemas/run-state';
 import { createSpecies } from '../species/species';
 import type { StartPart } from '../species/species';
+import { activePhase } from './active-phase';
+import type { ActivePhase, NextPhase } from './active-phase';
+import { dispatch } from './commands';
+import { phaseContext } from './context';
 
-/** The phase that runs now with its rules; Story 1.2 widens this to a union. */
-export interface ActivePhase {
-  readonly module: P1Module;
-  readonly rules: P1Rules;
-}
+export type { ActivePhase, NextPhase } from './active-phase';
 
 /**
  * A running game: the JSON-only state plus the content it was entered with. `tick` and `dispatch`
- * change `state` in place; only the core changes it.
+ * change `state` in place; only the core changes it. `next` is the following phase that the app
+ * loaded ahead (`prepareDeparture`); it is no game state.
  */
 export interface Run {
   readonly state: RunState;
   readonly parts: Readonly<PartsContent>;
-  readonly phase: ActivePhase;
+  phase: ActivePhase;
+  next: NextPhase | null;
 }
 
 export interface CreateRunOptions {
@@ -36,30 +39,13 @@ export interface CreateRunOptions {
   readonly phase: { readonly module: P1Module; readonly content: Readonly<P1Content> };
 }
 
-function idAllocator(counter: { nextId: number }): IdAllocator {
-  return {
-    next: () => {
-      const id = counter.nextId;
-      counter.nextId += 1;
-      return id;
-    },
-  };
-}
-
-export function phaseContext(state: { seed: number; nextId: number; rng: RngStore }): PhaseContext {
-  return {
-    random: (key) => stream(state.rng, state.seed, key),
-    ids: idAllocator(state),
-  };
-}
-
 /** Starts a new run from a seed: run world, species, and the start phase entered with its content. */
 export function createRun(options: CreateRunOptions): Run {
   const seed = uint32Schema.parse(options.seed);
-  const base = { seed, nextId: 1, rng: {} as RngStore };
+  const species = createSpecies(options.startBody, options.parts);
+  const base = { seed, nextId: 1, rng: {} as RngStore, species };
   const ctx = phaseContext(base);
   const runWorld = createRunWorld(seed, options.runWorld, base.rng, ctx.ids);
-  const species = createSpecies(options.startBody, options.parts);
   const { module, content } = options.phase;
   const rules = module.createRules(content);
   const phaseState = module.enter({ species, runWorld, carryover: null, rules }, ctx);
@@ -73,12 +59,43 @@ export function createRun(options: CreateRunOptions): Run {
     rng: base.rng,
     commandLog: [],
   };
-  return { state, parts: options.parts, phase: { module, rules } };
+  return { state, parts: options.parts, phase: { id: module.id, module, rules }, next: null };
 }
 
-/** Advances the simulation by one fixed tick (1/60 s of game time). */
+/** The phase that follows each phase; phase 3 has none until Story 1.3. */
+const FOLLOWS: Readonly<Record<ActivePhase['id'], NextPhase['id'] | null>> = {
+  p1: 'p2',
+  p2: 'p3',
+  p3: null,
+};
+
+/**
+ * Hands the core the module of the following phase that the app loaded ahead, with its content.
+ * `run.depart` uses it; without it the departure is refused with `run.departure.notPrepared`.
+ * A module that does not follow the active phase is a programming error.
+ */
+export function prepareDeparture(run: Run, module: P2Module, content: Readonly<P2Content>): void;
+export function prepareDeparture(run: Run, module: P3Module, content: Readonly<P3Content>): void;
+export function prepareDeparture(
+  run: Run,
+  module: P2Module | P3Module,
+  content: Readonly<P2Content> | Readonly<P3Content>,
+): void {
+  if (FOLLOWS[run.phase.id] !== module.id) {
+    throw new Error(`${module.id} does not follow ${run.phase.id}`);
+  }
+  run.next =
+    module.id === 'p2'
+      ? { id: 'p2', module, rules: module.createRules(content as P2Content) }
+      : { id: 'p3', module, rules: module.createRules(content as P3Content) };
+}
+
+/**
+ * Advances the simulation by one fixed tick (1/60 s of game time). The AI of the phase acts first,
+ * through `dispatch` like the player (AD-3).
+ */
 export function tick(run: Run): void {
-  const { state, phase } = run;
-  phase.module.tick(state.phase.state, phase.rules, phaseContext(state));
-  state.tick += 1;
+  for (const command of activePhase(run).ai()) dispatch(run, command, 'rival');
+  activePhase(run).tick(phaseContext(run.state));
+  run.state.tick += 1;
 }

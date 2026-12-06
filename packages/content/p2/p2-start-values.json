@@ -1,0 +1,10 @@
+{
+  "map": { "width": 2000, "height": 2000 },
+  "movement": { "speed": 160, "turnRate": 3 },
+  "wildlife": { "count": 8 },
+  "group": { "joinRadius": 60, "followDistance": 50 },
+  "departure": {
+    "minGroupSize": 3,
+    "basePoints": { "ascensionPath": 2, "values": 2 }
+  }
+}

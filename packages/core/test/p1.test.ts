@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { dispatch, snapshot, tick, TICKS_PER_SECOND } from '../src/index';
-import type { P1Content, Run } from '../src/index';
-import { newRun, p1Content, ticks } from './fixtures';
+import type { P1Content } from '../src/index';
+import { newRun, p1Content, ticks, viewOf } from './fixtures';
+import type { P1Run } from './fixtures';
 
 const still: P1Content = {
   ...p1Content,
@@ -13,8 +14,8 @@ const still: P1Content = {
 const wrapAngle = (angle: number) =>
   angle - 2 * Math.PI * Math.floor((angle + Math.PI) / (2 * Math.PI));
 
-const cellOf = (run: Run) => run.state.phase.state.cell;
-const speedPerSecond = (run: Run) =>
+const cellOf = (run: P1Run) => run.state.phase.state.cell;
+const speedPerSecond = (run: P1Run) =>
   Math.hypot(cellOf(run).velocity.x, cellOf(run).velocity.y) * TICKS_PER_SECOND;
 
 describe('phase 1 movement', () => {
@@ -172,7 +173,7 @@ describe('phase 1 offspring', () => {
   it('creates an offspring of the next generation from the threshold on', () => {
     const run = newRun(1, still);
     cellOf(run).energy = 80;
-    expect(snapshot(run).p1.canSpawnOffspring).toBe(true);
+    expect(viewOf(snapshot(run), 'p1').p1.canSpawnOffspring).toBe(true);
     expect(dispatch(run, { type: 'p1.spawnOffspring' })).toEqual({ ok: true });
     expect(run.state.phase.state.generation).toBe(2);
     expect(cellOf(run).energy).toBe(40);

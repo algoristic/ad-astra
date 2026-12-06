@@ -1,11 +1,15 @@
 import type { CommandResult } from '../schemas/commands';
 import type { P1Content } from '../schemas/content/p1-content';
 import type { PartsContent } from '../schemas/content/parts';
-import type { BodyPlan, Species } from '../schemas/species';
+import type { DepartureChoices } from '../schemas/departure';
+import type { BodyPlan, Communication, Species } from '../schemas/species';
 import { defaultAppearance } from './body';
 
 /** A part of the start body, as in the content schema. */
 export type StartPart = P1Content['startBody'][number];
+
+/** The axes of the species model; each is locked at one departure (spine, *Achsen*). */
+export type Axis = keyof Species['axes'];
 
 const points = () => ({ basePoints: 0, inclinationPoints: 0 });
 
@@ -46,4 +50,29 @@ export function setBodyPlan(species: Species, bodyPlan: BodyPlan): CommandResult
   if (species.axes.bodyPlan.locked) return { ok: false, reason: 'editor.bodyPlan.locked' };
   species.axes.bodyPlan.value = bodyPlan;
   return { ok: true };
+}
+
+/** Chooses the communication organ in phase 2; it stays unlocked until the departure 2→3. */
+export function setCommunication(species: Species, communication: Communication): CommandResult {
+  if (species.axes.communication.locked) return { ok: false, reason: 'p2.communication.locked' };
+  species.axes.communication.value = communication;
+  return { ok: true };
+}
+
+/** Locks an axis at a departure; locking an axis without a value is a programming error. */
+export function lockAxis(species: Species, axis: Axis): void {
+  const entry = species.axes[axis];
+  if (entry.value === null) throw new Error(`axis ${axis} has no value to lock`);
+  entry.locked = true;
+}
+
+/** Credits base points to the point systems, e.g. the distribution of a departure. */
+export function addBasePoints(species: Species, choices: Readonly<DepartureChoices>): void {
+  const { ascensionPath, values } = species.pointPools;
+  ascensionPath.biology.basePoints += choices.ascensionPath.biology;
+  ascensionPath.ingenuity.basePoints += choices.ascensionPath.ingenuity;
+  if (choices.values) {
+    values.military.basePoints += choices.values.military;
+    values.economy.basePoints += choices.values.economy;
+  }
 }

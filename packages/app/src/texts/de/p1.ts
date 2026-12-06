@@ -21,5 +21,8 @@ export const P1_TEXTS = {
   } as Record<string, string>,
   reasons: {
     'p1.offspring.notEnoughEnergy': 'Zu wenig Energie für Nachwuchs (ab {threshold}).',
+    'p1.departure.complexity':
+      'Noch kein Aufbruch: Dein Körper braucht Komplexität {required} (jetzt {current}). Baue im Editor aus.',
+    'p1.departure.bodyPlan': 'Noch kein Aufbruch: Wähle im Editor einen Körperbauplan.',
   } as Record<string, string>,
 };

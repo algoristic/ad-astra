@@ -55,7 +55,9 @@ export type Part = z.infer<typeof partSchema>;
 export const bodyPlanSchema = z.enum(['segmented', 'vertebrate']);
 export type BodyPlan = z.infer<typeof bodyPlanSchema>;
 export const communicationSchema = z.enum(['acoustic', 'telepathic']);
+export type Communication = z.infer<typeof communicationSchema>;
 export const valuesSchema = z.enum(['military', 'economy']);
+export type Values = z.infer<typeof valuesSchema>;
 
 const axis = <T extends z.ZodType>(value: T) =>
   z.object({
