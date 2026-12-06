@@ -3,7 +3,7 @@ title: 'Story 1.2 – Der Aufbruch trägt die Spezies von Phase 1 bis in Phase 3
 type: feature
 ticket: '2'
 created: '2026-12-05'
-status: built
+status: done
 baseline_revision: '7a0d5c4ce861fae7c9df71eb28675b481065cf59'
 route: full
 route_source: auto

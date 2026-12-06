@@ -305,6 +305,13 @@ Nicht automatisch prüfbar und daher Review: englische Bezeichner nach dem Gloss
 | Chronik | `chronicle` |
 | Fortsetzen-Stand / Phasenbeginn-Stand | `resumeSave` / `phaseStartSave` |
 | Weltmodell des Durchlaufs | `runWorld` (nie `world`) |
+| Urheber eines Befehls: Spieler, Rivale | `issuer`: `player`, `rival` |
+| Anführer der Gruppe (Spielfigur in Phase 2) | `leader` |
+| Tier / Wildtiere (Phase 2) | `animal` / `wildlife` |
+| Ausgang einer Phase: läuft, verloren | `outcome`: `running`, `lost` |
+| Haltedauer einer Siedlung bis zur Übernahme | `holdTicks` |
+| Angreifer des Rivalen | `attackerIds` |
+| Aufbruch-Inszenierung (Kamera-Rückzug) | `staging` |
 
 Neue Begriffe ergänzt das Epic, das sie einführt, hier im Glossar.
 
