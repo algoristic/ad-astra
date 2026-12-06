@@ -1,14 +1,23 @@
-import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
+import {
+  afterNextRender,
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  input,
+  output,
+  viewChild,
+} from '@angular/core';
 import { P3_TEXTS } from '../texts/de/p3';
 
-/** Texts of a defeat: title, what happened, the button. */
+/** Texts of a defeat: title, what happened, the buttons. */
 export interface DefeatTexts {
   readonly title: string;
   readonly text: string;
+  readonly restart: string;
   readonly mainMenu: string;
 }
 
-/** Defeat of phase 3 or 4a (R7, R8); the restart from the phase start comes with Story 1.4. */
+/** Defeat of phase 3 or 4a (R7, R8): restart the phase from its `phaseStartSave` (R10) or quit. */
 @Component({
   selector: 'app-defeat-view',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -22,13 +31,23 @@ export interface DefeatTexts {
     >
       <h2>{{ texts().title }}</h2>
       <p>{{ texts().text }}</p>
-      <button type="button" (click)="mainMenu.emit()" autofocus>{{ texts().mainMenu }}</button>
+      <div class="buttons">
+        <button #restartButton type="button" (click)="restart.emit()" data-testid="restart-phase">
+          {{ texts().restart }}
+        </button>
+        <button type="button" (click)="mainMenu.emit()">{{ texts().mainMenu }}</button>
+      </div>
     </div>
   `,
   styles: `
     .defeat {
       min-width: 20rem;
       text-align: center;
+    }
+    .buttons {
+      display: flex;
+      gap: 0.6rem;
+      justify-content: center;
     }
     h2 {
       margin-top: 0;
@@ -39,5 +58,13 @@ export interface DefeatTexts {
 })
 export class DefeatView {
   readonly texts = input<DefeatTexts>(P3_TEXTS.defeat);
+  readonly restart = output();
   readonly mainMenu = output();
+  private readonly restartButton =
+    viewChild.required<ElementRef<HTMLButtonElement>>('restartButton');
+
+  constructor() {
+    // The dialog appears during the game, so `autofocus` does not apply; "restart" gets the focus.
+    afterNextRender(() => this.restartButton().nativeElement.focus());
+  }
 }

@@ -19,6 +19,7 @@ export const P3_TEXTS = {
   defeat: {
     title: 'Niederlage',
     text: 'Der Rivale hat deine Heimatsiedlung eingenommen.',
+    restart: 'Phase neu starten',
     mainMenu: 'Zum Hauptmenü',
   },
   reasons: {

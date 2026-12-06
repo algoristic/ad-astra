@@ -16,6 +16,7 @@ import type {
   Communication,
   DepartureChoices,
   P4aCombat,
+  PhaseId,
   Species,
 } from '@ad-astra/core';
 import { COMMON_TEXTS, formatText } from '../texts/de/common';
@@ -38,9 +39,16 @@ import type { LoopStats, Speed } from './loop/game-loop';
 import { PauseMenu } from './pause-menu';
 import { RawChronicleView } from './raw-chronicle-view';
 import type { PhaseHud } from './phases/phase-bundle';
-import type { DepartureInfo, RunSession } from './session/run-session';
+import type { DepartureInfo, RunSession, RunStart } from './session/run-session';
+import { SaveStore } from './storage/save-store';
 
 const MESSAGE_MS = 2500;
+
+/** A restart after a defeat: the run's seed and the lost phase, to match the `phaseStartSave`. */
+export interface RestartRequest {
+  readonly seed: number;
+  readonly phase: PhaseId;
+}
 const SPEED_ACTIONS: Partial<Record<PressAction, Speed>> = { speed1: 1, speed2: 2, speed3: 3 };
 const COMMUNICATIONS: readonly Communication[] = ['acoustic', 'telepathic'];
 
@@ -298,12 +306,12 @@ function combatText(combat: P4aCombat): string {
       }
       @if (defeated(); as texts) {
         <div class="overlay-center">
-          <app-defeat-view [texts]="texts" (mainMenu)="exit.emit()" />
+          <app-defeat-view [texts]="texts" (restart)="restartPhase()" (mainMenu)="exit.emit()" />
         </div>
       }
       @if (chronicle(); as species) {
         <div class="overlay-center">
-          <app-raw-chronicle-view [species]="species" (mainMenu)="exit.emit()" />
+          <app-raw-chronicle-view [species]="species" (mainMenu)="won.emit()" />
         </div>
       }
       @if (menuOpen()) {
@@ -314,6 +322,7 @@ function combatText(combat: P4aCombat): string {
             <app-pause-menu
               (resume)="setMenu(false)"
               (keyBindings)="keyBindingsOpen.set(true)"
+              (saveAndQuit)="saveAndQuit()"
               (mainMenu)="exit.emit()"
             />
           }
@@ -416,11 +425,18 @@ function combatText(combat: P4aCombat): string {
   `,
 })
 export class GameView {
-  readonly seed = input.required<number>();
+  /** A new run or a save; each start gets a fresh game view (the app tracks starts by id). */
+  readonly start = input.required<RunStart>();
+  /** Back to the main menu; the saves stay as they are. */
   readonly exit = output();
+  /** The raw chronicle after the win was closed; the app deletes both saves. */
+  readonly won = output();
+  /** "Restart phase" after a defeat. */
+  readonly restart = output<RestartRequest>();
 
   private readonly keyBindings = inject(KeyBindingsService);
   private readonly measurement = inject(MeasurementLogService);
+  private readonly saves = inject(SaveStore);
   private readonly canvas = viewChild.required<ElementRef<HTMLCanvasElement>>('canvas');
   private readonly stage = viewChild.required<ElementRef<HTMLDivElement>>('stage');
 
@@ -455,6 +471,7 @@ export class GameView {
 
   protected session: RunSession | null = null;
   private destroyed = false;
+  private saving = false;
   private resizeObserver: ResizeObserver | null = null;
   private messageTimer: ReturnType<typeof setTimeout> | null = null;
 
@@ -476,7 +493,7 @@ export class GameView {
     const canvas = this.canvas().nativeElement;
     const stage = this.stage().nativeElement;
     const session = await RunSession.create({
-      seed: this.seed(),
+      start: this.start(),
       canvas,
       width: stage.clientWidth,
       height: stage.clientHeight,
@@ -490,6 +507,11 @@ export class GameView {
       onStaging: (staging) => this.staging.set(staging),
       onPhaseChange: ({ from, to, departToControlMs }) =>
         void this.measurement.recordPhaseChange(from, to, departToControlMs),
+      onPhaseStart: (save) =>
+        void this.saves
+          .writePhaseStart(save)
+          .catch((error: unknown) => console.warn('phase start save not written', error)),
+      onResumed: (ms) => void this.measurement.recordResume(ms),
     });
     if (this.destroyed) {
       session.destroy();
@@ -672,6 +694,30 @@ export class GameView {
     if (phase !== 'p3' && phase !== 'p4a') return;
     this.speed.set(speed);
     this.session?.setSpeed(speed);
+  }
+
+  /** "Save & quit" (R10): replaces the `resumeSave`; on a write error the game stays open. */
+  protected async saveAndQuit(): Promise<void> {
+    const session = this.session;
+    if (!session || this.saving) return;
+    this.saving = true;
+    try {
+      await this.saves.writeResume(session.save());
+    } catch (error) {
+      console.warn('resume save not written', error);
+      this.showMessage(COMMON_TEXTS.pauseMenu.saveFailed);
+      return;
+    } finally {
+      this.saving = false;
+    }
+    this.exit.emit();
+  }
+
+  /** "Restart phase" after a defeat; the app checks the `phaseStartSave` against seed and phase. */
+  protected restartPhase(): void {
+    const session = this.session;
+    if (!session) return;
+    this.restart.emit({ seed: session.seed(), phase: session.phaseId() });
   }
 
   protected setMenu(open: boolean): void {

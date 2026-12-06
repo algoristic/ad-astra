@@ -4,13 +4,20 @@ export const COMMON_TEXTS = {
   loading: 'Lädt …',
   mainMenu: {
     newRun: 'Neuer Durchlauf',
+    resume: 'Fortsetzen',
     keyBindings: 'Tastenbelegung',
+    saveDiscarded:
+      'Der Spielstand passt nicht zu dieser Version des Spiels und wurde verworfen. Beginne einen neuen Durchlauf.',
+    saveLoadFailed:
+      'Der Spielstand konnte nicht gelesen werden. Er bleibt erhalten; versuche es noch einmal.',
   },
   pauseMenu: {
     title: 'Menü',
     resume: 'Weiter',
     keyBindings: 'Tastenbelegung',
+    saveAndQuit: 'Speichern & Beenden',
     mainMenu: 'Zum Hauptmenü',
+    saveFailed: 'Speichern fehlgeschlagen. Das Spiel bleibt offen.',
   },
   paused: 'Pausiert – {key} drücken zum Fortsetzen',
   keyBindings: {

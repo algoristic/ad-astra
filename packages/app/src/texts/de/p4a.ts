@@ -16,6 +16,7 @@ export const P4A_TEXTS = {
   defeat: {
     title: 'Niederlage',
     text: 'Der Antagonist hat deine Heimatwelt eingenommen.',
+    restart: 'Phase neu starten',
     mainMenu: 'Zum Hauptmenü',
   },
   reasons: {

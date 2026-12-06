@@ -12,9 +12,11 @@ import type { P4aContent } from '../schemas/content/p4a-content';
 import type { PartsContent } from '../schemas/content/parts';
 import type { RunWorldContent } from '../schemas/content/run-world-content';
 import type { RunState } from '../schemas/run-state';
+import type { Save } from '../schemas/save';
 import { createSpecies } from '../species/species';
 import type { StartPart } from '../species/species';
 import { activePhase } from './active-phase';
+import { cloneJson } from './clone';
 import type { ActivePhase, NextPhase } from './active-phase';
 import { dispatch } from './commands';
 import { phaseContext } from './context';
@@ -62,6 +64,52 @@ export function createRun(options: CreateRunOptions): Run {
     commandLog: [],
   };
   return { state, parts: options.parts, phase: { id: module.id, module, rules }, next: null };
+}
+
+/** What `restoreRun` needs besides the save: the parts and the module of the saved phase. */
+export interface RestoreRunOptions<Module, Content> {
+  readonly save: Readonly<Save>;
+  readonly parts: Readonly<PartsContent>;
+  readonly phase: { readonly module: Module; readonly content: Readonly<Content> };
+}
+
+/**
+ * Builds a run again from a checked save (AD-6): the saved state with the module of its active
+ * phase and the rules from that phase's content. The next phase is not prepared (`next` is no game
+ * state); the app loads it ahead again. A module that is not the saved phase is a programming error.
+ */
+export function restoreRun(options: RestoreRunOptions<P1Module, P1Content>): Run;
+export function restoreRun(options: RestoreRunOptions<P2Module, P2Content>): Run;
+export function restoreRun(options: RestoreRunOptions<P3Module, P3Content>): Run;
+export function restoreRun(options: RestoreRunOptions<P4aModule, P4aContent>): Run;
+export function restoreRun(
+  options: RestoreRunOptions<
+    P1Module | P2Module | P3Module | P4aModule,
+    P1Content | P2Content | P3Content | P4aContent
+  >,
+): Run {
+  const { module, content } = options.phase;
+  const saved = options.save.state.phase.id;
+  if (saved !== module.id) throw new Error(`save is in ${saved}, not ${module.id}`);
+  const state = cloneJson<RunState>(options.save.state);
+  const phase = boundPhase(module, content);
+  return { state, parts: options.parts, phase, next: null };
+}
+
+function boundPhase(
+  module: P1Module | P2Module | P3Module | P4aModule,
+  content: P1Content | P2Content | P3Content | P4aContent,
+): ActivePhase {
+  switch (module.id) {
+    case 'p1':
+      return { id: 'p1', module, rules: module.createRules(content as P1Content) };
+    case 'p2':
+      return { id: 'p2', module, rules: module.createRules(content as P2Content) };
+    case 'p3':
+      return { id: 'p3', module, rules: module.createRules(content as P3Content) };
+    case 'p4a':
+      return { id: 'p4a', module, rules: module.createRules(content as P4aContent) };
+  }
 }
 
 /** The phase that follows each phase; phase 4a ends the MVP. */

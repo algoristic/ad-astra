@@ -2,9 +2,11 @@ import {
   createRun,
   dispatch,
   prepareDeparture,
+  restoreRun,
   runWorldContentSchema,
   snapshot,
   tick,
+  toSave,
 } from '@ad-astra/core';
 import type {
   BodyPlan,
@@ -15,6 +17,7 @@ import type {
   PartsContent,
   PhaseId,
   Run,
+  Save,
   Snapshot,
   Species,
 } from '@ad-astra/core';
@@ -30,6 +33,7 @@ import type { LoopStats, Speed } from '../loop/game-loop';
 import type { PhaseBundle, PhaseHud, PhaseView, PhaseViewHost } from '../phases/phase-bundle';
 import { loadPhase, NEXT_PHASE } from '../phases/phase-loader';
 import type { LoadablePhase } from '../phases/phase-loader';
+import { loadParts } from '../phases/parts-loader';
 
 /** Duration of the departure staging: the camera pulls back without ticks (R3, OKR-4). */
 export const DEPARTURE_STAGING_MS = 3000;
@@ -51,8 +55,16 @@ export interface DepartureInfo {
   readonly species: Species;
 }
 
+/**
+ * How a session starts: a new run from a seed, or from a checked save (`resumeSave` or
+ * `phaseStartSave`). `clickedAt` marks a "continue" whose duration is measured (OKR-5).
+ */
+export type RunStart =
+  | { readonly kind: 'new'; readonly seed: number }
+  | { readonly kind: 'restore'; readonly save: Save; readonly clickedAt?: number };
+
 export interface RunSessionOptions {
-  readonly seed: number;
+  readonly start: RunStart;
   readonly canvas: HTMLCanvasElement;
   readonly width: number;
   readonly height: number;
@@ -63,6 +75,10 @@ export interface RunSessionOptions {
   readonly onPlayTime: (phase: PhaseId, ms: number) => void;
   readonly onStaging: (staging: boolean) => void;
   readonly onPhaseChange: (timing: PhaseChangeTiming) => void;
+  /** After each successful departure: the state right after `enter` of the new phase (R10). */
+  readonly onPhaseStart: (save: Save) => void;
+  /** After a "continue": real time from the click until the first frame with ticks (OKR-5). */
+  readonly onResumed: (resumeToControlMs: number) => void;
 }
 
 interface Staging {
@@ -88,6 +104,7 @@ export class RunSession {
   private speed: Speed = 1;
   private staging: Staging | null = null;
   private awaitingControl: { from: PhaseId; clickedAt: number } | null = null;
+  private awaitingResume: number | null = null;
   private destroyed = false;
 
   private constructor(
@@ -123,21 +140,54 @@ export class RunSession {
   }
 
   static async create(options: RunSessionOptions): Promise<RunSession> {
+    const { start } = options;
+    const { run, bundle } =
+      start.kind === 'new'
+        ? await RunSession.newRun(start.seed)
+        : await RunSession.restore(start.save);
+    const surface = await createRenderSurface(options.canvas, options.width, options.height);
+    const session = new RunSession(run, bundle, run.parts, surface, options);
+    if (start.kind === 'restore' && start.clickedAt !== undefined) {
+      session.awaitingResume = start.clickedAt;
+    }
+    session.input.attach();
+    document.addEventListener('visibilitychange', session.onVisibilityChange);
+    session.loop.start();
+    return session;
+  }
+
+  private static async newRun(seed: number): Promise<{ run: Run; bundle: PhaseBundle }> {
     const bundle = await loadPhase('p1');
     if (bundle.id !== 'p1') throw new Error('a run starts in phase 1');
     const run = createRun({
-      seed: options.seed,
+      seed,
       runWorld: runWorldContentSchema.parse(runWorldJson),
       parts: bundle.parts,
       startBody: bundle.content.startBody,
       phase: { module: bundle.module, content: bundle.content },
     });
-    const surface = await createRenderSurface(options.canvas, options.width, options.height);
-    const session = new RunSession(run, bundle, bundle.parts, surface, options);
-    session.input.attach();
-    document.addEventListener('visibilitychange', session.onVisibilityChange);
-    session.loop.start();
-    return session;
+    return { run, bundle };
+  }
+
+  /** Loads only the saved phase (plus the parts) and builds the run from the save (OKR-5). */
+  private static async restore(save: Save): Promise<{ run: Run; bundle: PhaseBundle }> {
+    const id = save.state.phase.id;
+    const [bundle, loadedParts] = await Promise.all([
+      loadPhase(id),
+      id === 'p1' ? null : loadParts(),
+    ]);
+    const parts = bundle.id === 'p1' ? bundle.parts : loadedParts;
+    if (!parts) throw new Error(`no parts loaded for ${bundle.id}`);
+    switch (bundle.id) {
+      case 'p1':
+        return { run: restoreRun({ save, parts, phase: bundle }), bundle };
+      case 'p2':
+        return { run: restoreRun({ save, parts, phase: bundle }), bundle };
+      case 'p3':
+        return { run: restoreRun({ save, parts, phase: bundle }), bundle };
+      case 'p4a':
+        return { run: restoreRun({ save, parts, phase: bundle }), bundle };
+    }
   }
 
   phaseId(): PhaseId {
@@ -180,6 +230,16 @@ export class RunSession {
     return this.dispatch({ type: 'editor.setBodyPlan', bodyPlan });
   }
 
+  /** The seed of the run, to match a `phaseStartSave` against it. */
+  seed(): number {
+    return this.run.state.seed;
+  }
+
+  /** A save of the run as it is now, for "save & quit" (R10); UI state is not part of it. */
+  save(): Save {
+    return toSave(this.run);
+  }
+
   /** A copy of the species for the UI. */
   species(): Species {
     return structuredClone(this.run.state.species);
@@ -206,6 +266,7 @@ export class RunSession {
     const frozen = structuredClone(snapshot(this.run));
     const result = this.dispatch({ type: 'run.depart', choices });
     if (!result.ok || !next) return result;
+    this.options.onPhaseStart(toSave(this.run));
     this.staging = { started: null, view: this.view, frozen, from, clickedAt };
     this.bundle = next;
     this.next = null;
@@ -245,6 +306,11 @@ export class RunSession {
         to: this.run.phase.id,
         departToControlMs: performance.now() - clickedAt,
       });
+    }
+    if (this.awaitingResume !== null) {
+      const clickedAt = this.awaitingResume;
+      this.awaitingResume = null;
+      this.options.onResumed(performance.now() - clickedAt);
     }
   }
 

@@ -9,6 +9,7 @@ import { COMMON_TEXTS } from '../texts/de/common';
       <h2>{{ texts.title }}</h2>
       <button type="button" (click)="resume.emit()" autofocus>{{ texts.resume }}</button>
       <button type="button" (click)="keyBindings.emit()">{{ texts.keyBindings }}</button>
+      <button type="button" (click)="saveAndQuit.emit()">{{ texts.saveAndQuit }}</button>
       <button type="button" (click)="mainMenu.emit()">{{ texts.mainMenu }}</button>
     </div>
   `,
@@ -28,6 +29,8 @@ import { COMMON_TEXTS } from '../texts/de/common';
 export class PauseMenu {
   readonly resume = output();
   readonly keyBindings = output();
+  /** "Save & quit": the run becomes the `resumeSave`, then the main menu (R10). */
+  readonly saveAndQuit = output();
   readonly mainMenu = output();
   protected readonly texts = COMMON_TEXTS.pauseMenu;
 }
