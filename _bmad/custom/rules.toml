@@ -1,0 +1,46 @@
+# Prozess-Lehren aus der Retrospektive zu E1 „Regelkern und Durchstich“ (2026-12-06):
+# _bmad-output/initiative-ad-astra-mvp/tickets/epic-regelkern-und-durchstich/epic-regelkern-und-durchstich-retrospective.md
+# Code-Lehren (F2, F7, F11–F13) sichern Lint und Tests ab (A5, A6), nicht diese Datei.
+
+[[rules]]
+id = "e1-done-und-messung"
+match = ["bmad-agent-dev", "bmad-agent-po"]
+surface = "agent"
+
+[rules.agent]
+persistent_facts = [
+  "Definition of Done (Retro E1, A8): Eine Story wird erst `done`, wenn ihr Commit auf `main` gepusht ist, der CI-Lauf dieses Commits in allen Jobs grün ist und GitHub Pages genau diesen Stand deployt hat. Vor dem Setzen von `done` mit `gh run list --branch main` und `gh run view` prüfen und die Lauf-ID und den deployten Commit nennen. Jede Story wird einzeln gepusht, nicht mehrere in einem Push.",
+  "Messwerte (Retro E1, A8 und P3): Ein Messkriterium ist nur mit einer Messung im Produktions-Build über den Pages-Link des deployten Commits erfüllt. Ein eingefügtes Messprotokoll wird erst übernommen, wenn Origin (Pages-URL, nicht localhost oder Dev-Server) und Build (Commit) feststehen, sonst wird nachgefragt. Lokale Werte werden als lokal gekennzeichnet.",
+]
+
+[[rules]]
+id = "e1-build-lehren"
+match = ["bmad-build", "bmad-build-auto"]
+surface = "workflow"
+
+[rules.workflow]
+persistent_facts = [
+  "Definition of Done (Retro E1, A8): Ein Build endet bei `built`. `done` wird eine Story erst, wenn ihr Commit auf `main` gepusht ist, der CI-Lauf dieses Commits in allen Jobs grün ist und Pages diesen Stand deployt hat. Die Zusammenfassung am Ende nennt Push, CI und Pages-Deploy als offene Schritte bis `done`.",
+  "Messschritte im Plan (Retro E1, A8 und P3): Jeder Messschritt unter Verification nennt, wo gemessen wird: Pages-URL und Commit nach dem Deploy, nicht der Dev-Server. Messkriterien, die ein Mensch erheben muss, bleiben als offener manueller Check stehen; die Triage erledigt sie nicht als „kein Code-Defekt“.",
+  "AD-Abgleich im Plan (Retro E1, A9 und P1): Für jede AD aus `_bmad-output/initiative-ad-astra-mvp/arch-spine-ad-astra/arch-spine-ad-astra.md`, die die Story berührt, hält der Plan unter Design Notes in einer Zeile fest, wie das Design sie erfüllt. Beispiel: AD-3 → Die Rivalen-KI ändert den Zustand nur über Befehle mit Absender. Eine berührte AD ohne solche Zeile ist eine offene Frage vor der Freigabe.",
+  "Nahtstellen im Plan (Retro E1, A9 und F6): Die I/O & Edge-Case Matrix enthält auch Abfolgen über mehrere Sitzungen und Stories hinweg. Berührt die Story Zustände, die frühere Stories anlegen (Spielstände, Phasenbeginn-Stand, Messprotokoll), steht dort mindestens eine solche Abfolge, z. B. Speichern & Beenden → Fortsetzen → Aufbruch → Hauptmenü → Fortsetzen → Niederlage → Phase neu starten.",
+  "Spieltest vor der Review (Retro E1, A9 und P2): Bei Stories mit Spielgefühl (Steuerung, Maus und Tastatur, Kamera, Timing, Inszenierung) steht unter Verification → Manual checks ein kurzer manueller Spieltest. Nach der Implementierung und vor der Review bittet der Build den Nutzer darum und hält das Ergebnis in den Implementation Notes fest. Ohne anwesenden Menschen (bmad-build-auto) meldet der Lauf den Spieltest als offen.",
+  "Abgelehnte Befunde (Retro E1, P4): Die Zusammenfassung nennt jeden abgelehnten oder aufgeschobenen Review-Befund mit einem Satz Begründung.",
+]
+
+# Retro E1, A9 und P4: Bei App-Verdrahtung läuft neben `quick` auch die Edge-Case-Linse.
+[[rules.workflow.quick_lenses]]
+id = "edge-case-hunter"
+name = "Edge Case Hunter"
+when = "the diff changes app wiring under packages/app/ (session start, storage and saves, overlays, menus, input, phase transitions)"
+instruction = """
+Launch a context-free subagent with this prompt:
+
+Read `{skill-root}/review-prompts/edge-case-hunter.md` completely and follow it as your review instructions.
+
+claims_file (leave unread until your instructions call for it): {claims_file}
+
+Review content: the unified diff at `{diff_file}`. Read that file — it is the content under review.
+
+Review by inspection only. Do not modify code, run builds or tests, or invoke quality gates. Do not invoke any skill, and do not spawn subagents of your own — you are the reviewer. If the instruction file is unreadable, report that exact failure and stop. Return your findings as text in your final message; do not route them through any findings-reporting tool the host may offer.
+"""
