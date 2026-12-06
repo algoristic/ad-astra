@@ -305,13 +305,18 @@ Nicht automatisch prüfbar und daher Review: englische Bezeichner nach dem Gloss
 | Chronik | `chronicle` |
 | Fortsetzen-Stand / Phasenbeginn-Stand | `resumeSave` / `phaseStartSave` |
 | Weltmodell des Durchlaufs | `runWorld` (nie `world`) |
-| Urheber eines Befehls: Spieler, Rivale | `issuer`: `player`, `rival` |
+| Urheber eines Befehls: Spieler, Rivale, Antagonist | `issuer`: `player`, `rival`, `antagonist` |
 | Anführer der Gruppe (Spielfigur in Phase 2) | `leader` |
 | Tier / Wildtiere (Phase 2) | `animal` / `wildlife` |
-| Ausgang einer Phase: läuft, verloren | `outcome`: `running`, `lost` |
+| Ausgang einer Phase: läuft, gewonnen (MVP-Sieg in 4a), verloren | `outcome`: `running`, `won`, `lost` |
 | Haltedauer einer Siedlung bis zur Übernahme | `holdTicks` |
 | Angreifer des Rivalen | `attackerIds` |
 | Aufbruch-Inszenierung (Kamera-Rückzug) | `staging` |
+| Werte-Schwerpunkt / Gleichstand / Wahl bei Gleichstand (Aufbruch 3→4a) | `valuesFocus` / `valuesTie` / `valuesChoice` |
+| Schiff, Schiff bauen, Bauschlange | `ship`, `buildShip`, `queue` |
+| Invasion, Auto-Kampf, Kampfstärke K | `invade` / `invading`, `autoCombat`, `strength` |
+| Zufallsfaktor, Verlustanteil des Siegers (Auto-Kampf) | `randomFactor`, `lossShare` |
+| Chronik-Eintrag, Kategorie | `chronicleEntry`, `category` |
 
 Neue Begriffe ergänzt das Epic, das sie einführt, hier im Glossar.
 

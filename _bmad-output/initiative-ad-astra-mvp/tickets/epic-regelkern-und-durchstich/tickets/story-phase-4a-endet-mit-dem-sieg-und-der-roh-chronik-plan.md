@@ -3,7 +3,7 @@ title: 'Story 1.3 – Phase 4a endet mit dem Sieg und der Roh-Chronik'
 type: feature
 ticket: '3'
 created: '2026-12-06'
-status: built
+status: done
 baseline_revision: 'd19067fbdb7dc88ec6cd30210e7f7bab18485c8a'
 route: full
 route_source: auto

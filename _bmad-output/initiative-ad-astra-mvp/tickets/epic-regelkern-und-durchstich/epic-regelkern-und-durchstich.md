@@ -72,6 +72,7 @@ Gemessen auf dem Referenzgerät im Produktions-Build über den Pages-Link (OKR-3
 |---|---|---|---|---|
 | Ladezeit bis Hauptmenü (`loadToMenuMs`) | ≤ 10 s (OKR-3) | 194 ms (Median aus 5; Spanne 171–255 ms; erster Lauf nach Deploy 529 ms) | kalter Cache, frisches Browser-Profil, 50 Mbit/s Download, 10 Mbit/s Upload, 20 ms Latenz | 1.1 |
 | Phasenwechsel (`departToControlMs`) | ≤ 5 s (OKR-4) | 3036 ms (Median aus 7; Spanne 3033–3053 ms; 1→2 Median 3037 ms aus 4, 2→3 Median 3036 ms aus 3), davon 3000 ms Kamera-Rückzug | 4 Durchläufe am 2026-12-06, Aufbruch jeweils nach dem Hinweis (Phasen-Chunk vorgeladen) | 1.2 |
+| Durchlauf Zelle bis Sieg (Summe `playTimeMs` + `departToControlMs`) | ≤ 10 min | 7:46 min (Seed 1896238172: p1 29 s, p2 26 s, p3 38 s, p4a 365 s, 3 Phasenwechsel 9 s); zweiter Durchlauf bis 4a 3:14 min (Seed 2846600266, p4a 106 s) | 2 Durchläufe am 2026-12-06; das Protokoll erfasst nicht, ob der Lauf gewonnen oder verloren wurde, der längere Wert gilt; 3→4a `departToControlMs` 3033 und 3027 ms | 1.3 |
 | Fortsetzen | ≤ 2 s (OKR-5) | offen | | 1.4 |
 
 ## Notes
