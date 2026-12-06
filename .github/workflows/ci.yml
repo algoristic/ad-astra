@@ -47,6 +47,12 @@ jobs:
           name: app
           path: packages/app/dist/browser
           if-no-files-found: error
+      # Upload the Pages artifact here, not in deploy: re-running deploy then
+      # creates no duplicate "github-pages" artifact, and the artifact is
+      # already listed when deploy-pages looks it up.
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: packages/app/dist/browser
 
   e2e:
     needs: build
@@ -82,12 +88,5 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/download-artifact@v8
-        with:
-          name: app
-          path: site
-      - uses: actions/upload-pages-artifact@v5
-        with:
-          path: site
       - id: deployment
         uses: actions/deploy-pages@v5
